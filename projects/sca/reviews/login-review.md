@@ -1,3 +1,29 @@
+# SCA login script review — revised plan
+
+Status: awaiting QA approval before executing this revision.
+
+The user approved the revised login plan in this conversation. The updated script implements the ready cases 01–12. Cases 13–15 remain blocked because staging rejected the configured account as unknown during exploration.
+
+## Changes reviewed
+
+- Cases 02–04 verify field values before submission and assert the exact message in `#logRes`, visibility, placement below Password, absence of a popup, the homepage URL, and a visible login button. The existing no-sign-in request check remains bounded by completed inline validation.
+- Cases 05 and 07 additionally verify the OK button's exact text. Case 06 verifies the observed response body, dialog heading and message, signup destination, dismissal after its transition, and the homepage URL.
+- The known whitespace-feedback and password accessible-name assertions continue to expose the observed defects. Ready cases use independent Playwright contexts and synthetic invalid data, with response listeners attached before API-backed submissions.
+
+## Verification
+
+Non-executing discovery through `npm run test:sca-login -- --list --reporter=line` listed 60 tests in one file, comprising 12 each for Chromium, Chrome, Edge, Firefox, and WebKit. Explicit Edge discovery listed 12 tests in that file. These checks loaded the updated script and verified command scope. Runtime assertions await execution approval.
+
+## Approval checkpoint
+
+The shared root configuration now sets UI actions, navigation, and assertions to 60 seconds with a 180-second overall test budget. Non-executing discovery verified inherited action/navigation and overall test timeouts for this spec on the five desktop projects. The assertion setting was checked in the shared configuration. Application execution awaits review approval.
+
+Review the updated [login spec](../tests/login.spec.ts) against the [approved plan](../test-plans/login-test-plan.md). After script approval, execute `npm run test:sca-login` for all five desktop browsers or append a `--project` selection. Preserve the configured run-specific results and HTML output. Report cases 13–15 as blocked coverage outside the ready suite.
+
+## Previous revision history
+
+The following record describes earlier revisions and their execution approvals.
+
 # SCA login script review
 
 - Project: SCA

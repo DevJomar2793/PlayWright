@@ -7,6 +7,8 @@
 
 ## Scope and review findings
 
+The shared root configuration now sets UI actions, navigation, and assertions to 60 seconds with a 180-second overall test budget. Non-executing discovery verified inherited action/navigation and overall test timeouts on the five desktop projects. The assertion timeout setting was inspected in the shared configuration.
+
 The script implements LANDING-01 through LANDING-22. Repeated viewports, destinations, and device profiles are listed independently so a failure identifies the affected path. LANDING-23 remains a manual check that requires a physical iPhone and Android phone.
 
 The review checked role and text locators against exploration, use of fresh Playwright contexts, and registration of navigation, quote, and sign-in listeners before their corresponding actions. The quote check locates the amount beside each observed metal label and accepts changing prices. Sales masking and the absence of a visible player in the library match the confirmed staging requirements. The animation check uses the native media API to verify playback and pause. Blank signup, recovery, and contact checks stay at the public entry point. Downstream end-to-end workflows have separate scope.

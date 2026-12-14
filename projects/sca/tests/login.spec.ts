@@ -72,13 +72,26 @@ for (const scenario of [
     try {
       await login.username.fill(scenario.username);
       await login.password.fill(scenario.password);
+      await expect(login.username).toHaveValue(scenario.username);
+      await expect(login.password).toHaveValue(scenario.password);
 
       // Act
       await login.submit.click();
 
       // Assert: requests are observed through completion of inline validation.
-      await expect(page.getByText(scenario.message, { exact: true })).toBeVisible();
+      const feedback = page.locator('#logRes');
+      await expect(feedback).toBeVisible();
+      await expect(feedback).toHaveText(scenario.message);
+      await expect.poll(async () => {
+        const [passwordBox, feedbackBox] = await Promise.all([
+          login.password.boundingBox(), feedback.boundingBox(),
+        ]);
+        return Boolean(passwordBox && feedbackBox
+          && feedbackBox.y >= passwordBox.y + passwordBox.height);
+      }, { message: 'Required-field feedback appears below Password' }).toBe(true);
+      await expect(page.getByRole('dialog')).toBeHidden();
       await expect(page).toHaveURL(new URL('/', baseURL!).href);
+      await expect(login.submit).toBeVisible();
       expect(signInRequests).toHaveLength(0);
     } finally {
       page.off('request', recordRequest);
@@ -110,11 +123,12 @@ for (const scenario of [
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('This user does not exist.');
     await expect(dialog.getByRole('button', { name: 'OK', exact: true })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'OK', exact: true })).toHaveText('OK');
     await expect(page).toHaveURL(new URL('/', baseURL!).href);
   });
 }
 
-test('SCA-LOGIN-06: incorrect-user popup offers signup and can be dismissed', async ({ page }) => {
+test('SCA-LOGIN-06: incorrect-user popup offers signup and can be dismissed', async ({ page, baseURL }) => {
   // Arrange
   const login = controls(page);
   await login.username.fill(invalidUsername);
@@ -122,8 +136,14 @@ test('SCA-LOGIN-06: incorrect-user popup offers signup and can be dismissed', as
   const pendingResponse = page.waitForResponse(isSignInResponse);
   const [response] = await Promise.all([pendingResponse, login.submit.click()]);
   expect(response.status()).toBe(200);
+  expect(await response.json()).toMatchObject({
+    LoginStatus: 404,
+    Result: 'Incorrect User – This user does not exist.',
+  });
   const dialog = page.getByRole('dialog', { name: 'Incorrect User' });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Incorrect User', exact: true })).toBeVisible();
+  await expect(dialog).toContainText('This user does not exist.');
   await expect(dialog.getByRole('link', { name: 'Sign up here', exact: true }))
     .toHaveAttribute('href', /\/?signup$/);
 
@@ -135,6 +155,7 @@ test('SCA-LOGIN-06: incorrect-user popup offers signup and can be dismissed', as
   await expect(login.username).toBeEditable();
   await expect(login.password).toBeEditable();
   await expect(login.submit).toBeEnabled();
+  await expect(page).toHaveURL(new URL('/', baseURL!).href);
 });
 
 test('SCA-LOGIN-08: whitespace-only input shows actionable required-field feedback', async ({ page, baseURL }) => {
@@ -210,4 +231,4 @@ test('SCA-LOGIN-12: password input has the correct accessible name', async ({ pa
   await expect(password).toHaveAccessibleName('Password');
 });
 
-// Cases 13–14 remain blocked in the approved plan; do not invent their assertions.
+// Cases 13–15 require a recognized staging account and follow-up exploration.

@@ -1,0 +1,773 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/playwright.config.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/login\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "screenshot": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/reports/20261214-034306-login-ae1550b8/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login.spec.ts",
+      "file": "login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SCA-LOGIN-01: login controls are visible and the password is masked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:06.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-971f66679ad490844ac1",
+          "file": "login.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOGIN-02: required-field feedback for both fields empty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:08.260Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-e3a26655b580274d3f32",
+          "file": "login.spec.ts",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-03: required-field feedback for username only",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6185,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Password Required!', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Password Required!', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Password Required!', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Password Required!', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Password Required!', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Password Required!', { exact: true })\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:80:71",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                      "column": 71,
+                      "line": 80
+                    },
+                    "snippet": " \u001b[90m 78 |\u001b[39m\n \u001b[90m 79 |\u001b[39m       \u001b[90m// Assert: requests are observed through completion of inline validation.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(scenario\u001b[33m.\u001b[39mmessage\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[32m'/'\u001b[39m\u001b[33m,\u001b[39m baseURL\u001b[33m!\u001b[39m)\u001b[33m.\u001b[39mhref)\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m       expect(signInRequests)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m     } \u001b[36mfinally\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                        "column": 71,
+                        "line": 80
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Password Required!', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Password Required!', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Password Required!', { exact: true })\u001b[22m\n\n\n \u001b[90m 78 |\u001b[39m\n \u001b[90m 79 |\u001b[39m       \u001b[90m// Assert: requests are observed through completion of inline validation.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 80 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(scenario\u001b[33m.\u001b[39mmessage\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 81 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[32m'/'\u001b[39m\u001b[33m,\u001b[39m baseURL\u001b[33m!\u001b[39m)\u001b[33m.\u001b[39mhref)\u001b[33m;\u001b[39m\n \u001b[90m 82 |\u001b[39m       expect(signInRequests)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m     } \u001b[36mfinally\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:80:71\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:09.516Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/login-SCA-LOGIN-03-required-field-feedback-for-username-only-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                    "column": 71,
+                    "line": 80
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-d655d5577a57514050f7",
+          "file": "login.spec.ts",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-04: required-field feedback for password only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:15.941Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-4d262ef98f00a10c5b49",
+          "file": "login.spec.ts",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-05: unknown username shows incorrect-user feedback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30033,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                        "column": 34,
+                        "line": 98
+                      },
+                      "message": "Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n\n \u001b[90m  96 |\u001b[39m     \u001b[36mawait\u001b[39m login\u001b[33m.\u001b[39musername\u001b[33m.\u001b[39mfill(scenario\u001b[33m.\u001b[39musername)\u001b[33m;\u001b[39m\n \u001b[90m  97 |\u001b[39m     \u001b[36mawait\u001b[39m login\u001b[33m.\u001b[39mpassword\u001b[33m.\u001b[39mfill(invalidPassword)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     \u001b[36mconst\u001b[39m pendingResponse \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mwaitForResponse(isSignInResponse)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m\n \u001b[90m 100 |\u001b[39m     \u001b[90m// Act\u001b[39m\n \u001b[90m 101 |\u001b[39m     \u001b[36mconst\u001b[39m [response] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([pendingResponse\u001b[33m,\u001b[39m login\u001b[33m.\u001b[39msubmit\u001b[33m.\u001b[39mclick()])\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:98:34\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:17.726Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/login-SCA-LOGIN-05-unknown-e35c9-ows-incorrect-user-feedback-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-ac593776b5fc4b6e398a",
+          "file": "login.spec.ts",
+          "line": 93,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-07: unrecognized username format shows incorrect-user feedback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1985,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:48.041Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-aab54b0c4b5bcbdcf58c",
+          "file": "login.spec.ts",
+          "line": 93,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-06: incorrect-user popup offers signup and can be dismissed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30055,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                        "column": 32,
+                        "line": 122
+                      },
+                      "message": "Error: page.waitForResponse: Test timeout of 30000ms exceeded.\n\n \u001b[90m 120 |\u001b[39m   \u001b[36mawait\u001b[39m login\u001b[33m.\u001b[39musername\u001b[33m.\u001b[39mfill(invalidUsername)\u001b[33m;\u001b[39m\n \u001b[90m 121 |\u001b[39m   \u001b[36mawait\u001b[39m login\u001b[33m.\u001b[39mpassword\u001b[33m.\u001b[39mfill(invalidPassword)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 122 |\u001b[39m   \u001b[36mconst\u001b[39m pendingResponse \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mwaitForResponse(isSignInResponse)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 123 |\u001b[39m   \u001b[36mconst\u001b[39m [response] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([pendingResponse\u001b[33m,\u001b[39m login\u001b[33m.\u001b[39msubmit\u001b[33m.\u001b[39mclick()])\u001b[33m;\u001b[39m\n \u001b[90m 124 |\u001b[39m   expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m dialog \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Incorrect User'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:122:32\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:43:50.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/login-SCA-LOGIN-06-incorre-f8879-signup-and-can-be-dismissed-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-e70e46ea28faca217201",
+          "file": "login.spec.ts",
+          "line": 117,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOGIN-08: whitespace-only input shows actionable required-field feedback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5963,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/(?:username|password).*required/i).visible().first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText(/(?:username|password).*required/i).visible().first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/(?:username|password).*required/i).visible().first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/(?:username|password).*required/i).visible().first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText(/(?:username|password).*required/i).visible().first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/(?:username|password).*required/i).visible().first()\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:162:43",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                      "column": 43,
+                      "line": 162
+                    },
+                    "snippet": " \u001b[90m 160 |\u001b[39m     \u001b[90m// Assert: retain the approved UX expectation despite LOGIN-OBS-01.\u001b[39m\n \u001b[90m 161 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/(?:username|password).*required/i\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 162 |\u001b[39m       \u001b[33m.\u001b[39mfilter({ visible\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 163 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[32m'/'\u001b[39m\u001b[33m,\u001b[39m baseURL\u001b[33m!\u001b[39m)\u001b[33m.\u001b[39mhref)\u001b[33m;\u001b[39m\n \u001b[90m 164 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m responses\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(requests\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39m\n \u001b[90m 165 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m response \u001b[36mof\u001b[39m responses) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                        "column": 43,
+                        "line": 162
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/(?:username|password).*required/i).visible().first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText(/(?:username|password).*required/i).visible().first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/(?:username|password).*required/i).visible().first()\u001b[22m\n\n\n \u001b[90m 160 |\u001b[39m     \u001b[90m// Assert: retain the approved UX expectation despite LOGIN-OBS-01.\u001b[39m\n \u001b[90m 161 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(\u001b[35m/(?:username|password).*required/i\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 162 |\u001b[39m       \u001b[33m.\u001b[39mfilter({ visible\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 163 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(\u001b[32m'/'\u001b[39m\u001b[33m,\u001b[39m baseURL\u001b[33m!\u001b[39m)\u001b[33m.\u001b[39mhref)\u001b[33m;\u001b[39m\n \u001b[90m 164 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m responses\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(requests\u001b[33m.\u001b[39mlength)\u001b[33m;\u001b[39m\n \u001b[90m 165 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m response \u001b[36mof\u001b[39m responses) {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:162:43\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:44:20.493Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/login-SCA-LOGIN-08-whitesp-fb016-ble-required-field-feedback-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                    "column": 43,
+                    "line": 162
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-b9e7293bec7a1e9caad7",
+          "file": "login.spec.ts",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOGIN-09: recovery link opens the expected form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:44:26.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-30cb05b3dced45e5d462",
+          "file": "login.spec.ts",
+          "line": 183,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-10: signup link opens the expected form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:44:28.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-fdae873af9b713bdd62b",
+          "file": "login.spec.ts",
+          "line": 183,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-11: contact link opens the expected form",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:44:30.662Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-d60eb2abff9683fd5a92",
+          "file": "login.spec.ts",
+          "line": 183,
+          "column": 3
+        },
+        {
+          "title": "SCA-LOGIN-12: password input has the correct accessible name",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6240,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAccessibleName\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Password', { exact: true })\nExpected: \u001b[32m\"Password\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mUser\u001b[27mPassword\u001b[7mname\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAccessibleName\" getByPlaceholder('Password', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Password', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <input id=\"hPw\" type=\"password\" placeholder=\"Password\" class=\"form-control iBorder\" aria-label=\"UserPasswordname\"/>\u001b[22m\n\u001b[2m       - unexpected value \"UserPasswordname\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAccessibleName\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Password', { exact: true })\nExpected: \u001b[32m\"Password\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mUser\u001b[27mPassword\u001b[7mname\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAccessibleName\" getByPlaceholder('Password', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Password', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <input id=\"hPw\" type=\"password\" placeholder=\"Password\" class=\"form-control iBorder\" aria-label=\"UserPasswordname\"/>\u001b[22m\n\u001b[2m       - unexpected value \"UserPasswordname\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:210:26",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                      "column": 26,
+                      "line": 210
+                    },
+                    "snippet": " \u001b[90m 208 |\u001b[39m   \u001b[90m// Act: inspect the accessible name.\u001b[39m\n \u001b[90m 209 |\u001b[39m   \u001b[90m// Assert: retain this expectation despite LOGIN-OBS-02.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m   \u001b[36mawait\u001b[39m expect(password)\u001b[33m.\u001b[39mtoHaveAccessibleName(\u001b[32m'Password'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m// Cases 13–14 remain blocked in the approved plan; do not invent their assertions.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                        "column": 26,
+                        "line": 210
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAccessibleName\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Password', { exact: true })\nExpected: \u001b[32m\"Password\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mUser\u001b[27mPassword\u001b[7mname\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAccessibleName\" getByPlaceholder('Password', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Password', { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to <input id=\"hPw\" type=\"password\" placeholder=\"Password\" class=\"form-control iBorder\" aria-label=\"UserPasswordname\"/>\u001b[22m\n\u001b[2m       - unexpected value \"UserPasswordname\"\u001b[22m\n\n\n \u001b[90m 208 |\u001b[39m   \u001b[90m// Act: inspect the accessible name.\u001b[39m\n \u001b[90m 209 |\u001b[39m   \u001b[90m// Assert: retain this expectation despite LOGIN-OBS-02.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m   \u001b[36mawait\u001b[39m expect(password)\u001b[33m.\u001b[39mtoHaveAccessibleName(\u001b[32m'Password'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m// Cases 13–14 remain blocked in the approved plan; do not invent their assertions.\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts:210:26\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:44:31.929Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-034306-login-ae1550b8/login-SCA-LOGIN-12-passwor-329d5-the-correct-accessible-name-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/login.spec.ts",
+                    "column": 26,
+                    "line": 210
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-c4c252fc010dee556fee",
+          "file": "login.spec.ts",
+          "line": 204,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T03:43:06.123Z",
+    "duration": 92082.87199999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

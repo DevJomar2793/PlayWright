@@ -30,6 +30,7 @@ Follow this sequence: Explore → Plan → Script → Review → Test → Report
 - Follow the Arrange, Act, Assert (AAA) pattern.
 - Prefer `getByRole()`, `getByLabel()`, and `getByTestId()` where appropriate.
 - Use web-first assertions and Playwright auto-waiting. Avoid fixed waits and fragile selectors.
+- Set the shared UI timeout to 60 seconds (`60_000` milliseconds) for actions, navigation, and web-first assertions. Configure `use.actionTimeout`, `use.navigationTimeout`, and `expect.timeout` centrally so all application and browser projects inherit them. Ensure the overall test timeout allows these UI waits to complete. Continue using auto-waiting rather than fixed 60-second delays.
 - Use meaningful test names and keep tests independent and repeatable.
 - Validate relevant API status codes and response data when required. Register response listeners before triggering the request.
 - Reuse existing project utilities, fixtures, and configuration where appropriate.

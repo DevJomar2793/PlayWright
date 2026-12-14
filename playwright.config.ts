@@ -12,6 +12,9 @@ dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true });
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  // Allow successive navigation, action, and assertion waits within one test.
+  timeout: 180_000,
+  expect: { timeout: 60_000 },
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -25,6 +28,8 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    actionTimeout: 60_000,
+    navigationTimeout: 60_000,
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 

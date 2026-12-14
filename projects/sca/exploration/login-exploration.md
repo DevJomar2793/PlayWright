@@ -1,75 +1,70 @@
-# SCA login exploration
+Act as a Junior QA Engineer.
 
-- Project: SCA
-- Feature: login
-- Exploration date: 2026-12-14 (Asia/Manila)
-- Environment: https://www-test.scrapcatapp.com/
-- Method: interactive Playwright MCP exploration; no automation suite executed.
-- Status: public login exploration completed; authenticated scenarios blocked. User authorized advancing to Plan with these limitations.
+Use Playwright MCP to explore the entire login process of the SCA staging website before creating or updating any automation scripts.
 
-## Page and controls
+**Explore the following scenarios:**
 
-The homepage title is “Welcome to ScrapCATapp.com! - Homepage”. Login controls include Username, a masked Password field, a Log in submit button, Forgot Username/Password?, Sign up here!, and Contact Us. Marketing controls link to information about the application, its index, the company, and signup.
+1. Verify that the username, password, and login button are visible and functional.
+2. Submit with both username and password empty.
+3. Submit with username only.
+4. Submit with password only.
+5. Submit with an incorrect username and password.
+6. Submit with a valid username and incorrect password.
+7. Submit with whitespace-only credentials.
+8. Submit with valid credentials using an authorized test account.
+9. Explore the Forgot Username/Password and Sign Up links.
+10. Verify the logout process after successful login.
 
-Both inputs lack native required attributes, explicit maximum lengths, and autocomplete values. Username has accessible name `Username`; Password incorrectly has accessible name `UserPasswordname`. No associated HTML labels were found. Absence of an explicit maximum length is an observation, not a confirmed defect.
+**For each scenario:**
 
-| Element | Observed locator | Notes |
-| --- | --- | --- |
-| Username | `getByRole('textbox', { name: 'Username', exact: true })` | Input ID `hUser` |
-| Password | `getByPlaceholder('Password', { exact: true })` | Input ID `hPw`; type password; accessible name needs correction |
-| Submit | `getByRole('button', { name: /Log in/ })` | Accessible name includes an icon glyph |
-| Recovery | `getByRole('link', { name: 'Forgot Username/Password?', exact: true })` | `/forgot_password`; duplicate nodes exist in DOM; scope to visible login area if necessary |
-| Signup | `getByRole('link', { name: 'Sign up here!', exact: true })` | `/signup` |
-| Contact | `getByRole('link', { name: 'Contact Us', exact: true })` | `/contact-us`; duplicate nodes exist in DOM |
-| Invalid-user popup | `getByRole('dialog', { name: 'Incorrect User' })` | Contains signup link and OK button |
-| Dismiss popup | `getByRole('dialog').getByRole('button', { name: 'OK', exact: true })` | Dismissal observed |
+- Identify the actual application behavior.
+- Check the exact validation message, including capitalization and punctuation.
+- Verify that required-field feedback appears below the password input.
+- Identify when a popup should or should not appear.
+- Check the popup title, message, buttons, and dismissal behavior.
+- Monitor the POST `/api/web/signin` request, HTTP status code, and response body.
+- Verify that no sign-in API request is sent when required fields are missing.
+- Verify the page URL and navigation behavior.
+- Identify reliable Playwright locators for automation.
+- Capture screenshots of any unexpected behavior.
 
-## Scenarios observed
+**After exploration:**
 
-Synthetic negative inputs were `qa.invalid@example.invalid`, `not-an-email`, `invalid-qa-password`, and three ASCII spaces. These are deliberately invalid test data, not supplied account credentials.
+Provide a summary containing the test scenario, expected result, actual result, API response, recommended locators, and any identified bugs.
 
-| Scenario | Actual result |
-| --- | --- |
-| Both fields empty | Inline “Username & Password Required!”; no sign-in request appeared in the network list |
-| Username only | Inline “Password Required!”; zero fetch/XHR requests during interaction |
-| Password only | Inline “Username Required!”; zero fetch/XHR requests during interaction |
-| Synthetic invalid username and password | HTTP 200 with `LoginStatus: 404`; “Incorrect User” dialog: “This user does not exist.”; signup link and OK button shown |
-| Unrecognized username format with invalid password | Same HTTP 200 / `LoginStatus: 404` incorrect-user result; do not assume usernames must be email addresses |
-| Three spaces in both fields | HTTP 422; required-field errors returned by API, but no visible validation message or popup; reproduced twice |
-| Recovery, signup, contact destinations | Each loaded with HTTP 200 at its expected path; no reset, registration, or contact form was submitted |
+Do not create or modify automation scripts yet. Complete the exploration first and wait for my approval before proceeding with automation.
 
-## API evidence
+Do not modify the application source code or expose account credentials.
 
-Observed sign-in request: `POST https://scaapi-docker-staging-rpnlb.scrapcatapp.com/api/web/signin`.
+## Re-exploration results
 
-Invalid-user response: HTTP 200, `{"LoginStatus":404,"Result":"Incorrect User – This user does not exist."}`. HTTP status alone cannot distinguish login success from failure.
+December 14, 2026 (Asia/Manila) on `https://www-test.scrapcatapp.com/`. Public and invalid-input scenarios were explored with Playwright MCP in signed-out Chromium sessions. The supplied account was checked in a separate local headless Chromium session that read `.env` directly. No account values, request bodies, or session data were logged or captured in screenshots.
 
-Whitespace response: HTTP 422, `{"username":["The username field is required."],"password":["The password field is required."]}`.
+### Observations
 
-Response listeners were registered before submitting API-backed scenarios. Authentication headers, request payloads containing supplied credentials, cookies, and tokens were not captured in this document.
+| Scenario | Expected behavior | Observed UI and navigation | Sign-in API |
+| --- | --- | --- | --- |
+| Login controls | Username and Password accept input and Log in responds | Both fields and the Log in button were visible and usable. Password was masked, but its accessible name was `UserPasswordname`. | N/A |
+| Both fields empty | Required feedback below Password | Exact text “Username & Password Required!” below Password. No popup. Stayed at `/`. | No sign-in POST observed |
+| Username only | Password-required feedback below Password | Exact text “Password Required!” below Password. No popup. Stayed at `/`. | No sign-in POST observed |
+| Password only | Username-required feedback below Password | Exact text “Username Required!” below Password. No popup. Stayed at `/`. | No sign-in POST observed |
+| Synthetic unknown username and wrong password | Reject login and show feedback | “Incorrect User” dialog with “This user does not exist.”, a “Sign up here” link to `/signup`, and an OK button. OK dismissed the dialog after its closing transition and the login controls were usable. Stayed at `/`. | `POST /api/web/signin` returned HTTP 200, `LoginStatus: 404`, and “Incorrect User – This user does not exist.” |
+| Configured username and deliberately wrong password | Reject the password for a recognized test account | The “Incorrect User” dialog appeared and could be dismissed with OK. Stayed at `/`. Wrong-password behavior for a recognized account remains blocked. | HTTP 200, `LoginStatus: 404`, and “Incorrect User – This user does not exist.” |
+| Whitespace-only fields | Reject empty-equivalent values with visible feedback | Stayed at `/`. No inline message or popup appeared when inspected after the response. | HTTP 422 with “The username field is required.” and “The password field is required.” |
+| Configured test credentials | Authenticate and reach a signed-in state | The app rejected the configured account with the “Incorrect User” dialog. OK dismissed it. Stayed at `/`. | HTTP 200, `LoginStatus: 404`, and “Incorrect User – This user does not exist.” |
+| Forgot Username/Password? and Sign up here! | Open their public destinations | Clicked through to `/forgot_password` and `/signup`. | Both page navigations returned HTTP 200. |
+| Logout | End a successful test session | Blocked because the configured account was not recognized by staging. | Unverified |
 
-## Issues and observations
+For missing-field cases, request observation covered submission through visible inline feedback. The absence of a request in that window is the evidence. Invalid-user HTTP 200 signifies successful HTTP transport and the business status identifies the rejection.
 
-### LOGIN-OBS-01: whitespace errors are not displayed
+### Locators and findings
 
-- Steps: open homepage; enter three spaces in each login input; click Log in.
-- Actual: sign-in API returns HTTP 422 with required-field errors; page remains at homepage without visible validation feedback or a popup.
-- Proposed expected behavior, subject to QA approval: show actionable required-field feedback when whitespace-only values are rejected.
-- Evidence: same API result observed twice; repeated interaction found zero dialogs and no text in inspected error containers.
-- Suggested priority: P2. This is a reproducible UI/API discrepancy; exact required copy is not confirmed.
+- Username: `getByRole('textbox', { name: 'Username', exact: true })`. Password: `getByPlaceholder('Password', { exact: true })`. Log in: `getByRole('button', { name: /Log in/ })`.
+- Inline message: `locator('#logRes')` with exact text and visibility checks. Compare the message rectangle with the password input rectangle when checking placement.
+- Incorrect-user popup: `getByRole('dialog', { name: 'Incorrect User' })`. Scope the OK button and signup link to the dialog. Wait for the dialog to become hidden after dismissal.
+- Public links: exact link names “Forgot Username/Password?” and “Sign up here!”. Filter the recovery link to visible elements if responsive copies coexist in the DOM.
+- **Reproduced whitespace feedback issue:** Three spaces in each field caused HTTP 422 and no visible explanation. [Homepage screenshot after rejection](login-whitespace-feedback.png).
+- **Reproduced password accessible-name issue:** The password input still has `aria-label="UserPasswordname"`.
+- **Account blocker:** The supplied account was rejected as an unknown user with both password inputs. Confirm a recognized staging account before drawing conclusions about valid-user wrong-password, successful login, or logout behavior.
 
-### LOGIN-OBS-02: incorrect password accessible name
-
-- Steps: inspect the password input's accessibility properties.
-- Actual: `aria-label="UserPasswordname"`, while placeholder is Password and input type is password.
-- Expected: a meaningful password accessible name.
-- Evidence: both accessibility snapshot and DOM inspection confirm the incorrect name.
-- Suggested priority: P2.
-
-HTTP 200 on invalid login is an observed API convention, not independently classified as a defect. Usernames need not be emails based solely on the observed UI.
-
-## Limitations
-
-`SCA_USERNAME` and `SCA_PASSWORD` were configured when checked without displaying values. `SCA_BASE_URL` was empty; the user-supplied URL was used only for this exploration. The MCP snippet runtime could not read the local `.env`: CommonJS `require` was unavailable and dynamic import was unsupported. No credential values were copied into browser tool arguments.
-
-Successful login and configured-user/incorrect-password scenarios were not performed. Successful response schema, authenticated route, session behavior, and wrong-password response remain unknown. Account lockout, rate limiting, recovery submissions, and database checks were not explored. No standalone screenshots or traces were saved for this document; evidence above is transcribed from actual MCP observations.
+This entry completes the re-exploration phase. Test-plan and automation changes require the next approval.
