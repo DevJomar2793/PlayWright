@@ -1,0 +1,7 @@
+# SCA login automation review
+
+The user approved the [login plan](../plan/login-test-plan.md). The [login spec](../../../tests/sca/login/login.spec.ts) covers cases 01–12 and 16. Cases 13–15 remain blocked after the [configured account recheck](../exploration/login-exploration.md#credential-recheck-after-plan-approval) returned HTTP 200 with business status 404. The rejected account did not establish a session.
+
+The spec verifies exact required-field messages below Password, absence of a popup and sign-in POST during that validation window, Enter activation, unknown-user API and dialog behavior, popup dismissal, and navigation to the three related public pages. The whitespace feedback and password accessible-name assertions retain the expected behavior for the observed issues. UI waits use the shared settings. The test waits for the observed login click binding before interaction and captures masked failure screenshots in `projects/sca/screen_shots/<run-id>/`.
+
+The feature configuration writes test output, HTML, and JSON under `projects/sca/results/<run-id>/`, with separate sibling directories for artifacts and HTML. It discovers only `login.spec.ts`. The direct package command `npm run test:sca-login -- --list --reporter=line` discovered 65 tests in one file, 13 each across the five desktop browsers. Discovery loaded the configuration and spec. Browser test execution awaits the separate QA approval required by `AGENTS.md`.

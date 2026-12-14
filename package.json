@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:sca-landing": "playwright test --config=tests/sca/landing/playwright.config.ts"
+    "test:sca-landing": "playwright test --config=tests/sca/landing/playwright.config.ts",
+    "test:sca-login": "playwright test --config=tests/sca/login/playwright.config.ts"
   },
   "keywords": [],
   "type": "commonjs",
