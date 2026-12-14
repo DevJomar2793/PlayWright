@@ -64,83 +64,46 @@ Follow this sequence: Explore → Plan → Script → Review → Test → Report
 - Generate or reference the Playwright HTML report when configured and available.
 - Never claim that a test passed or was executed without actual execution evidence.
 
-## Project Organization
+## Standard Folder Structure
 
-Keep each application in its own project folder under `projects/`. SCA and CDB must remain separate. Apply the same structure to every future project.
+Apply this structure to all existing and future applications. Identify the project and feature before generating files, and automatically create the required folders when starting work on a new project or feature.
 
 ```text
-playwright-automation/
-├── AGENTS.md
-├── .env
-├── .env.example
-├── .gitignore
-├── playwright.config.ts
-├── package.json
-├── scripts/
-│   ├── playwright-command.cjs
-│   ├── project-playwright-config.ts
-│   └── sync-test-commands.cjs
-├── projects/
-│   ├── sca/
-│   │   ├── playwright.config.ts
-│   │   ├── exploration/
-│   │   ├── test-plans/
-│   │   ├── tests/
-│   │   ├── reviews/
-│   │   ├── test-results/
-│   │   └── reports/
-│   └── cdb/
-│       ├── playwright.config.ts
-│       ├── exploration/
-│       ├── test-plans/
-│       ├── tests/
-│       ├── reviews/
-│       ├── test-results/
-│       └── reports/
-└── prompts/
+projects/<project-name>/
+├── exploration/
+├── plan/
+├── screen_shots/
+└── results/
+
+tests/<project-name>/<feature-name>/
+└── <feature-name>.spec.ts
 ```
 
-### File placement and naming
-
-For each feature, use a consistent lowercase kebab-case name across all workflow phases. Example for SCA login:
-
-| Phase | Destination |
-| --- | --- |
-| Explore | `projects/sca/exploration/login-exploration.md` |
-| Plan | `projects/sca/test-plans/login-test-plan.md` |
-| Script | `projects/sca/tests/login.spec.ts` |
-| Review | `projects/sca/reviews/login-review.md` |
-| Test | `projects/sca/test-results/<run-id>/` |
-| Report | `projects/sca/reports/<run-id>/login-report.md` |
-
-Use a unique run ID (date, time, and feature) for each execution. Store screenshots, traces, videos and machine-readable results, when generated, inside the corresponding run's test-results folder. Store HTML reports, when generated, inside the corresponding reports run folder. Link evidence from the report and record the project, feature, environment, and execution date.
-
-### Organization rules
-
-- Identify the target project before exploring, creating files, or running tests. Ask if unclear.
-- Reuse the existing project folder; for a new project, create the same folder structure under `projects/<project-name>/`.
-- Save each phase's output in its designated folder before moving to the next phase. Preserve the approval checkpoints.
-- Never mix SCA, CDB, or future project files, credentials, test data, or execution results.
-- Keep project-specific fixtures and helpers within the relevant project; share only genuinely reusable utilities and prompts.
-- Inspect existing files and configuration before making changes. Do not move or overwrite existing scripts without approval; propose migration if needed.
-- Configure Playwright test discovery to include the selected project's `tests/` directory. Scope execution to that project and configure unique output and reporter destinations for each run. Verify the configuration before executing; creating folders alone does not redirect Playwright artifacts.
-- Do not run all projects unless explicitly requested. Preserve previous run results and avoid overwriting evidence.
-- Keep credentials in approved environment variables and exclude secrets and sensitive artifacts from version control.
-- In the final response, list the actual files created or updated, their paths, and any missing or blocked outputs.
+- Save all generated documentation, exploration reports, test plans, screenshots, and execution results within `projects/<project-name>/`.
+- `exploration/` contains exploration reports, supporting exploration files, and documentation with "exploration" in the filename.
+- `plan/` contains test plans and documentation with "plan" in the filename.
+- `screen_shots/` contains every screenshot captured during exploration or execution, including failure screenshots and screenshots attached to reports. Use a unique run subfolder when grouping execution evidence.
+- `results/` contains execution results, testing reports, script review findings, machine-readable output, HTML reports, traces, videos, and files with "result" in the filename. Use `results/<run-id>/` for each execution and preserve prior evidence.
+- Keep other generated project documentation within its `projects/<project-name>/` directory, organizing it by purpose without creating duplicate copies or unnecessary folders.
+- Save every executable Playwright test script within `tests/<project-name>/<feature-name>/`. SCA landing uses `tests/sca/landing/landing.spec.ts` and SCA login uses `tests/sca/login/login.spec.ts`. Never save executable test scripts inside `projects/`.
+- Keep application-specific executable fixtures and helpers with the relevant tests. Shared root configuration, package files, environment files, and `AGENTS.md` retain their existing roles.
+- Organize existing files by these assignments when reorganizing a project. Update affected imports, document links, screenshot attachments, Playwright discovery and artifact settings, and npm commands in the same move. Preserve test IDs, functionality, approved expectations, and historical evidence. Resolve duplicate files explicitly.
+- Verify moved scripts with non-executing discovery through their npm commands and confirm that discovery selects the intended feature and browser projects. Follow the execution approval checkpoint before running application tests.
+- Save each workflow phase's output in its assigned location before proceeding to the next phase. The same placement rules apply during exploration, planning, scripting, review, execution, and reporting. Record the actual paths of generated or updated files in the final response.
 
 ## npm Test Command Standard
 
-- Create exactly one npm test command for each existing automation script, using `npm run test:<project>-<feature>`. For example, `projects/sca/tests/login.spec.ts` maps to `test:sca-login`. Keep project and feature names lowercase kebab-case; nested feature paths are joined with hyphens. Stop on naming collisions instead of generating duplicates.
+- Create exactly one npm test command for each existing automation script, using `npm run test:<project>-<feature>`. For example, `tests/sca/login/login.spec.ts` maps to `test:sca-login`. Keep project and feature names lowercase kebab-case; nested feature paths are joined with hyphens. Stop on naming collisions instead of generating duplicates.
 - Do not create project-wide suite aliases or separate headed, debug, browser-selection, or report commands. Pass Playwright arguments directly after npm's `--`, including `--headed`, `--debug`, `--ui`, `--retries=2`, `--grep "required-field"`, and `--project=edge`.
-- Define the five desktop browser projects once in the root `playwright.config.ts`: `chromium`, `chrome`, `edge`, `firefox`, and `webkit`. Chrome uses channel `chrome` and Edge uses `msedge`. Reuse these definitions through `scripts/project-playwright-config.ts` for SCA, CDB, and future applications.
+- Define the five desktop browser projects once in the root `playwright.config.ts`: `chromium`, `chrome`, `edge`, `firefox`, and `webkit`. Chrome uses channel `chrome` and Edge uses `msedge`. Reuse these definitions for SCA, CDB, and future applications.
 - With no `--project`, npm feature commands select all five desktop browsers. Forward explicit selections unchanged, supporting `--project=edge`, `--project edge`, and repeated selections such as `--project=chrome --project=edge`. Select mobile profiles explicitly with `--project=mobile-pixel-7` or `--project=mobile-iphone-13`. An explicit `--project="*"` includes mobile profiles where the feature has applicable tests.
 - Scope desktop and mobile tests through project filters before execution. Desktop projects exclude `@mobile`. Mobile projects include it. Tag tests using Chromium DevTools touch dispatch with `@cdp-touch` so the WebKit profile excludes them. Use the application configuration and exact feature-file match for every browser, with project-local artifacts and browser names visible in results and HTML reports.
-- Every command must execute only its corresponding `.spec.ts` file. Use the project-specific configuration and set an escaped, anchored exact-file discovery match in `scripts/project-playwright-config.ts`; additional positional filters may narrow that match but must not expand it. `scripts/playwright-command.cjs` forwards Playwright arguments without a mode whitelist; reject overrides of configuration, test-list selection, or output paths that would bypass script scope or project artifact separation.
-- Whenever creating a new project, create its standard folder structure and project-specific `playwright.config.ts`. Whenever adding, renaming, or removing an automation script or project, automatically run `npm run sync:test-commands` in the same change. This maintenance command registers one entry per real script; it is not an automation execution command or a background file watcher. Do not leave registration to the user or generate commands for nonexistent scripts.
-- The generator must be safe to rerun. Migrate or remove only commands it owns, including the former `test:<project>:<feature>` convention, suite aliases, mode/report variants, and `test:sync`. Preserve unrelated commands exactly, and stop before writing if a new command name conflicts with an unrelated definition.
-- Reuse the shared runner/configuration only for common execution infrastructure. Keep application-specific fixtures and helpers inside the relevant project. Keep credentials out of npm commands, logs, and documentation.
-- Keep results and machine-readable output under `projects/<project>/test-results/<run-id>/` and HTML reports under `projects/<project>/reports/<run-id>/html/`. Preserve unique run IDs across workers and never overwrite completed evidence. Forwarded options must not redirect output to another project.
-- View HTML reports directly with `npx playwright show-report projects/<project>/reports/<run-id>/html`. No npm report alias is required. Choose the intended run explicitly; never substitute another project's report.
+- Define npm test commands directly in `package.json` using the native Playwright CLI. Do not create a `scripts/` folder, custom command handlers, or command generators for npm test execution. npm forwards arguments after `--` directly to Playwright.
+- Every command must select only its corresponding `.spec.ts` file. Use the appropriate Playwright configuration and an exact file selection. Escape and anchor regular-expression file filters when needed to avoid matching similarly named files. Verify that additional arguments preserve the intended application and feature scope.
+- Whenever adding, renaming, or removing an automation script, update its corresponding npm entry in `package.json` in the same change. Preserve unrelated commands, remove obsolete test entries, avoid duplicate names, and resolve conflicting definitions explicitly. Register commands only for scripts that exist.
+- Reuse shared Playwright configuration and existing fixtures where appropriate. Keep application-specific helpers with the relevant tests. Keep credentials out of npm commands, logs, and documentation.
+- Configure Playwright `outputDir` as `projects/<project-name>/results/<run-id>/artifacts/`, HTML reports as its sibling `html/`, and machine-readable results within the run directory. The HTML reporter directory and test output directory must not overlap or contain one another. Configure screenshots and screenshot attachments to use `projects/<project-name>/screen_shots/<run-id>/`. Creating folders alone does not redirect Playwright artifacts. Preserve unique run IDs across workers and never overwrite completed evidence. Forwarded options must preserve the selected project's destinations.
+- View HTML reports directly with `npx playwright show-report projects/<project-name>/results/<run-id>/html`. No npm report alias is required. Choose the intended run explicitly; never substitute another project's report.
 - Validate browser selection and exact script discovery with `--list` for the default, single-browser, multiple-browser, and applicable mobile commands. When authorized to execute, verify the actual browser names and outcomes in the HTML and machine-readable reports. Report passes, failures, skipped tests, and blocked coverage separately. Chrome and Edge require those browser channels installed. Chromium, Firefox, and WebKit require the corresponding Playwright installations.
 - Command registration, headed/debug options, browser selection, and discovery do not bypass test-plan or script-execution approval checkpoints. Review runner/configuration changes before executing affected tests.
 
@@ -157,7 +120,6 @@ Use a unique run ID (date, time, and feature) for each execution. Store screensh
 | UI mode | `npm run test:sca-login -- --project=edge --ui` |
 | Set retries | `npm run test:sca-login -- --project=edge --retries=2` |
 | Filter tests within login | `npm run test:sca-login -- --grep "required-field"` |
-| Register or migrate script commands | `npm run sync:test-commands` |
 
 When their scripts exist, SCA landing and CDB login use `test:sca-landing` and `test:cdb-login` respectively. Do not create placeholder automation scripts merely to populate commands.
 
@@ -171,7 +133,7 @@ When their scripts exist, SCA landing and CDB login use `test:sca-landing` and `
 - Maintain a tracked root `.env.example` containing variable names and placeholder values only. Keep its variable names aligned with the configuration used by tests.
 - Never hardcode usernames, passwords, tokens, or other sensitive credentials in scripts, fixtures, or configuration.
 - Never expose actual credentials, tokens, or other secrets in test reports, logs, documentation, screenshots, traces, videos, or other evidence. Redact sensitive evidence before sharing or storing it in version control.
-- Keep project-specific scripts, fixtures, and workflow outputs in their designated project folders. The root environment files are shared configuration; all existing workflow phases and approval checkpoints still apply.
+- Keep executable scripts and fixtures under the relevant `tests/<project-name>/<feature-name>/` location and generated documentation and workflow outputs under the assigned `projects/<project-name>/` folders. The root environment files are shared configuration; all existing workflow phases and approval checkpoints still apply.
 
 ## General Rules
 

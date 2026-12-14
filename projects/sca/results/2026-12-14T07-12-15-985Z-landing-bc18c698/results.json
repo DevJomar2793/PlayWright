@@ -1,0 +1,1107 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/landing/playwright.config.ts",
+      "--project=firefox"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": "landing.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "firefox"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "landing.spec.ts",
+      "file": "landing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "LP-01 homepage content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:12:16.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-e086abe4f17f5cd13030",
+          "file": "landing.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "LP-02 images load proportionally at 1440px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-c9b4b1625fc7500aefae-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 60287,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.416656494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.416656494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 11,
+                      "line": 93
+                    },
+                    "snippet": " \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 11,
+                        "line": 93
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.416656494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:12:20.287Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-c9b4b1625fc7500aefae-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts/landing-LP-02-images-load-proportionally-at-1440px-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 11,
+                    "line": 93
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c9b4b1625fc7500aefae",
+          "file": "landing.spec.ts",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "LP-15 viewport and login bounds at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:13:21.285Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c7f77c07d04c8c396630",
+          "file": "landing.spec.ts",
+          "line": 96,
+          "column": 3
+        },
+        {
+          "title": "LP-16 control inventory at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1096,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:13:25.183Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-86b29f337ed7470671fc",
+          "file": "landing.spec.ts",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "LP-02 images load proportionally at 768px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-4213a99e8fab5de0dc03-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61226,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.066665649414062\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.066665649414062\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 11,
+                      "line": 93
+                    },
+                    "snippet": " \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 11,
+                        "line": 93
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.066665649414062\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:13:26.282Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-4213a99e8fab5de0dc03-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts/landing-LP-02-images-load-proportionally-at-768px-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 11,
+                    "line": 93
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-4213a99e8fab5de0dc03",
+          "file": "landing.spec.ts",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "LP-15 viewport and login bounds at 768px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-27cbbde82a8ecfb4c16f-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61792,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:100:60",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 60,
+                      "line": 100
+                    },
+                    "snippet": " \u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m open(page)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Log in/\u001b[39m })\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m       \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mreturn\u001b[39m box\u001b[33m.\u001b[39mx \u001b[33m>=\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m box\u001b[33m.\u001b[39mright \u001b[33m<=\u001b[39m innerWidth\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 60,
+                        "line": 100
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m open(page)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Log in/\u001b[39m })\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m       \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mreturn\u001b[39m box\u001b[33m.\u001b[39mx \u001b[33m>=\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m box\u001b[33m.\u001b[39mright \u001b[33m<=\u001b[39m innerWidth\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:100:60\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:14:28.181Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-12-15-985Z-landing-bc18c698/firefox-4e5b49d369fd48ca0656-27cbbde82a8ecfb4c16f-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-12-15-985Z-landing-bc18c698/artifacts/landing-LP-15-viewport-and-login-bounds-at-768px-firefox/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 60,
+                    "line": 100
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-27cbbde82a8ecfb4c16f",
+          "file": "landing.spec.ts",
+          "line": 96,
+          "column": 3
+        },
+        {
+          "title": "LP-16 control inventory at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2313,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:32.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-0b2a235587578915527c",
+          "file": "landing.spec.ts",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "LP-03 live quotes agree with the current API response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2106,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:35.981Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-36d9286cd47f3067741b",
+          "file": "landing.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "LP-04 sales total remains intentionally masked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1476,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:38.092Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-ed584ed01c544bb3fd78",
+          "file": "landing.spec.ts",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "LP-05 navigation to /what_is_sca",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:39.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-38f5a3f757779e808a70",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-06 navigation to /what_is_sca_price_index",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:42.437Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-867779d94b402644cceb",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-07 navigation to /learn_about_us",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1923,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:44.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-a0565bb1f9e4f28c148b",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-08 navigation to /signup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1901,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:46.151Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-4c8cf3f4533a6c0799c8",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-09 navigation to /signup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1868,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:48.054Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-621abf75297eb001a216",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-10 navigation to /forgot_password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1450,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:49.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-3e2327af5ebc9a252951",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-11 navigation to /contact-us",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2437,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:51.379Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-2a827054d76acb889afe",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-12 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:53.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-374cc363b9f477e75601",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-13 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:54.940Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-6c9875961233031521df",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-14 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 942,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:55.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-516123bb60d6c83b3760",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-17 animation plays pauses resumes and supports volume and mute",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:56.891Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-87832371be1df6657a04",
+          "file": "landing.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "LP-18 video library loads with no visible player",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1278,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:15:59.741Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-65945d882187b3463558",
+          "file": "landing.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "LP-19 stationary homepage browser and network diagnostics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:16:01.025Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "network-observations",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJmYWlsdXJlcyI6W10sInJlc3BvbnNlcyI6W3sicGF0aCI6Ii8iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2Nzcy9ob21lX2IuY3NzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9jc3MvYm9vdHN0cmFwLm1pbi5jc3MiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9ZVC5wbmciLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9MZWFybiUyMG1vcmUucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvR3JhcGgucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9jZG4tY2dpL3NjcmlwdHMvN2QwZmExMGEvY2xvdWRmbGFyZS1zdGF0aWMvcm9ja2V0LWxvYWRlci5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9TQ0EtaG9tZXBhZ2UuanBnIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9mb250cy9EUy1ESUdJQi50dGYiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2dldC1icm93c2VyLXV1aWQvZ2V0LWJyb3dzZXItdXVpZC5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvbW9tZW50L21vbWVudC5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2Vudi5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvcGx1Z2luL3VhLXBhcnNlci91YS1wYXJzZXIubWluLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9zd2VldGFsZXJ0Mi5hbGwubWluLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9kZXZpY2UtdXVpZC5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL1NpZ25Jbi5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvZXJyb3JDYXRjaC5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvcmVjX2xvZ3MuanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2pxdWVyeS5tZDUuanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2RldGVjdC5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2Nvb2tpZS9qcXVlcnkuY29va2llLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvU0NBLUxvZ28tWVklMjA3JTIwLSUyMDQwMHB4LXdoaXRlLWJyZHIucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvYXJhL0F1Y3Rpb24lMjBXb3Jrcy5wbmciLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9DcmVhdGUlMjBBY2MucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvQS0zNC1XVi1MT0dPLnBuZyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvY2RuLWNnaS9ydW0iLCJzdGF0dXMiOjIwNH0seyJwYXRoIjoiL2FwaS92NC9wZ21fbG9ncy8iLCJzdGF0dXMiOjIwMH1dLCJvYnNlcnZhdGlvbkVuZHMiOiJhZnRlciBxdW90ZSBkaXNwbGF5OyBwZW5kaW5nIHNhbGVzIHJlcXVlc3QgdW5jbGFzc2lmaWVkIn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c343b4f7100f9341e747",
+          "file": "landing.spec.ts",
+          "line": 210,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T07:12:15.987Z",
+    "duration": 227478.824,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

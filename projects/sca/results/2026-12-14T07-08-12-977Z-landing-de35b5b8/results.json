@@ -1,0 +1,1108 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/landing/playwright.config.ts",
+      "--project=edge"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": [
+          "landing.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing",
+        "testIgnore": [],
+        "testMatch": "landing.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "landing.spec.ts",
+      "file": "landing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "LP-01 homepage content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:08:13.219Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-776a5ce879318c48a6c0",
+          "file": "landing.spec.ts",
+          "line": 70,
+          "column": 1
+        },
+        {
+          "title": "LP-02 images load proportionally at 1440px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-1632a416621de78248b8-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61614,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.4156494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.4156494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 11,
+                      "line": 93
+                    },
+                    "snippet": " \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 11,
+                        "line": 93
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m16.4156494140625\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:08:17.947Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-1632a416621de78248b8-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts/landing-LP-02-images-load-proportionally-at-1440px-edge/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 11,
+                    "line": 93
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-1632a416621de78248b8",
+          "file": "landing.spec.ts",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "LP-15 viewport and login bounds at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2467,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:09:21.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-1094a5da511a09d5850d",
+          "file": "landing.spec.ts",
+          "line": 96,
+          "column": 3
+        },
+        {
+          "title": "LP-16 control inventory at 1440px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1221,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:09:24.642Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-1a8f0331e04b3e894325",
+          "file": "landing.spec.ts",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "LP-02 images load proportionally at 768px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-9ef5c18f585c04572894-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61370,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.061874389648438\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.061874389648438\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 11,
+                      "line": 93
+                    },
+                    "snippet": " \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 11,
+                        "line": 93
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m2\u001b[39m\nReceived:    \u001b[31m9.061874389648438\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m 91 |\u001b[39m         \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m         \u001b[36mreturn\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(box\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m box\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m el\u001b[33m.\u001b[39mnaturalHeight \u001b[33m/\u001b[39m el\u001b[33m.\u001b[39mnaturalWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m       }))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m     }\n \u001b[90m 95 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 96 |\u001b[39m   test(\u001b[32m'LP-15 viewport and login bounds at '\u001b[39m \u001b[33m+\u001b[39m width \u001b[33m+\u001b[39m \u001b[32m'px'\u001b[39m\u001b[33m,\u001b[39m tags\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:93:11\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:09:25.869Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-9ef5c18f585c04572894-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts/landing-LP-02-images-load-proportionally-at-768px-edge/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 11,
+                    "line": 93
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-9ef5c18f585c04572894",
+          "file": "landing.spec.ts",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "LP-15 viewport and login bounds at 768px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-f340644fa04d4a435f31-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 62408,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:100:60",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                      "column": 60,
+                      "line": 100
+                    },
+                    "snippet": " \u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m open(page)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Log in/\u001b[39m })\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m       \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mreturn\u001b[39m box\u001b[33m.\u001b[39mx \u001b[33m>=\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m box\u001b[33m.\u001b[39mright \u001b[33m<=\u001b[39m innerWidth\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                        "column": 60,
+                        "line": 100
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n \u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m open(page)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m innerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Log in/\u001b[39m })\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m {\n \u001b[90m 102 |\u001b[39m       \u001b[36mconst\u001b[39m box \u001b[33m=\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m;\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mreturn\u001b[39m box\u001b[33m.\u001b[39mx \u001b[33m>=\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m box\u001b[33m.\u001b[39mright \u001b[33m<=\u001b[39m innerWidth\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts:100:60\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:10:28.429Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-14T07-08-12-977Z-landing-de35b5b8/edge-4e5b49d369fd48ca0656-f340644fa04d4a435f31-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-14T07-08-12-977Z-landing-de35b5b8/artifacts/landing-LP-15-viewport-and-login-bounds-at-768px-edge/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/landing/landing.spec.ts",
+                    "column": 60,
+                    "line": 100
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-f340644fa04d4a435f31",
+          "file": "landing.spec.ts",
+          "line": 96,
+          "column": 3
+        },
+        {
+          "title": "LP-16 control inventory at 768px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:33.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-0a70f811a8064d5b5804",
+          "file": "landing.spec.ts",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "LP-03 live quotes agree with the current API response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1910,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:37.225Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c8ab9fa4fbaf871c0d77",
+          "file": "landing.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "LP-04 sales total remains intentionally masked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1490,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:39.141Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-274027e2d71bf9b2e81d",
+          "file": "landing.spec.ts",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "title": "LP-05 navigation to /what_is_sca",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:40.632Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-16a97442b0ab64ed7205",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-06 navigation to /what_is_sca_price_index",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:43.939Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-ae8ca36c7f22415a36e9",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-07 navigation to /learn_about_us",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2201,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:46.008Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-044bac4f404034bf14f8",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-08 navigation to /signup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:48.211Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c291bbff0a2f3ae0f079",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-09 navigation to /signup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2629,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:50.395Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-70dd5df99a76429c7856",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-10 navigation to /forgot_password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1672,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:53.026Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-69818296bdfd99ca47b7",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-11 navigation to /contact-us",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:54.701Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c349fb859e776963b17b",
+          "file": "landing.spec.ts",
+          "line": 145,
+          "column": 3
+        },
+        {
+          "title": "LP-12 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:57.308Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-7330b80b403fc31cee8d",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-13 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1237,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:58.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-c8b9b77c3443cea3b8b2",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-14 missing-field validation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:11:59.775Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-daa114814643b0d2938b",
+          "file": "landing.spec.ts",
+          "line": 155,
+          "column": 3
+        },
+        {
+          "title": "LP-17 animation plays pauses resumes and supports volume and mute",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:12:01.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-115d2abb7d07f61d630f",
+          "file": "landing.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "LP-18 video library loads with no visible player",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:12:03.794Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-582c3cdd76303e25cd82",
+          "file": "landing.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "LP-19 stationary homepage browser and network diagnostics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T07:12:05.109Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "network-observations",
+                      "contentType": "application/json",
+                      "body": "eyJlcnJvcnMiOltdLCJmYWlsdXJlcyI6W10sInJlc3BvbnNlcyI6W3sicGF0aCI6Ii8iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9ZVC5wbmciLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9MZWFybiUyMG1vcmUucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9jZG4tY2dpL3NjcmlwdHMvN2QwZmExMGEvY2xvdWRmbGFyZS1zdGF0aWMvcm9ja2V0LWxvYWRlci5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9DcmVhdGUlMjBBY2MucG5nIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvYXJhL0F1Y3Rpb24lMjBXb3Jrcy5wbmciLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2Nzcy9ib290c3RyYXAubWluLmNzcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvaW1hZ2VzL1NDQS1Mb2dvLVlZJTIwNyUyMC0lMjA0MDBweC13aGl0ZS1icmRyLnBuZyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvY3NzL2hvbWVfYi5jc3MiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9HcmFwaC5wbmciLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2ltYWdlcy9TQ0EtaG9tZXBhZ2UuanBnIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9mb250cy9EUy1ESUdJQi50dGYiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2dldC1icm93c2VyLXV1aWQvZ2V0LWJyb3dzZXItdXVpZC5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvZW52LmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9wbHVnaW4vdWEtcGFyc2VyL3VhLXBhcnNlci5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL21vbWVudC9tb21lbnQubWluLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9zd2VldGFsZXJ0Mi5hbGwubWluLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9qcXVlcnkubWQ1LmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9qcy9TaWduSW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2Vycm9yQ2F0Y2guanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2RldmljZS11dWlkLm1pbi5qcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvanMvcmVjX2xvZ3MuanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2RldGVjdC5taW4uanMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2pzL2Nvb2tpZS9qcXVlcnkuY29va2llLmpzIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9pbWFnZXMvQS0zNC1XVi1MT0dPLnBuZyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvY2RuLWNnaS9ydW0iLCJzdGF0dXMiOjIwNH0seyJwYXRoIjoiL2FwaS92NC9wZ21fbG9ncy8iLCJzdGF0dXMiOjIwMH1dLCJvYnNlcnZhdGlvbkVuZHMiOiJhZnRlciBxdW90ZSBkaXNwbGF5OyBwZW5kaW5nIHNhbGVzIHJlcXVlc3QgdW5jbGFzc2lmaWVkIn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-f650f286dbeae6c6217a",
+          "file": "landing.spec.ts",
+          "line": 210,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T07:08:12.978Z",
+    "duration": 234626.382,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

@@ -4,9 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "sync:test-commands": "node scripts/sync-test-commands.cjs",
-    "test:sca-landing": "node scripts/playwright-command.cjs sca landing",
-    "test:sca-login": "node scripts/playwright-command.cjs sca login"
+    "test:sca-landing": "playwright test --config=tests/sca/landing/playwright.config.ts"
   },
   "keywords": [],
   "type": "commonjs",
