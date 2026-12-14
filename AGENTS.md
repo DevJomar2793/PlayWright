@@ -127,14 +127,16 @@ Use a unique run ID (date, time, and feature) for each execution. Store screensh
 ## npm Test Command Standard
 
 - Create exactly one npm test command for each existing automation script, using `npm run test:<project>-<feature>`. For example, `projects/sca/tests/login.spec.ts` maps to `test:sca-login`. Keep project and feature names lowercase kebab-case; nested feature paths are joined with hyphens. Stop on naming collisions instead of generating duplicates.
-- Do not create project-wide suite aliases or separate headed, debug, browser-selection, or report commands. Pass Playwright arguments directly after npm's `--`, for example `npm run test:sca-login -- --headed`, `--debug`, `--grep "required-field"`, or `--project=sca-chromium`. Browser selection is limited to browsers configured within that project's Playwright configuration.
+- Do not create project-wide suite aliases or separate headed, debug, browser-selection, or report commands. Pass Playwright arguments directly after npm's `--`, including `--headed`, `--debug`, `--ui`, `--retries=2`, `--grep "required-field"`, and `--project=edge`.
+- Define browser projects once in the root `playwright.config.ts`, using exactly `chromium`, `chrome`, `edge`, `firefox`, and `webkit`. Chrome must use channel `chrome`, Edge must use channel `msedge`, and the other projects must use their corresponding Playwright browser engines. All application configs, including SCA, CDB, and future projects, must reuse these definitions through `scripts/project-playwright-config.ts`; do not prefix browser names with application names or duplicate browser lists.
+- The npm runner defaults to `--project=chromium` only when the user supplies no `--project` selection. Forward explicit selections unchanged, supporting both `--project=edge` and `--project edge`, repeated selections, or `--project="*"` for all configured browsers. Browser selection must not change the application configuration or exact feature-file match. Every browser must retain the selected application's result/report destinations and shared unique run ID; Playwright separates per-test artifacts by browser project.
 - Every command must execute only its corresponding `.spec.ts` file. Use the project-specific configuration and set an escaped, anchored exact-file discovery match in `scripts/project-playwright-config.ts`; additional positional filters may narrow that match but must not expand it. `scripts/playwright-command.cjs` forwards Playwright arguments without a mode whitelist; reject overrides of configuration, test-list selection, or output paths that would bypass script scope or project artifact separation.
 - Whenever creating a new project, create its standard folder structure and project-specific `playwright.config.ts`. Whenever adding, renaming, or removing an automation script or project, automatically run `npm run sync:test-commands` in the same change. This maintenance command registers one entry per real script; it is not an automation execution command or a background file watcher. Do not leave registration to the user or generate commands for nonexistent scripts.
 - The generator must be safe to rerun. Migrate or remove only commands it owns, including the former `test:<project>:<feature>` convention, suite aliases, mode/report variants, and `test:sync`. Preserve unrelated commands exactly, and stop before writing if a new command name conflicts with an unrelated definition.
 - Reuse the shared runner/configuration only for common execution infrastructure. Keep application-specific fixtures and helpers inside the relevant project. Keep credentials out of npm commands, logs, and documentation.
 - Keep results and machine-readable output under `projects/<project>/test-results/<run-id>/` and HTML reports under `projects/<project>/reports/<run-id>/html/`. Preserve unique run IDs across workers and never overwrite completed evidence. Forwarded options must not redirect output to another project.
 - View HTML reports directly with `npx playwright show-report projects/<project>/reports/<run-id>/html`. No npm report alias is required. Choose the intended run explicitly; never substitute another project's report.
-- Validate commands through non-executing discovery, such as `npm run test:sca-login -- --list --reporter=line`. Check argument forwarding, exact script discovery, naming collisions, idempotence, and preservation of unrelated npm commands. Do not claim application tests passed based on discovery.
+- Validate commands through non-executing discovery, such as `npm run test:sca-login -- --project=edge --list --reporter=line`. Check all five browser names, default Chromium selection, argument forwarding, exact script discovery, naming collisions, idempotence, and preservation of unrelated npm commands. Verify UI argument forwarding without launching a UI during discovery checks. Browser installation/launch availability is a separate prerequisite: Chrome and Edge channels need their corresponding browsers installed; bundled Chromium, Firefox, and WebKit need Playwright's browser installations. Do not claim browser launch or application test success based on discovery.
 - Command registration, headed/debug options, browser selection, and discovery do not bypass test-plan or script-execution approval checkpoints. Review runner/configuration changes before executing affected tests.
 
 | Purpose | Command example |
@@ -142,7 +144,11 @@ Use a unique run ID (date, time, and feature) for each execution. Store screensh
 | SCA login | `npm run test:sca-login` |
 | Headed login | `npm run test:sca-login -- --headed` |
 | Debug login | `npm run test:sca-login -- --debug` |
-| Select configured browser project | `npm run test:sca-login -- --project=sca-chromium` |
+| Select Edge | `npm run test:sca-login -- --project=edge` |
+| Select Chrome | `npm run test:sca-login -- --project=chrome` |
+| Select Firefox / WebKit | `npm run test:sca-login -- --project=firefox` / `npm run test:sca-login -- --project=webkit` |
+| UI mode | `npm run test:sca-login -- --project=edge --ui` |
+| Set retries | `npm run test:sca-login -- --project=edge --retries=2` |
 | Filter tests within login | `npm run test:sca-login -- --grep "required-field"` |
 | Register or migrate script commands | `npm run sync:test-commands` |
 

@@ -7,7 +7,7 @@
 
 ## Current setup
 
-`npm run test:sca-login` runs only `projects/sca/tests/login.spec.ts`. Use `-- --headed`, `-- --debug`, `-- --project=sca-chromium`, or `-- --grep "required-field"` on the same command. There are no suite, mode, browser, or report aliases. Browser choices remain limited to the project's configured browser projects.
+`npm run test:sca-login` runs only `projects/sca/tests/login.spec.ts` and defaults to Chromium. Select a browser with `-- --project=edge` or use any of the shared names `chromium`, `chrome`, `edge`, `firefox`, and `webkit`. Combine browser selection with options such as `--headed`, `--debug`, `--ui`, `--retries=2`, or `--grep "required-field"`.
 
 The runner forwards Playwright options and sets a project-specific exact-file match in shared configuration. Extra positional filters cannot widen that match. Configuration, test-list, and output overrides are rejected to maintain file scope and project artifact separation. Existing SCA results and reports were preserved.
 
@@ -21,6 +21,6 @@ The runner forwards Playwright options and sets a project-specific exact-file ma
 - A temporary fixture containing login, login-extra, other, and CDB login scripts confirmed exact-file selection. Adding a positional filter for another script yielded zero tests; it did not expand scope.
 - Configuration/output override attempts were rejected. CommonJS helper syntax checks passed.
 
-No application tests, browsers, or report servers were executed after this configuration change. No new application results or HTML reports were generated. Existing test-plan and script-execution approval checkpoints remain in force.
+Browser selection discovery listed 12 login tests for each browser individually and 24 when Edge and Chrome were selected together. All five browsers launched headlessly and rendered a local verification page. An isolated command check verified UI flag forwarding. Temporary discovery fixtures also confirmed that browser selection preserves the exact spec match and project-local output directory. Application test execution and interactive UI mode were outside these checks.
 
 To view a report, use `npx playwright show-report projects/sca/reports/<run-id>/html` directly.

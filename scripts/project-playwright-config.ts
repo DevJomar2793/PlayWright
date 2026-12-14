@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import * as path from 'node:path';
 import rootConfig from '../playwright.config';
@@ -47,6 +47,7 @@ export function createProjectConfig(project: string, directory: string) {
       screenshot: 'off',
       video: 'off',
     },
-    projects: [{ name: `${project}-chromium`, use: { ...devices['Desktop Chrome'] } }],
+    // Browser projects are shared; application/file scope remains defined above.
+    projects: rootConfig.projects,
   });
 }

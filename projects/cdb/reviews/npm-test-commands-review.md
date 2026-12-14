@@ -9,6 +9,6 @@ CDB has a project-specific configuration and standard folders, but no `.spec.ts`
 
 When a real `projects/cdb/tests/login.spec.ts` is created, run `npm run sync:test-commands` in the same change to register `test:cdb-login`. Other CDB scripts follow the same one-command convention. Options are passed through npm's `--`; no separate mode or browser commands are generated.
 
-The generator's future CDB feature registration was verified in temporary isolated fixtures; no actual CDB application tests were created or executed. Shared infrastructure retains CDB-prefixed configuration and separate CDB results/report destinations. Existing project configuration and application evidence remain unchanged.
+Temporary fixtures verified future CDB feature registration and discovery with the five shared browser names `chromium`, `chrome`, `edge`, `firefox`, and `webkit`. Discovery selected only the requested fixture file and resolved its output under the CDB project. The actual CDB configuration listed zero tests.
 
 No CDB HTML execution report exists. If one is generated after approved execution, view it directly with `npx playwright show-report projects/cdb/reports/<run-id>/html`.

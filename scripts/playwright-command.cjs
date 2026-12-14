@@ -37,8 +37,10 @@ if (override && (!/^\d{8}-\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8}$/.test(over
   || fs.existsSync(path.join(directory, 'reports', override)))) {
   fail('Run ID override is invalid or already used; remove the override for a fresh run.');
 }
+const browserSelection = options.some(option => /^--project(?:=|$)/.test(option))
+  ? [] : ['--project=chromium'];
 const result = spawnSync(process.execPath, [
-  require.resolve('@playwright/test/cli'), 'test', `--config=${config}`, ...options,
+  require.resolve('@playwright/test/cli'), 'test', `--config=${config}`, ...browserSelection, ...options,
 ], { cwd: root, env, stdio: 'inherit' });
 if (result.error) fail('Unable to start the Playwright CLI.');
 process.exit(result.status ?? 1);
