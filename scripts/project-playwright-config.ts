@@ -47,7 +47,8 @@ export function createProjectConfig(project: string, directory: string) {
       screenshot: 'off',
       video: 'off',
     },
-    // Browser projects are shared; application/file scope remains defined above.
-    projects: rootConfig.projects,
+    projects: process.env.QA_DESKTOP_ONLY === '1'
+      ? rootConfig.projects?.filter(browser => !browser.name?.startsWith('mobile-'))
+      : rootConfig.projects,
   });
 }

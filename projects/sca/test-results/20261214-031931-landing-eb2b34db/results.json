@@ -1,0 +1,2473 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/playwright.config.ts",
+      "--project=webkit"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/landing\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/landing\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/landing\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/landing\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/^\\/Users\\/jomarcerrado\\/Desktop\\/github\\/PlayWright\\/projects\\/sca\\/tests\\/landing\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "screenshot": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/reports/20261214-031931-landing-eb2b34db/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/test-results/20261214-031931-landing-eb2b34db/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "landing.spec.ts",
+      "file": "landing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "LANDING-15 browser smoke: homepage and animation",
+          "ok": true,
+          "tags": [
+            "browser-smoke"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T03:19:31.499Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4e5b49d369fd48ca0656-3639c56c36b19b626d19",
+          "file": "landing.spec.ts",
+          "line": 259,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Chromium desktop and responsive layout",
+          "file": "landing.spec.ts",
+          "line": 68,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LANDING-01 desktop homepage and masked sales total",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.441Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-fba6a06a947e5d7e7867",
+              "file": "landing.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "LANDING-02 narrow homepage fits the viewport",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.459Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-6d512e35cf30e5f50634",
+              "file": "landing.spec.ts",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "LANDING-03 live quotes show a dollar amount for each metal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.466Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-673373f75a7bd6142417",
+              "file": "landing.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "LANDING-04 homepage navigation to /what_is_sca",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.468Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-7b1f74d3b83e4eeb49c5",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-05 homepage navigation to /what_is_sca_price_index",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.469Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-2ba8b3cf30be949147b8",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-06 homepage navigation to /learn_about_us",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.470Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-1240c498082e2199bb33",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-07 homepage navigation to /signup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.471Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-52ac50d0b51e2cdfe6e0",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-08 homepage navigation to /signup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.473Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-dd86fb793347a27668e7",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-09 homepage navigation to /forgot_password",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.474Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-b6a09ce497656e7a9295",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-10 homepage navigation to /contact-us",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.477Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-3dff5486ecb0292a0410",
+              "file": "landing.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "LANDING-11 visible link and button inventory at 1440px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.479Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-3e550e67a66035062c1d",
+              "file": "landing.spec.ts",
+              "line": 125,
+              "column": 5
+            },
+            {
+              "title": "LANDING-11 visible link and button inventory at 768px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.480Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-bc7ec0a3d591a3beb561",
+              "file": "landing.spec.ts",
+              "line": 125,
+              "column": 5
+            },
+            {
+              "title": "LANDING-11 visible link and button inventory at 390px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.481Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-44f5d222176c52e5446c",
+              "file": "landing.spec.ts",
+              "line": 125,
+              "column": 5
+            },
+            {
+              "title": "LANDING-12 blank login gives required-field feedback without sign-in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.482Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-839f8188d4adb80dfb88",
+              "file": "landing.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "LANDING-13 animation MP4 plays and pauses",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.483Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-8011d8a532c15dcc1889",
+              "file": "landing.spec.ts",
+              "line": 175,
+              "column": 3
+            },
+            {
+              "title": "LANDING-14 video library has no visible player from /what_is_sca",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.484Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-29139d69ae0bf61ea564",
+              "file": "landing.spec.ts",
+              "line": 187,
+              "column": 5
+            },
+            {
+              "title": "LANDING-14 video library has no visible player from /learn_about_us",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.486Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-6cca9971b50f7d5c1ace",
+              "file": "landing.spec.ts",
+              "line": 187,
+              "column": 5
+            },
+            {
+              "title": "LANDING-19 keyboard activates marketing link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.487Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-6fa8a3b7363df6074057",
+              "file": "landing.spec.ts",
+              "line": 200,
+              "column": 5
+            },
+            {
+              "title": "LANDING-19 keyboard activates marketing button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.487Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-e895dc672e02ecec4a2c",
+              "file": "landing.spec.ts",
+              "line": 200,
+              "column": 5
+            },
+            {
+              "title": "LANDING-19 keyboard activates recovery link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.488Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-89fad2c3e32578188a0b",
+              "file": "landing.spec.ts",
+              "line": 200,
+              "column": 5
+            },
+            {
+              "title": "LANDING-20 onward navigation from /what_is_sca to /",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.489Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-06bef27272dd3daf41aa",
+              "file": "landing.spec.ts",
+              "line": 220,
+              "column": 5
+            },
+            {
+              "title": "LANDING-20 onward navigation from /learn_about_us to /wwh_sca",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.490Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-5b7108cab251c4a5a55e",
+              "file": "landing.spec.ts",
+              "line": 220,
+              "column": 5
+            },
+            {
+              "title": "LANDING-20 onward navigation from /learn_about_us to /faq_sca",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.491Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-f94ff28b23ed5261576b",
+              "file": "landing.spec.ts",
+              "line": 220,
+              "column": 5
+            },
+            {
+              "title": "LANDING-20 onward navigation from /learn_about_us to /sca_vs_trad",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.492Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-d3dcaefdc0e1880b1ec9",
+              "file": "landing.spec.ts",
+              "line": 220,
+              "column": 5
+            },
+            {
+              "title": "LANDING-20 onward navigation from /what_is_sca_price_index to /sca_mailbox_archive",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.493Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-9cdf5d7c071f0a6dd538",
+              "file": "landing.spec.ts",
+              "line": 220,
+              "column": 5
+            },
+            {
+              "title": "LANDING-21 blank signup stays on the Personal step",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.494Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-4fc4b080861b0c1b80b2",
+              "file": "landing.spec.ts",
+              "line": 228,
+              "column": 3
+            },
+            {
+              "title": "LANDING-22 recovery entry form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.495Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-65add8c89f9635f19c45",
+              "file": "landing.spec.ts",
+              "line": 239,
+              "column": 3
+            },
+            {
+              "title": "LANDING-22 contact entry form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 71,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:31.496Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Chromium coverage. Other desktop browsers use @browser-smoke.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 71,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-d359c40c8d24c12cd13b",
+              "file": "landing.spec.ts",
+              "line": 247,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Pixel 7 touch emulation",
+          "file": "landing.spec.ts",
+          "line": 270,
+          "column": 8,
+          "specs": [
+            {
+              "title": "LANDING-16 tap navigates to /what_is_sca",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.166Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-0d9b0eab456927fd9b9f",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /what_is_sca_price_index",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.169Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-b284187caea3e7184411",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /learn_about_us",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.170Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-7af588aa090daac08e2d",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /signup",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.171Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-146df54c5f10c1460d83",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /forgot_password",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.172Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-ce1ae59e33acf78d8aa4",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /contact-us",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.173Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-3753d06fe6c273c76447",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-17 tap focuses username and blank login shows feedback",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.174Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-35f2b80a80e074f6633a",
+              "file": "landing.spec.ts",
+              "line": 283,
+              "column": 5
+            },
+            {
+              "title": "LANDING-18 upward touch gesture scrolls the homepage",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Touch profile uses chromium.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                        "line": 273,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.175Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Touch profile uses chromium.",
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/tests/landing.spec.ts",
+                            "line": 273,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-2c7ff83e862ae317bc26",
+              "file": "landing.spec.ts",
+              "line": 301,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "iPhone 13 touch emulation",
+          "file": "landing.spec.ts",
+          "line": 270,
+          "column": 8,
+          "specs": [
+            {
+              "title": "LANDING-16 tap navigates to /what_is_sca",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3011,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:37.176Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-717b0cf41a1e4855b18d",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /what_is_sca_price_index",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1987,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:40.189Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-c2e1722ad5607f5927c5",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /learn_about_us",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:42.179Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-d02c40fe628b2db687b2",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /signup",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:44.156Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-a8199d23eb2a8b9abd9c",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /forgot_password",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1861,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:46.079Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-f6be8b4760ba1f834381",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-16 tap navigates to /contact-us",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1968,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:47.942Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-861b26c803854b57d31c",
+              "file": "landing.spec.ts",
+              "line": 277,
+              "column": 7
+            },
+            {
+              "title": "LANDING-17 tap focuses username and blank login shows feedback",
+              "ok": true,
+              "tags": [
+                "touch"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1045,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T03:19:49.912Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4e5b49d369fd48ca0656-60d12efc2a47bdc5377d",
+              "file": "landing.spec.ts",
+              "line": 283,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T03:19:31.196Z",
+    "duration": 19821.04,
+    "expected": 8,
+    "skipped": 36,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

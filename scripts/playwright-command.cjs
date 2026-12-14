@@ -30,6 +30,7 @@ const env = {
   ...process.env,
   [`${prefix}_TEST_FEATURE`]: feature.replace(/\//g, '-'),
   [`${prefix}_TEST_FILE`]: relativeFile,
+  QA_DESKTOP_ONLY: options.some(option => /^--project(?:=|$)/.test(option)) ? '0' : '1',
 };
 const override = env[`${prefix}_TEST_RUN_ID`] || (project === 'sca' ? env.SCA_LOGIN_RUN_ID : undefined);
 if (override && (!/^\d{8}-\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8}$/.test(override)
@@ -37,10 +38,8 @@ if (override && (!/^\d{8}-\d{6}-[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8}$/.test(over
   || fs.existsSync(path.join(directory, 'reports', override)))) {
   fail('Run ID override is invalid or already used; remove the override for a fresh run.');
 }
-const browserSelection = options.some(option => /^--project(?:=|$)/.test(option))
-  ? [] : ['--project=chromium'];
 const result = spawnSync(process.execPath, [
-  require.resolve('@playwright/test/cli'), 'test', `--config=${config}`, ...browserSelection, ...options,
+  require.resolve('@playwright/test/cli'), 'test', `--config=${config}`, ...options,
 ], { cwd: root, env, stdio: 'inherit' });
 if (result.error) fail('Unable to start the Playwright CLI.');
 process.exit(result.status ?? 1);

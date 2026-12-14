@@ -32,42 +32,52 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
-  /* Configure projects for major browsers */
+  /* Desktop projects exclude mobile coverage before test execution. */
   projects: [
     {
       name: 'chromium',
+      grepInvert: /@mobile\b/,
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
       name: 'chrome',
+      grepInvert: /@mobile\b/,
       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
 
     {
       name: 'edge',
+      grepInvert: /@mobile\b/,
       use: { ...devices['Desktop Edge'], channel: 'msedge' },
     },
 
     {
       name: 'firefox',
+      grepInvert: /@mobile\b/,
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      grepInvert: /@mobile\b/,
+      // macOS WebKit uses Option+Tab to reach links and buttons.
+      metadata: { tabToAllControls: process.platform === 'darwin' ? 'Alt+Tab' : 'Tab' },
       use: { ...devices['Desktop Safari'] },
     },
 
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+    {
+      name: 'mobile-pixel-7',
+      grep: /@mobile\b/,
+      use: { ...devices['Pixel 7'] },
+    },
+    {
+      name: 'mobile-iphone-13',
+      grep: /@mobile\b/,
+      // CDP touch gestures are available only in Chromium.
+      grepInvert: /@cdp-touch\b/,
+      use: { ...devices['iPhone 13'] },
+    },
 
   ],
 
