@@ -1,0 +1,1740 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/seller-dashboard/playwright.config.ts",
+      "--workers=5"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 5
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])seller-dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])seller-dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])seller-dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])seller-dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])seller-dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "firefox"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 5,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "seller-dashboard.spec.ts",
+      "file": "seller-dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Seller Dashboard desktop",
+          "file": "seller-dashboard.spec.ts",
+          "line": 245,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SCA-SELLER-01 configured seller reaches account selection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6047,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:37.906Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8565,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:37.909Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9858,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:37.863Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 12583,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:37.899Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 6815,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:37.833Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-9c634ac6ac3c20836884",
+              "file": "seller-dashboard.spec.ts",
+              "line": 248,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-02 seller selection loads the dashboard shell",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6586,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:45.663Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9389,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:50.493Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9386,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:52.034Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 13041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:55.731Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 9015,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:47.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-3257db3e24ae3c2f25eb",
+              "file": "seller-dashboard.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-03 sidebar links are actionable and point to the expected routes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:52.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:59.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 10064,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:01.466Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8361,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:08.819Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 8965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:56.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-48a5ced50f39e943b394",
+              "file": "seller-dashboard.spec.ts",
+              "line": 257,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-04 populated dashboard displays the expected section headings and columns",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11107,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:22:57.508Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:10.416Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 12590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:11.555Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 10252,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:17.187Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 15977,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:05.172Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-06cf572623ed5d602fe8",
+              "file": "seller-dashboard.spec.ts",
+              "line": 273,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-07 loaded records and totals reconcile with dashboard APIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10092,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:08.627Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:22.798Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9847,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:24.160Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 10091,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:27.453Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 9894,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:21.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-7842c31e697e5aed40f9",
+              "file": "seller-dashboard.spec.ts",
+              "line": 278,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-08 NEW and OLD switch reloads the lot list independently of yards",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/chromium-76816a3ea8372cef922d-632888c2c14f5a5f91ae-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 67286,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                          "column": 25,
+                          "line": 306
+                        },
+                        "snippet": " \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                            "column": 25,
+                            "line": 306
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n\n \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:18.812Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/chromium-76816a3ea8372cef922d-632888c2c14f5a5f91ae-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts/seller-dashboard-Seller-Da-1b4ea-list-independently-of-yards-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                        "column": 25,
+                        "line": 306
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/chrome-76816a3ea8372cef922d-4b45ae7cf385fe8137c0-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 67741,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                          "column": 25,
+                          "line": 306
+                        },
+                        "snippet": " \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                            "column": 25,
+                            "line": 306
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n\n \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:32.067Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/chrome-76816a3ea8372cef922d-4b45ae7cf385fe8137c0-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts/seller-dashboard-Seller-Da-1b4ea-list-independently-of-yards-chrome/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                        "column": 25,
+                        "line": 306
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/edge-76816a3ea8372cef922d-42357ea330476c291018-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 69950,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                          "column": 25,
+                          "line": 306
+                        },
+                        "snippet": " \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                            "column": 25,
+                            "line": 306
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n\n \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:34.030Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/edge-76816a3ea8372cef922d-42357ea330476c291018-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts/seller-dashboard-Seller-Da-1b4ea-list-independently-of-yards-edge/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                        "column": 25,
+                        "line": 306
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/firefox-76816a3ea8372cef922d-64a8c49ae50d0ae0d7b7-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 73013,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    120 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    120 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                          "column": 25,
+                          "line": 306
+                        },
+                        "snippet": " \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                            "column": 25,
+                            "line": 306
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    120 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n\n \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:37.560Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/firefox-76816a3ea8372cef922d-64a8c49ae50d0ae0d7b7-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts/seller-dashboard-Seller-Da-1b4ea-list-independently-of-yards-firefox/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                        "column": 25,
+                        "line": 306
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/webkit-76816a3ea8372cef922d-bf761e4296a39715c8dc-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 70630,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                          "column": 25,
+                          "line": 306
+                        },
+                        "snippet": " \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                            "column": 25,
+                            "line": 306
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#DashboardSpanLabel_b label.switch-dashboard')\nExpected: \u001b[32m\"NEW\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mOLD\u001b[27mNEW\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('#DashboardSpanLabel_b label.switch-dashboard') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#DashboardSpanLabel_b label.switch-dashboard')\u001b[22m\n\u001b[2m    122 × locator resolved to <label class=\"switch-dashboard\">…</label>\u001b[22m\n\u001b[2m        - unexpected value \"OLDNEW\"\u001b[22m\n\n\n \u001b[90m 304 |\u001b[39m     \u001b[36mconst\u001b[39m checkbox \u001b[33m=\u001b[39m label\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"checkbox\"]'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 305 |\u001b[39m     \u001b[36mawait\u001b[39m expect(checkbox)\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 306 |\u001b[39m     \u001b[36mawait\u001b[39m expect(label)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'NEW'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 307 |\u001b[39m\n \u001b[90m 308 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m mode \u001b[36mof\u001b[39m [\n \u001b[90m 309 |\u001b[39m       { label\u001b[33m:\u001b[39m \u001b[32m'OLD'\u001b[39m\u001b[33m,\u001b[39m endpoint\u001b[33m:\u001b[39m oldLotsEndpoint\u001b[33m,\u001b[39m list\u001b[33m:\u001b[39m \u001b[32m'list_of_yard'\u001b[39m\u001b[33m,\u001b[39m checked\u001b[33m:\u001b[39m \u001b[36mfalse\u001b[39m }\u001b[33m,\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts:306:25\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:23:31.092Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/webkit-76816a3ea8372cef922d-bf761e4296a39715c8dc-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-15T03-22-37-351Z-seller-dashboard-2a78b310/artifacts/seller-dashboard-Seller-Da-1b4ea-list-independently-of-yards-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller-dashboard/seller-dashboard.spec.ts",
+                        "column": 25,
+                        "line": 306
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-632888c2c14f5a5f91ae",
+              "file": "seller-dashboard.spec.ts",
+              "line": 301,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-09 account menu exposes its options and closes with the caret",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:26.862Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6607,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:41.489Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7244,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:46.857Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 7725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:52.642Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 7046,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:42.144Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-3c6e5de27bb3acd2ef9c",
+              "file": "seller-dashboard.spec.ts",
+              "line": 331,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-10 desktop dashboard fits the viewport",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:32.256Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9181,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:49.727Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 10424,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:55.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 13693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:25:02.756Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 13513,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:50.186Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-434798574f30f87dad5c",
+              "file": "seller-dashboard.spec.ts",
+              "line": 356,
+              "column": 3
+            },
+            {
+              "title": "SCA-SELLER-11 tablet layout shows both full column sets",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:39.475Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Tablet lot header, row and subtotal measurements",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJyZWdpb24iOiAiRGFzaGJvYXJkRmllbGRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjU3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjg3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzVG90YWxfTEZTIiwKICAgICJsZWZ0IjogMTg3LjEyNSwKICAgICJyaWdodCI6IDc0NS43MzQzNzUsCiAgICAiY2xpZW50V2lkdGgiOiA2NTcsCiAgICAic2Nyb2xsV2lkdGgiOiA2NTcKICB9Cl0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9859,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:24:58.926Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Tablet lot header, row and subtotal measurements",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJyZWdpb24iOiAiRGFzaGJvYXJkRmllbGRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjU3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjg3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzVG90YWxfTEZTIiwKICAgICJsZWZ0IjogMTg3LjEyNSwKICAgICJyaWdodCI6IDc0NS43MzQzNzUsCiAgICAiY2xpZW50V2lkdGgiOiA2NTcsCiAgICAic2Nyb2xsV2lkdGgiOiA2NTcKICB9Cl0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 13114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:25:06.302Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Tablet lot header, row and subtotal measurements",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJyZWdpb24iOiAiRGFzaGJvYXJkRmllbGRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjU3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xMjUsCiAgICAicmlnaHQiOiA3NDUuNzM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjg3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzVG90YWxfTEZTIiwKICAgICJsZWZ0IjogMTg3LjEyNSwKICAgICJyaWdodCI6IDc0NS43MzQzNzUsCiAgICAiY2xpZW50V2lkdGgiOiA2NTcsCiAgICAic2Nyb2xsV2lkdGgiOiA2NTcKICB9Cl0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:25:16.456Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Tablet lot header, row and subtotal measurements",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJyZWdpb24iOiAiRGFzaGJvYXJkRmllbGRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xNDk5OTM4OTY0ODQzOCwKICAgICJyaWdodCI6IDc0NS43NDk5Njk0ODI0MjE5LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjU3CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ny4xNDk5OTM4OTY0ODQzOCwKICAgICJyaWdodCI6IDc0NS43NDk5Njk0ODI0MjE5LAogICAgImNsaWVudFdpZHRoIjogNjU3LAogICAgInNjcm9sbFdpZHRoIjogNjYxCiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzVG90YWxfTEZTIiwKICAgICJsZWZ0IjogMTg3LjE0OTk5Mzg5NjQ4NDM4LAogICAgInJpZ2h0IjogNzQ1Ljc0OTk2OTQ4MjQyMTksCiAgICAiY2xpZW50V2lkdGgiOiA2NTcsCiAgICAic2Nyb2xsV2lkdGgiOiA2NTcKICB9Cl0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 9845,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T03:25:03.713Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "Tablet lot header, row and subtotal measurements",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJyZWdpb24iOiAiRGFzaGJvYXJkRmllbGRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ni42MjUsCiAgICAicmlnaHQiOiA3NDYuMjM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjU5LAogICAgInNjcm9sbFdpZHRoIjogNjU5CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzX0xGUyIsCiAgICAibGVmdCI6IDE4Ni42MjUsCiAgICAicmlnaHQiOiA3NDYuMjM0Mzc1LAogICAgImNsaWVudFdpZHRoIjogNjQ2LAogICAgInNjcm9sbFdpZHRoIjogNjc2CiAgfSwKICB7CiAgICAicmVnaW9uIjogIkRhc2hib2FyZFlhcmRSZXN1bHRzVG90YWxfTEZTIiwKICAgICJsZWZ0IjogMTg2LjYyNSwKICAgICJyaWdodCI6IDc0Ni4yMzQzNzUsCiAgICAiY2xpZW50V2lkdGgiOiA2NTksCiAgICAic2Nyb2xsV2lkdGgiOiA2NTkKICB9Cl0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "76816a3ea8372cef922d-e05925b72edc21e4573b",
+              "file": "seller-dashboard.spec.ts",
+              "line": 368,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T03:22:37.353Z",
+    "duration": 167573.342,
+    "expected": 40,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
