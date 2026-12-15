@@ -1,0 +1,589 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/login/playwright.config.ts",
+      "--project=chromium",
+      "--grep",
+      "SCA-LOGIN-08\\b",
+      "--repeat-each=5",
+      "--workers=1",
+      "--retries=0"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login",
+        "testIgnore": [],
+        "testMatch": "login.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login.spec.ts",
+      "file": "login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SCA-LOGIN-08 whitespace-only fields show actionable feedback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-918bc7bfd37a0e00e99f-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63268,
+                  "error": {
+                    "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                      "column": 8,
+                      "line": 254
+                    },
+                    "snippet": " \u001b[90m 252 |\u001b[39m     \u001b[36mconst\u001b[39m message \u001b[33m=\u001b[39m inline(page)\u001b[33m;\u001b[39m\n \u001b[90m 253 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message\u001b[33m,\u001b[39m \u001b[32m'Whitespace-only credentials show combined required-field feedback'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 254 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(combinedFeedback)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 255 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 256 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m       \u001b[36mconst\u001b[39m [field\u001b[33m,\u001b[39m feedback] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([password(page)\u001b[33m.\u001b[39mboundingBox()\u001b[33m,\u001b[39m message\u001b[33m.\u001b[39mboundingBox()])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                        "column": 8,
+                        "line": 254
+                      },
+                      "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n\n  252 |     const message = inline(page);\n  253 |     await expect.soft(message, 'Whitespace-only credentials show combined required-field feedback')\n> 254 |       .toHaveText(combinedFeedback);\n      |        ^\n  255 |     await expect.soft(message).toBeVisible();\n  256 |     await expect.poll(async () => {\n  257 |       const [field, feedback] = await Promise.all([password(page).boundingBox(), message.boundingBox()]);\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:19:23.849Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-918bc7bfd37a0e00e99f-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Whitespace sign-in response checks",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwU3RhdHVzIjogNDIyLAogICJ1c2VybmFtZVNlbnRBc1NwYWNlcyI6IHRydWUsCiAgInBhc3N3b3JkU2VudEFzU3BhY2VzIjogdHJ1ZSwKICAidXNlcm5hbWUiOiB0cnVlLAogICJwYXNzd29yZCI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts/login-SCA-LOGIN-08-whitesp-95f30-ds-show-actionable-feedback-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                    "column": 8,
+                    "line": 254
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-2edb41f7a2c5e6c952d0-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63429,
+                  "error": {
+                    "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                      "column": 8,
+                      "line": 254
+                    },
+                    "snippet": " \u001b[90m 252 |\u001b[39m     \u001b[36mconst\u001b[39m message \u001b[33m=\u001b[39m inline(page)\u001b[33m;\u001b[39m\n \u001b[90m 253 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message\u001b[33m,\u001b[39m \u001b[32m'Whitespace-only credentials show combined required-field feedback'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 254 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(combinedFeedback)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 255 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 256 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m       \u001b[36mconst\u001b[39m [field\u001b[33m,\u001b[39m feedback] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([password(page)\u001b[33m.\u001b[39mboundingBox()\u001b[33m,\u001b[39m message\u001b[33m.\u001b[39mboundingBox()])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                        "column": 8,
+                        "line": 254
+                      },
+                      "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n\n  252 |     const message = inline(page);\n  253 |     await expect.soft(message, 'Whitespace-only credentials show combined required-field feedback')\n> 254 |       .toHaveText(combinedFeedback);\n      |        ^\n  255 |     await expect.soft(message).toBeVisible();\n  256 |     await expect.poll(async () => {\n  257 |       const [field, feedback] = await Promise.all([password(page).boundingBox(), message.boundingBox()]);\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:20:28.497Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-2edb41f7a2c5e6c952d0-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Whitespace sign-in response checks",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwU3RhdHVzIjogNDIyLAogICJ1c2VybmFtZVNlbnRBc1NwYWNlcyI6IHRydWUsCiAgInBhc3N3b3JkU2VudEFzU3BhY2VzIjogdHJ1ZSwKICAidXNlcm5hbWUiOiB0cnVlLAogICJwYXNzd29yZCI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts/login-SCA-LOGIN-08-whitesp-95f30-ds-show-actionable-feedback-chromium-repeat1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                    "column": 8,
+                    "line": 254
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-1c34532a1d71dba9e2e4-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 62916,
+                  "error": {
+                    "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                      "column": 8,
+                      "line": 254
+                    },
+                    "snippet": " \u001b[90m 252 |\u001b[39m     \u001b[36mconst\u001b[39m message \u001b[33m=\u001b[39m inline(page)\u001b[33m;\u001b[39m\n \u001b[90m 253 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message\u001b[33m,\u001b[39m \u001b[32m'Whitespace-only credentials show combined required-field feedback'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 254 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(combinedFeedback)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 255 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 256 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m       \u001b[36mconst\u001b[39m [field\u001b[33m,\u001b[39m feedback] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([password(page)\u001b[33m.\u001b[39mboundingBox()\u001b[33m,\u001b[39m message\u001b[33m.\u001b[39mboundingBox()])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                        "column": 8,
+                        "line": 254
+                      },
+                      "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n\n  252 |     const message = inline(page);\n  253 |     await expect.soft(message, 'Whitespace-only credentials show combined required-field feedback')\n> 254 |       .toHaveText(combinedFeedback);\n      |        ^\n  255 |     await expect.soft(message).toBeVisible();\n  256 |     await expect.poll(async () => {\n  257 |       const [field, feedback] = await Promise.all([password(page).boundingBox(), message.boundingBox()]);\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:21:32.762Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-1c34532a1d71dba9e2e4-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Whitespace sign-in response checks",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwU3RhdHVzIjogNDIyLAogICJ1c2VybmFtZVNlbnRBc1NwYWNlcyI6IHRydWUsCiAgInBhc3N3b3JkU2VudEFzU3BhY2VzIjogdHJ1ZSwKICAidXNlcm5hbWUiOiB0cnVlLAogICJwYXNzd29yZCI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts/login-SCA-LOGIN-08-whitesp-95f30-ds-show-actionable-feedback-chromium-repeat2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                    "column": 8,
+                    "line": 254
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-b0fcf62158b8fd3bced7-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63264,
+                  "error": {
+                    "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                      "column": 8,
+                      "line": 254
+                    },
+                    "snippet": " \u001b[90m 252 |\u001b[39m     \u001b[36mconst\u001b[39m message \u001b[33m=\u001b[39m inline(page)\u001b[33m;\u001b[39m\n \u001b[90m 253 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message\u001b[33m,\u001b[39m \u001b[32m'Whitespace-only credentials show combined required-field feedback'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 254 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(combinedFeedback)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 255 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 256 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m       \u001b[36mconst\u001b[39m [field\u001b[33m,\u001b[39m feedback] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([password(page)\u001b[33m.\u001b[39mboundingBox()\u001b[33m,\u001b[39m message\u001b[33m.\u001b[39mboundingBox()])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                        "column": 8,
+                        "line": 254
+                      },
+                      "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n\n  252 |     const message = inline(page);\n  253 |     await expect.soft(message, 'Whitespace-only credentials show combined required-field feedback')\n> 254 |       .toHaveText(combinedFeedback);\n      |        ^\n  255 |     await expect.soft(message).toBeVisible();\n  256 |     await expect.poll(async () => {\n  257 |       const [field, feedback] = await Promise.all([password(page).boundingBox(), message.boundingBox()]);\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:22:36.670Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-b0fcf62158b8fd3bced7-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Whitespace sign-in response checks",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwU3RhdHVzIjogNDIyLAogICJ1c2VybmFtZVNlbnRBc1NwYWNlcyI6IHRydWUsCiAgInBhc3N3b3JkU2VudEFzU3BhY2VzIjogdHJ1ZSwKICAidXNlcm5hbWUiOiB0cnVlLAogICJwYXNzd29yZCI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts/login-SCA-LOGIN-08-whitesp-95f30-ds-show-actionable-feedback-chromium-repeat3/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                    "column": 8,
+                    "line": 254
+                  }
+                }
+              ],
+              "status": "unexpected"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-6ea2df6df560f10285ad-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63347,
+                  "error": {
+                    "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n",
+                    "stack": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                      "column": 8,
+                      "line": 254
+                    },
+                    "snippet": " \u001b[90m 252 |\u001b[39m     \u001b[36mconst\u001b[39m message \u001b[33m=\u001b[39m inline(page)\u001b[33m;\u001b[39m\n \u001b[90m 253 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message\u001b[33m,\u001b[39m \u001b[32m'Whitespace-only credentials show combined required-field feedback'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 254 |\u001b[39m       \u001b[33m.\u001b[39mtoHaveText(combinedFeedback)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 255 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(message)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 256 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m       \u001b[36mconst\u001b[39m [field\u001b[33m,\u001b[39m feedback] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([password(page)\u001b[33m.\u001b[39mboundingBox()\u001b[33m,\u001b[39m message\u001b[33m.\u001b[39mboundingBox()])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                        "column": 8,
+                        "line": 254
+                      },
+                      "message": "Error: Whitespace-only credentials show combined required-field feedback\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#logRes')\nExpected: \u001b[32m\"Username & Password Required!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Whitespace-only credentials show combined required-field feedback locator('#logRes') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('#logRes')\u001b[22m\n\u001b[2m    123 × locator resolved to <div id=\"logRes\" class=\"col-12 p-0 m-0\"></div>\u001b[22m\n\u001b[2m        - unexpected value \"\"\u001b[22m\n\n\n  252 |     const message = inline(page);\n  253 |     await expect.soft(message, 'Whitespace-only credentials show combined required-field feedback')\n> 254 |       .toHaveText(combinedFeedback);\n      |        ^\n  255 |     await expect.soft(message).toBeVisible();\n  256 |     await expect.poll(async () => {\n  257 |       const [field, feedback] = await Promise.all([password(page).boundingBox(), message.boundingBox()]);\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts:254:8"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T07:23:41.192Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/20261215T071922Z-login-whitespace-B6DCCCAA/chromium-41d3fd2474a19feb00a1-6ea2df6df560f10285ad-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Whitespace sign-in response checks",
+                      "contentType": "application/json",
+                      "body": "ewogICJodHRwU3RhdHVzIjogNDIyLAogICJ1c2VybmFtZVNlbnRBc1NwYWNlcyI6IHRydWUsCiAgInBhc3N3b3JkU2VudEFzU3BhY2VzIjogdHJ1ZSwKICAidXNlcm5hbWUiOiB0cnVlLAogICJwYXNzd29yZCI6IHRydWUKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/20261215T071922Z-login-whitespace-B6DCCCAA/artifacts/login-SCA-LOGIN-08-whitesp-95f30-ds-show-actionable-feedback-chromium-repeat4/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/login/login.spec.ts",
+                    "column": 8,
+                    "line": 254
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-918bc7bfd37a0e00e99f",
+          "file": "login.spec.ts",
+          "line": 201,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T07:19:23.595Z",
+    "duration": 321768.906,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
