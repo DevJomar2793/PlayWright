@@ -13,6 +13,8 @@ Follow this sequence: Explore → Plan → Script → Review → Test → Report
 - Use Playwright MCP to explore the actual application before writing scripts.
 - Understand the functionality, navigation, user flows, and business rules within the requested scope.
 - Inspect relevant UI elements, forms, buttons, links, dropdowns, tables, and validation messages.
+- Inventory images and logos within the requested scope. Check that their resources load, they are visible at relevant viewport sizes, and they are not broken, clipped, or unintentionally distorted. Record their accessible text when applicable.
+- Inventory videos and embedded media within the requested scope. When present, check loading and playback, pause and resume, seeking, volume and mute, fullscreen, and available controls. Inspect relevant media requests and errors. Record controls that cannot be verified and confirm when no video is present.
 - Identify reliable locators and relevant API requests when accessible.
 - Document observed behavior, potential issues, and missing requirements. Do not assume unverified behavior is correct.
 
