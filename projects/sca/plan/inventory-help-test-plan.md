@@ -68,13 +68,13 @@ Only the page document and static resources were observed in network traffic. No
 
 **Expected:** The input must make any truncation visible and retain a consistent value after focus moves. In Chromium, the recorded entries became `111` and `(532) 423-4234`. Allowed SIC format and phone length need confirmation before asserting that the truncation itself is a defect.
 
-### SCA-IH-08 — Optional fields and notes
+### SCA-IH-08 — Optional SIC, company, name, and notes
 
-**Priority:** P2. **Type:** Edge, positive. **Requirement status:** Company and Name are visually marked optional; Notes has no required marker.
+**Priority:** P2. **Type:** Edge, positive. **Requirement status:** The QA Engineer confirmed SIC # is optional. Company and Name are visually marked optional; Notes has no required marker.
 
-**Steps:** Fill Issue, Box, Email, and Contact Number with synthetic data. Leave Company, Name, and Notes empty; click **Submit Message**. Repeat with Notes populated, including the recorded Shift-click, and inspect the dialog and retained values after Cancel.
+**Steps:** Fill Issue, Box, Email, and Contact Number with synthetic data. Leave SIC #, Company, Name, and Notes empty; click **Submit Message**. Repeat with Notes populated, including the recorded Shift-click, and inspect the dialog and retained values after Cancel. Check that SIC # stays empty throughout.
 
-**Expected:** The optional fields can remain empty through the first confirmation step, and populated Notes remain unchanged after Cancel. If the page rejects missing optional values, record the actual feedback for requirement review. No final submission occurs.
+**Expected:** SIC # and the other optional fields can remain empty through the first confirmation step. SIC # remains empty after Cancel, and populated Notes remain unchanged after Cancel. No final submission occurs.
 
 ### SCA-IH-09 — Form and logo accessibility
 

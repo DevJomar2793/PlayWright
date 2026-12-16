@@ -20,7 +20,7 @@ Reviewed December 16, 2026, after QA Engineer approval of the [plan](../plan/inv
 | SCA-IH-05 | Six fresh-context required/invalid-email variants | Records feedback and dialog appearance. Exact messages and stage of enforcement are unconfirmed, so these are observational checks with a firm no-submission assertion. |
 | SCA-IH-06 | Four fresh-context box-length/character variants | Asserts the confirmed five-character storage limit, records confirmation behavior, and makes no numeric-only assertion before the business rule is confirmed. |
 | SCA-IH-07 | Recorded overflow and apparent mask-length SIC and phone values after blur in separate contexts | Detects post-entry changes and records actual masked values. Allowed formats remain unconfirmed. |
-| SCA-IH-08 | Optional fields empty and Notes populated across Cancel | Checks confirmation, value retention, and no POST. |
+| SCA-IH-08 | Optional SIC #, Company, Name, and Notes empty; Notes populated across Cancel | Checks confirmation with SIC # empty, its retention after both cancellations, Notes retention, and no POST. Updated after the QA Engineer confirmed SIC # is optional. |
 | SCA-IH-09 | Field and logo accessible names, keyboard order | Snapshot assertions are expected to flag the missing names observed in exploration; the finding is not suppressed. |
 | SCA-IH-10 | Mobile viewport, all form controls, contact section, image loading and proportions | Routed only to `mobile-pixel-7` and `mobile-iphone-13` by `@mobile` project filters. |
 | SCA-IH-11 | Page errors, failed requests, warnings across load, dialog, Cancel | Expected to expose the known `helper.js`, SweetAlert2, and `workerContactUs.js` messages. The assertions remain strict. |

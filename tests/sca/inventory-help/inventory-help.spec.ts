@@ -265,26 +265,27 @@ for (const sample of [
   });
 }
 
-test("SCA-IH-08 optional fields can be empty at confirmation", async ({
+test("SCA-IH-08 optional SIC and other fields can be empty at confirmation", async ({
   page,
 }) => {
   await openForm(page);
   await page.locator("#issue").selectOption(issue);
   await page.locator("#box-number").fill("12345");
-  await page.locator("#sic").fill("1111");
   await page.locator("#email").fill("qa@example.invalid");
   await page.locator("#masknumber").fill("(532) 423-4234");
+  await expect(page.locator("#sic")).toBeEmpty();
   const posts = observeFormPosts(page);
   await page.getByRole("button", { name: "Submit Message" }).click();
   await expect(dialogFor(page)).toBeVisible();
   await dialogFor(page).getByRole("button", { name: "Cancel" }).click();
-  for (const id of ["company", "name", "notes"])
+  for (const id of ["sic", "company", "name", "notes"])
     await expect(page.locator(`#${id}`)).toBeEmpty();
   await page.locator("#notes").click({ modifiers: ["Shift"] });
   await page.locator("#notes").fill(recorded.notes);
   await page.getByRole("button", { name: "Submit Message" }).click();
   await expect(dialogFor(page)).toBeVisible();
   await dialogFor(page).getByRole("button", { name: "Cancel" }).click();
+  await expect(page.locator("#sic")).toBeEmpty();
   await expect(page.locator("#notes")).toHaveValue(recorded.notes);
   expect(posts).toEqual([]);
 });
