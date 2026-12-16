@@ -23,6 +23,7 @@ Follow this sequence: Explore → Plan → Script → Review → Test → Report
 - Create test scenarios based on exploration and confirmed requirements.
 - Include positive, negative, boundary, and edge cases where applicable.
 - Define test steps, test data, expected results, and priorities.
+- Keep test cases in ID order in plan Markdown files. Give each case its own spaced section and show its priority within that section.
 - Identify dependencies, assumptions, and any required API or database validation.
 - Present the test plan and wait for QA Engineer approval before scripting.
 
