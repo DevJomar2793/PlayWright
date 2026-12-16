@@ -1,0 +1,783 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/inventory-help/playwright.config.ts",
+      "inventory-help.spec.ts",
+      "--project=chrome",
+      "--project=edge",
+      "--list"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": [
+          "inventory-help.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": "inventory-help.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/inventory-help",
+        "testIgnore": [],
+        "testMatch": "inventory-help.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-16T09-08-47-115Z-inventory-help-f51ec521/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "inventory-help.spec.ts",
+      "file": "inventory-help.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SCA-IH-01 public Inventory Help page and form load",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-0a1fbdf77a3c4bdff5d7",
+          "file": "inventory-help.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-02 recorded field sequence retains and masks values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-e97cbaa2941b56c5bd1d",
+          "file": "inventory-help.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-03 first submit opens confirmation without a form POST",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-ab93bf6e799c13a07b80",
+          "file": "inventory-help.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-04 Cancel preserves form values without a form POST",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-3ff589532b356e316d4a",
+          "file": "inventory-help.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-05 validation observation: all",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-3a8282b5dbcf5129f728",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-05 validation observation: issue",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-91428cad1c9e2ca5209e",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-05 validation observation: box",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-dabd1449aa5b411d09e6",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-05 validation observation: email",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-d26650829aec3363f822",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-05 validation observation: phone",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-eda1a5e75e36ee62cb54",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-05 validation observation: invalid email",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-930770b9d4730fd96964",
+          "file": "inventory-help.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-06 box boundary: 1234",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-5acdfebe392c6af41f6a",
+          "file": "inventory-help.spec.ts",
+          "line": 141,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-06 box boundary: 12345",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-080c5e1927d9e17cc93d",
+          "file": "inventory-help.spec.ts",
+          "line": 141,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-06 box boundary: 123456",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-a6ed333f03e287e83672",
+          "file": "inventory-help.spec.ts",
+          "line": 141,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-06 box boundary: asdas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-35167aee1df46bf0a0e2",
+          "file": "inventory-help.spec.ts",
+          "line": 141,
+          "column": 3
+        },
+        {
+          "title": "SCA-IH-07 SIC and phone masks are stable after blur",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-c404b7bb4554f5076be6",
+          "file": "inventory-help.spec.ts",
+          "line": 157,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-08 optional fields can be empty at confirmation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-c2af9dbdb5962719b214",
+          "file": "inventory-help.spec.ts",
+          "line": 169,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-09 form fields and logo have accessible names",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-aefe9ea584a97b3fcfc6",
+          "file": "inventory-help.spec.ts",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "title": "SCA-IH-11 form journey has no page errors or failed resources",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [],
+              "status": "skipped"
+            },
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "a82089c569b4f8ade4dc-d4723de83193987f15de",
+          "file": "inventory-help.spec.ts",
+          "line": 230,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T09:08:47.118Z",
+    "duration": 118.48199999999997,
+    "expected": 0,
+    "skipped": 36,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
