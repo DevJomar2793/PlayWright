@@ -1,0 +1,776 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/cdb/login/playwright.config.ts",
+      "--project=edge"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": [
+          "login.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login",
+        "testIgnore": [],
+        "testMatch": "login.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://cdb.dev.ckt.ph/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login.spec.ts",
+      "file": "login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CDB-LOGIN-01 page content and controls",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1626,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:08.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-83c052c7e9f05e8e81aa",
+          "file": "login.spec.ts",
+          "line": 135,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-02 show and hide password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:12.865Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-581f8cc0f976601add95",
+          "file": "login.spec.ts",
+          "line": 153,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-03 configured credentials open dashboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1258,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:13.876Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-15e5149aa9106b8c96a8",
+          "file": "login.spec.ts",
+          "line": 167,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-04 incorrect password is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:15.136Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-2035cf3982501a890bb6",
+          "file": "login.spec.ts",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-05 incorrect email is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:16.709Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-423842bf2155bada7623",
+          "file": "login.spec.ts",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-06 both incorrect credentials are rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1387,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:19.688Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-f59b6aa7c2c5339d04ed",
+          "file": "login.spec.ts",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-07 email is required",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:21.077Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-4c10c9f060e41f696391",
+          "file": "login.spec.ts",
+          "line": 196,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-08 password is required",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:23.776Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-55b26570d9566826590d",
+          "file": "login.spec.ts",
+          "line": 201,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-09 both fields are required",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:26.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-590b4c9d5970fd86fe2d",
+          "file": "login.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-10 whitespace-only email blocks login",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1308,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:27.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-d9b62e072b1a55b9ab63",
+          "file": "login.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-11 home links preserve signed-out state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Back to home: verify the login-page link",
+                      "duration": 556
+                    },
+                    {
+                      "title": "Back to home: navigate to the public homepage",
+                      "duration": 403
+                    },
+                    {
+                      "title": "Back to home: preserve the signed-out session",
+                      "duration": 317
+                    },
+                    {
+                      "title": "SCA Contact Database home: verify the login-page link",
+                      "duration": 582
+                    },
+                    {
+                      "title": "SCA Contact Database home: navigate to the public homepage",
+                      "duration": 305
+                    },
+                    {
+                      "title": "SCA Contact Database home: preserve the signed-out session",
+                      "duration": 592
+                    }
+                  ],
+                  "startTime": "2026-12-17T05:53:28.806Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-18db067d6d1c16f52814",
+          "file": "login.spec.ts",
+          "line": 244,
+          "column": 1
+        },
+        {
+          "title": "CDB-LOGIN-12 desktop layout and diagnostics",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T05:53:32.115Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-34e9c67c87431f92b080",
+          "file": "login.spec.ts",
+          "line": 276,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "CDB-LOGIN-13 no-JavaScript credential exposure",
+          "file": "login.spec.ts",
+          "line": 297,
+          "column": 6,
+          "specs": [
+            {
+              "title": "synthetic credentials must not appear in URL query",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/screen_shots/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/edge-43158051456e-0.png"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2496,
+                      "error": {
+                        "message": "Error: Outgoing login request must not contain an email query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Outgoing login request must not contain an email query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts:318:95",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                          "column": 95,
+                          "line": 318
+                        },
+                        "snippet": " \u001b[90m 316 |\u001b[39m     \u001b[36mawait\u001b[39m secret(page)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 317 |\u001b[39m     \u001b[90m// Inspect only key presence. Never report or attach query values.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 318 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39memail\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 319 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39mpassword\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 320 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'email'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 321 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'password'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                            "column": 95,
+                            "line": 318
+                          },
+                          "message": "Error: Outgoing login request must not contain an email query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n \u001b[90m 316 |\u001b[39m     \u001b[36mawait\u001b[39m secret(page)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 317 |\u001b[39m     \u001b[90m// Inspect only key presence. Never report or attach query values.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 318 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39memail\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 319 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39mpassword\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 320 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'email'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 321 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'password'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts:318:95\u001b[22m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                            "column": 100,
+                            "line": 319
+                          },
+                          "message": "Error: Outgoing login request must not contain a password query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n \u001b[90m 317 |\u001b[39m     \u001b[90m// Inspect only key presence. Never report or attach query values.\u001b[39m\n \u001b[90m 318 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39memail\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 319 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39mpassword\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 320 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'email'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 321 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'password'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 322 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts:319:100\u001b[22m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                            "column": 103,
+                            "line": 320
+                          },
+                          "message": "Error: Final login URL must not contain an email query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n \u001b[90m 318 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39memail\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 319 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39mpassword\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 320 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'email'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 321 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'password'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 322 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 323 |\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts:320:103\u001b[22m"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                            "column": 108,
+                            "line": 321
+                          },
+                          "message": "Error: Final login URL must not contain a password query key\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n \u001b[90m 319 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(outgoing\u001b[33m.\u001b[39mpassword\u001b[33m,\u001b[39m \u001b[32m'Outgoing login request must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 320 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'email'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain an email query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 321 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mhas(\u001b[32m'password'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Final login URL must not contain a password query key'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 322 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 323 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 324 |\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts:321:108\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T05:53:32.866Z",
+                      "annotations": [
+                        {
+                          "type": "screenshot",
+                          "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/screen_shots/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/edge-43158051456e-0.png"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-17T05-53-08-715Z-cdb-login-f53bc8b2/artifacts/login-CDB-LOGIN-13-no-Java-d18a5-ust-not-appear-in-URL-query-edge/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/login/login.spec.ts",
+                        "column": 95,
+                        "line": 318
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "41d3fd2474a19feb00a1-a402aa35148520d9d73f",
+              "file": "login.spec.ts",
+              "line": 299,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T05:53:08.717Z",
+    "duration": 27469.213,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
