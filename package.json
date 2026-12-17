@@ -9,7 +9,8 @@
     "test:sca-seller-dashboard": "playwright test --config=tests/sca/seller-dashboard/playwright.config.ts",
     "test:sca-inventory-help": "playwright test --config=tests/sca/inventory-help/playwright.config.ts inventory-help.spec.ts",
     "test:cdb-landing": "playwright test --config=tests/cdb/landing/playwright.config.ts",
-    "test:cdb-login": "playwright test --config=tests/cdb/login/playwright.config.ts"
+    "test:cdb-login": "playwright test --config=tests/cdb/login/playwright.config.ts",
+    "test:cdb-dashboard": "playwright test --config=tests/cdb/dashboard/playwright.config.ts dashboard.spec.ts"
   },
   "keywords": [],
   "type": "commonjs",
