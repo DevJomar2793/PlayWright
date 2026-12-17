@@ -20,7 +20,6 @@ export default defineConfig({
   outputDir: path.join(results, 'artifacts'),
   reporter: process.argv.includes('--list') ? [['list']] : [
     ['list'],
-    ['html', { outputFolder: path.join(results, 'html'), open: 'never' }],
     ['json', { outputFile: path.join(results, 'results.json') }],
   ],
   use: {
