@@ -65,6 +65,7 @@ Follow this sequence: Explore → Plan → Script → Review → Test → Report
 - Document confirmed bugs with reproduction steps, expected results, actual results, and available evidence.
 - Identify untested scenarios and limitations.
 - Generate or reference the Playwright HTML report when configured and available.
+- When a single-file HTML report is requested, generate exactly one self-contained HTML deliverable in the repository-root `test-results/` folder. Include every test result available in the selected execution source, with test ID/name, browser project, execution status, relevant error details, and screenshot evidence where available. Embed styling, scripts, and images in that file; do not create companion HTML files or external report assets. State the source run and distinguish unexecuted or unavailable cases from passed, failed, skipped, and blocked cases. If original screenshots are missing, say so; label any later UI captures as supplemental evidence rather than execution screenshots.
 - Never claim that a test passed or was executed without actual execution evidence.
 
 ## Standard Folder Structure
@@ -80,13 +81,17 @@ projects/<project-name>/
 
 tests/<project-name>/<feature-name>/
 └── <feature-name>.spec.ts
+
+test-results/
+└── <project-name>-<feature-name>-<run-id>.html  # requested standalone report
 ```
 
-- Save all generated documentation, exploration reports, test plans, screenshots, and execution results within `projects/<project-name>/`.
+- Save generated documentation, exploration reports, test plans, screenshots, and execution results within `projects/<project-name>/`. A requested standalone HTML deliverable is the exception and belongs in root `test-results/`.
 - `exploration/` contains exploration reports, supporting exploration files, and documentation with "exploration" in the filename.
 - `plan/` contains test plans and documentation with "plan" in the filename.
 - `screen_shots/` contains every screenshot captured during exploration or execution, including failure screenshots and screenshots attached to reports. Use a unique run subfolder when grouping execution evidence.
 - `results/` contains execution results, testing reports, script review findings, machine-readable output, HTML reports, traces, videos, and files with "result" in the filename. Use `results/<run-id>/` for each execution and preserve prior evidence.
+- `test-results/` contains only requested self-contained HTML deliverables. Build them from actual execution evidence; do not move, delete, or overwrite the source run's project-local results or screenshots.
 - Keep other generated project documentation within its `projects/<project-name>/` directory, organizing it by purpose without creating duplicate copies or unnecessary folders.
 - Save every executable Playwright test script within `tests/<project-name>/<feature-name>/`. SCA landing uses `tests/sca/landing/landing.spec.ts` and SCA login uses `tests/sca/login/login.spec.ts`. Never save executable test scripts inside `projects/`.
 - Keep application-specific executable fixtures and helpers with the relevant tests. Shared root configuration, package files, environment files, and `AGENTS.md` retain their existing roles.
@@ -106,7 +111,7 @@ tests/<project-name>/<feature-name>/
 - Whenever adding, renaming, or removing an automation script, update its corresponding npm entry in `package.json` in the same change. Preserve unrelated commands, remove obsolete test entries, avoid duplicate names, and resolve conflicting definitions explicitly. Register commands only for scripts that exist.
 - Reuse shared Playwright configuration and existing fixtures where appropriate. Keep application-specific helpers with the relevant tests. Keep credentials out of npm commands, logs, and documentation.
 - Configure Playwright `outputDir` as `projects/<project-name>/results/<run-id>/artifacts/`, HTML reports as its sibling `html/`, and machine-readable results within the run directory. The HTML reporter directory and test output directory must not overlap or contain one another. Configure screenshots and screenshot attachments to use `projects/<project-name>/screen_shots/<run-id>/`. Creating folders alone does not redirect Playwright artifacts. Preserve unique run IDs across workers and never overwrite completed evidence. Forwarded options must preserve the selected project's destinations.
-- View HTML reports directly with `npx playwright show-report projects/<project-name>/results/<run-id>/html`. No npm report alias is required. Choose the intended run explicitly; never substitute another project's report.
+- View a configured per-run Playwright HTML report with `npx playwright show-report projects/<project-name>/results/<run-id>/html`. Open a requested standalone report directly from `test-results/<project-name>-<feature-name>-<run-id>.html`. No npm report alias is required. Choose the intended run explicitly; never substitute another project's report.
 - Validate browser selection and exact script discovery with `--list` for the default, single-browser, multiple-browser, and applicable mobile commands. When authorized to execute, verify the actual browser names and outcomes in the HTML and machine-readable reports. Report passes, failures, skipped tests, and blocked coverage separately. Chrome and Edge require those browser channels installed. Chromium, Firefox, and WebKit require the corresponding Playwright installations.
 - Command registration, headed/debug options, browser selection, and discovery do not bypass test-plan or script-execution approval checkpoints. Review runner/configuration changes before executing affected tests.
 

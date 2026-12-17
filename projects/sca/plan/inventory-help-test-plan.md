@@ -4,11 +4,11 @@
 
 ## Scope, data, and dependencies
 
-Use the [Inventory Help exploration](../exploration/inventory-help-codegen-exploration.md) and the recorded `tests/sca/inventory-help/inventory-help.spec.ts` as the process reference. Cover the public `/inventory-help` form through its confirmation dialog, cancellation, field validation, responsive presentation, and relevant page resources. The recorded flow ends when **Submit Message** opens the dialog. Final **Submit**, backend delivery, email notification, and record deletion are outside this plan until a safe staging submission procedure and expected response are confirmed.
+Use the [Inventory Help exploration](../exploration/inventory-help-codegen-exploration.md) and the recorded `tests/sca/inventory-help/inventory-help.spec.ts` as the process reference. Cover the public `/inventory-help` form through its confirmation dialog, cancellation, field validation, responsive presentation, and relevant page resources. The recorded flow ends when **Submit Message** opens the dialog. The QA Engineer's later Box boundary instruction authorizes final **Submit** for valid SCA-IH-06 synthetic staging cases only; backend delivery, email notification, and record deletion remain outside this plan.
 
 Use `SCA_BASE_URL` from the root environment configuration; no account credentials were needed in exploration. Use synthetic values only. The recorded values are `Delete a Single Unit`, `asdas`, `1111`, `Test Company`, `Test Name`, `Test@email.com`, `(532) 423-42343`, and `Test Text`. The phone and SIC inputs masked those entries to `(532) 423-4234` and `111` in the explored browser. Do not use a real box number, SIC, personal email, or phone number. Start each case in a fresh browser context. Run desktop cases on the five configured desktop projects after the normal approvals; tag the mobile layout case `@mobile` for the configured mobile projects.
 
-Only the page document and static resources were observed in network traffic. No Inventory Help submission endpoint or response schema was observed. API checks in this plan cover the document response and the absence of a submission request before final confirmation. No database check is planned without authorized read-only access and a confirmed schema mapping.
+The initial exploration observed the page document and static resources but no final save request. Later inspection of the live form script identified the `POST /api/v1/store-inventory-help` path and a business `status` field used by its success flow. SCA-IH-06 checks the actual response; other API checks cover the document response and absence of a submission request before final confirmation. No database check is planned without authorized read-only access and a confirmed schema mapping.
 
 ## Proposed cases
 
@@ -54,11 +54,11 @@ Only the page document and static resources were observed in network traffic. No
 
 ### SCA-IH-06 — Box identifier length and character handling
 
-**Priority:** P1. **Type:** Negative, boundary. **Requirement status:** `maxlength=5` is confirmed; whether letters are valid box identifiers is unconfirmed.
+**Priority:** P1. **Type:** Positive and negative boundary. **Requirement status:** The QA Engineer confirmed that Box must contain exactly five characters. Character class was not restricted.
 
-**Steps:** Enter four, five, and six characters into Box in separate fresh contexts. Include a five-letter value such as recorded `asdas`. Read the stored value and first-click feedback without final submission.
+**Steps:** Enter four, five, and six characters into Box in separate fresh contexts. Include a five-letter value such as recorded `asdas`. Fill all other required fields with synthetic data and select the non-destructive `Other` issue. For every value, click **Submit Message**. If confirmation appears, click its final **Submit** and inspect the staging save response. If validation blocks confirmation, check that no save request was sent.
 
-**Expected:** No stored value exceeds five characters. Record whether a short or alphabetic value reaches confirmation and any visible validation. The recorded five-letter value did reach confirmation in Chromium. Numeric-only and exactly-five-digit acceptance criteria need a confirmed business rule before these observations are judged as pass or fail.
+**Expected:** Four- and six-character attempts cannot save, whether blocked before confirmation or rejected by the final save response. Exactly five characters, including five letters, can save: one request returns HTTP 200 with business `status: 200`, and the success message appears. Silent truncation of a six-character attempt followed by a successful save does not satisfy the rule.
 
 ### SCA-IH-07 — SIC and phone mask boundaries
 
@@ -102,10 +102,10 @@ Only the page document and static resources were observed in network traffic. No
 
 ## Review decisions before scripting
 
-- Confirm whether Box must be exactly five numeric digits and whether a short or alphabetic value should be blocked before the confirmation dialog.
+- Box must contain exactly five characters, as confirmed by the QA Engineer. A numeric-only restriction was not specified; the five-letter case remains part of SCA-IH-06.
 - Confirm the intended SIC format, phone length, and whether silently dropping extra input is acceptable.
 - Confirm the required-field and invalid-email feedback text and whether it belongs before or after the first confirmation step.
-- Decide whether any *final* **Submit** check is needed in a later plan. That would require approved synthetic records, a safe staging submission procedure, and the expected API response and UI outcome.
+- Final **Submit** is authorized for SCA-IH-06 synthetic staging boundary checks. Other cases still stop at confirmation.
 
 ## Approval checkpoint
 

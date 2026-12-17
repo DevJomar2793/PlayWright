@@ -24,7 +24,9 @@ const fields = [
   "notes",
 ];
 
-test.skip(!process.env.SCA_BASE_URL?.trim(), "Blocked: missing SCA_BASE_URL");
+const scaBaseURL = process.env.SCA_BASE_URL?.trim();
+test.skip(!scaBaseURL, "Blocked: missing SCA_BASE_URL");
+test.use({ baseURL: scaBaseURL });
 
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status === testInfo.expectedStatus || page.isClosed()) return;
@@ -50,6 +52,13 @@ async function openForm(page: Page) {
   await expect(
     page.getByRole("heading", { name: "Inventory Help" }),
   ).toBeVisible();
+  // Rocket Loader can show the form before its delegated submit handler is registered.
+  await expect.poll(() => page.evaluate(() => {
+    const jquery = (window as any).jQuery;
+    return Boolean(jquery?._data(document, "events")?.click?.some(
+      (handler: { selector?: string }) => handler.selector === ".contact-form button",
+    ));
+  })).toBe(true);
   return response;
 }
 
@@ -220,24 +229,60 @@ for (const missing of [
   });
 }
 
-for (const box of ["1234", "12345", "123456", "asdas"]) {
+for (const { box, canSave } of [
+  { box: "QA01", canSave: false },
+  { box: "QA012", canSave: true },
+  { box: "QA0123", canSave: false },
+  { box: "asdas", canSave: true },
+]) {
   test(`SCA-IH-06 box boundary: ${box}`, async ({ page }) => {
     await openForm(page);
-    await page.locator("#issue").selectOption(issue);
+    await page.locator("#issue").selectOption("Other");
     await page.locator("#box-number").fill(box);
     const stored = await page.locator("#box-number").inputValue();
     await page.locator("#email").fill("qa@example.invalid");
     await page.locator("#masknumber").fill("(532) 423-4234");
-    const posts = observeFormPosts(page);
+    await page.locator("#notes").fill("SCA-IH-06 synthetic boundary check");
+    const saves: Request[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST" && new URL(request.url()).pathname === "/api/v1/store-inventory-help") {
+        saves.push(request);
+      }
+    });
+
     await page.getByRole("button", { name: "Submit Message" }).click();
-    expect(stored.length).toBeLessThanOrEqual(5);
-    test
-      .info()
-      .annotations.push({
-        type: "box observation",
-        description: `input=${box}; stored=${stored}; dialog=${await dialogFor(page).isVisible()}`,
-      });
-    expect(posts).toEqual([]);
+    test.info().annotations.push({
+      type: "box boundary",
+      description: `entered=${box}; stored=${stored}; confirmation=${await dialogFor(page).isVisible()}`,
+    });
+
+    if (!canSave && !(await dialogFor(page).isVisible())) {
+      expect(saves, "invalid box length must not send a save request").toEqual([]);
+      return;
+    }
+
+    await expect(dialogFor(page)).toBeVisible();
+    const saveResponsePromise = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname === "/api/v1/store-inventory-help",
+      { timeout: 60_000 },
+    );
+    await dialogFor(page).getByRole("button", { name: "Submit", exact: true }).click();
+    const saveResponse = await saveResponsePromise;
+    const saveBody = await saveResponse.json();
+    expect(saves).toHaveLength(1);
+    const saved = saveResponse.status() === 200 && saveBody.status === 200;
+
+    if (!canSave) {
+      expect(saved, `a ${box.length}-character Box attempt must not be saved`).toBe(false);
+      return;
+    }
+
+    expect(stored).toBe(box);
+    expect(saveResponse.status()).toBe(200);
+    expect(saveBody.status).toBe(200);
+    await expect(dialogFor(page)).toContainText("Message successfully sent!");
   });
 }
 
