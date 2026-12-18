@@ -1,4 +1,5 @@
-import { test, expect, type Locator, type Page, type Response } from '@playwright/test';
+import { test, expect, type Locator, type Page, type Response, type TestInfo } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const baseURL = process.env.SCA_BASE_URL?.trim() ?? '';
@@ -9,8 +10,10 @@ test.beforeEach(() => {
   const missing = ['SCA_BASE_URL', 'SCA_USERNAME', 'SCA_PASSWORD']
     .filter(name => !process.env[name]?.trim());
   test.skip(missing.length > 0, 'Blocked: missing environment variables: ' + missing.join(', '));
-  test.skip(!staging || !/^https?:$/.test(staging.protocol) || !!staging.username || !!staging.password,
-    'Blocked: SCA_BASE_URL must be an authorized HTTP(S) staging URL.');
+  test.skip(!staging || staging.protocol !== 'https:'
+    || staging.hostname !== 'www-test.scrapcatapp.com'
+    || !!staging.username || !!staging.password,
+    'Blocked: SCA_BASE_URL must identify the authorized SCA staging site.');
 });
 
 test.afterEach(async ({ page }, info) => {
@@ -102,11 +105,33 @@ function readyCheckboxes(page: Page) {
   return page.locator('input[name="BRFS_check"]');
 }
 
-async function firstReadyBox(page: Page) {
-  const checkbox = readyCheckboxes(page).first();
+function generatedToken(info: TestInfo, purpose: string) {
+  const runId = process.env.SCA_LOT_RUN_ID;
+  if (!runId) throw new Error('SCA_LOT_RUN_ID is unavailable.');
+  return createHash('sha256')
+    .update([runId, info.project.name, info.testId, purpose].join(':'))
+    .digest('hex').slice(0, 12);
+}
+
+async function randomReadyBox(page: Page, info: TestInfo) {
+  const candidates = page.locator('input[name="BRFS_check"]:enabled:visible');
+  await expect(candidates.first()).toBeVisible();
+  const count = await candidates.count();
+  const index = Number.parseInt(generatedToken(info, 'ready-box').slice(0, 8), 16) % count;
+  const checkbox = candidates.nth(index);
   await expect(checkbox).toBeVisible();
   const code = (await checkbox.locator('xpath=ancestor::ul[1]/li[2]').innerText()).trim();
   expect(code, 'Ready box code').not.toBe('');
+  await info.attach('generated-ready-box-selection.json', {
+    body: Buffer.from(JSON.stringify({
+      runId: process.env.SCA_LOT_RUN_ID,
+      selectionToken: generatedToken(info, 'ready-box'),
+      candidateCount: count,
+      selectedIndex: index,
+      source: 'visible enabled ready-for-sale checkbox; no lot POST',
+    })),
+    contentType: 'application/json',
+  });
   return { checkbox, code };
 }
 
@@ -161,9 +186,9 @@ test('SCA-LOT-02 ready box rows and displayed totals', async ({ page }) => {
   expect(response.ok()).toBe(true);
 });
 
-test('SCA-LOT-03 selecting and removing a box updates the local list', async ({ page }) => {
+test('SCA-LOT-03 selecting and removing a box updates the local list', async ({ page }, info) => {
   await openCreateLot(page);
-  const { checkbox, code } = await firstReadyBox(page);
+  const { checkbox, code } = await randomReadyBox(page, info);
   const writes = recordWrites(page);
   await checkbox.check();
   await expect(checkbox).toBeChecked();
@@ -171,6 +196,39 @@ test('SCA-LOT-03 selecting and removing a box updates the local list', async ({ 
   await checkbox.uncheck();
   await expect(checkbox).not.toBeChecked();
   await expect(page.getByText(code, { exact: true })).toHaveCount(1);
+  // Verify the selected-list totals independently from the ready-list totals.
+  const selectedTotals = page.locator('ul').filter({
+    has: page.locator('li').filter({ hasText: /^Total$/ }),
+  }).last();
+  const assertSelectedTotals = async (count: number, units: number, feu: number) => {
+    await expect(async () => {
+      const cells = await selectedTotals.locator(':scope > li').allInnerTexts();
+      expect(Number(cells[1]), 'Selected box count').toBe(count);
+      expect(Number(cells[3]), 'Selected unit total').toBe(units);
+      expect(Number(cells[4]), 'Selected FEU total').toBeCloseTo(feu, 2);
+    }).toPass({ timeout: 60_000 });
+  };
+  await assertSelectedTotals(0, 0, 0);
+  const candidates = page.locator('input[name="BRFS_check"]:enabled:visible');
+  if (await candidates.count() >= 2) {
+    const otherIndex = await candidates.evaluateAll((elements, selectedCode) =>
+      elements.findIndex(element => element.closest('ul')?.querySelectorAll(':scope > li')[1]?.textContent?.trim() !== selectedCode), code);
+    const pair = [checkbox, candidates.nth(otherIndex)];
+    let units = 0;
+    let feu = 0;
+    for (const box of pair) {
+      const cells = await box.locator('xpath=ancestor::ul[1]').locator(':scope > li').allInnerTexts();
+      units += Number(cells[3].replace(/[^0-9.-]/g, ''));
+      feu += Number(cells[4].replace(/[^0-9.-]/g, ''));
+      await box.check();
+      await expect(page.getByText(cells[1].trim(), { exact: true })).toHaveCount(2);
+    }
+    await assertSelectedTotals(2, units, feu);
+    for (const box of pair) await box.uncheck();
+    await assertSelectedTotals(0, 0, 0);
+  } else {
+    info.annotations.push({ type: 'blocked', description: 'Two-box subscenario unavailable: fewer than two enabled ready boxes.' });
+  }
   expect(writes, 'Selection must not write lot data').toEqual([]);
 });
 
@@ -188,9 +246,9 @@ test('SCA-LOT-04 empty selection does not create a lot', async ({ page }, info) 
   }
 });
 
-test('SCA-LOT-05 create confirmation can be dismissed safely', async ({ page }) => {
+test('SCA-LOT-05 create confirmation can be dismissed safely', async ({ page }, info) => {
   await openCreateLot(page);
-  const { checkbox, code } = await firstReadyBox(page);
+  const { checkbox, code } = await randomReadyBox(page, info);
   await checkbox.check();
   const writes = recordWrites(page);
   await page.getByRole('button', { name: /Specify LOT Terms and Post on/ }).click();
@@ -205,14 +263,24 @@ test('SCA-LOT-05 create confirmation can be dismissed safely', async ({ page }) 
   expect(writes, 'Cancel must not create a lot').toEqual([]);
 });
 
-test('SCA-LOT-12 Cancel LOT dialog can be dismissed safely', async ({ page }) => {
+test('SCA-LOT-12 Cancel LOT dialog can be dismissed safely', async ({ page }, info) => {
   await openPendingLot(page);
   const writes = recordWrites(page);
   await page.getByRole('button', { name: /Click Here for More Options/ }).click();
   await page.getByRole('listitem').filter({ hasText: 'Cancel LOT' }).click();
   const dialog = page.getByRole('dialog', { name: 'Cancel LOT' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('textbox')).toBeVisible();
+  const reason = dialog.getByRole('textbox');
+  await expect(reason).toBeVisible();
+  const marker = 'QA automation cancellation ' + generatedToken(info, 'cancel-reason');
+  await reason.fill(marker);
+  await expect(reason).toHaveText(marker);
+  await info.attach('generated-cancel-reason.json', {
+    body: Buffer.from(JSON.stringify({
+      runId: process.env.SCA_LOT_RUN_ID, marker, submitted: false,
+    })),
+    contentType: 'application/json',
+  });
   await expect(dialog.getByRole('button', { name: 'Cancel LOT', exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(dialog).toBeHidden();
@@ -220,8 +288,14 @@ test('SCA-LOT-12 Cancel LOT dialog can be dismissed safely', async ({ page }) =>
   expect(writes, 'Dismissal must not cancel a lot').toEqual([]);
 });
 
-test('SCA-LOT-14 visible resources and mobile reachability @mobile', async ({ page }) => {
+test('SCA-LOT-14 create-lot resources and action reachability @mobile', async ({ page }) => {
   await openCreateLot(page, true);
+  const notice = page.getByRole('dialog', { name: 'ScrapCATapp Info' });
+  if (await notice.isVisible()) {
+    await expect(notice).toContainText('Optimized for Chrome');
+    await notice.getByRole('button', { name: 'Ok' }).click();
+    await expect(notice).toBeHidden();
+  }
   const visuals = await page.evaluate(() => ({
     viewport: innerWidth,
     width: document.documentElement.scrollWidth,
@@ -242,13 +316,21 @@ test('SCA-LOT-14 visible resources and mobile reachability @mobile', async ({ pa
   expect(visuals.media, 'No embedded media was observed in this flow').toBe(0);
   await expect(readyCheckboxes(page).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /Specify LOT Terms and Post on/ })).toBeVisible();
-  await openPendingLot(page, true);
-  await expect(page.locator('#bidstarts')).toBeVisible();
-  const termWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(termWidth, 'Pending term sheet must fit viewport').toBeLessThanOrEqual(visuals.viewport);
 });
 
-test('SCA-LOT-15 required requests and console errors', async ({ page }) => {
+test('SCA-LOT-14 pending term-sheet reachability @mobile', async ({ page }) => {
+  await signInAsSeller(page);
+  await openPendingLot(page, true);
+  await expect(page.locator('#bidstarts')).toBeVisible();
+  const geometry = await page.evaluate(() => ({
+    viewport: innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(geometry.documentWidth, 'Pending term sheet must fit viewport')
+    .toBeLessThanOrEqual(geometry.viewport);
+});
+
+test('SCA-LOT-15 required requests and console errors', async ({ page }, info) => {
   const errors: string[] = [];
   const failed: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -257,7 +339,7 @@ test('SCA-LOT-15 required requests and console errors', async ({ page }) => {
     if (readyPath.test(url.pathname)) failed.push(url.pathname);
   });
   await openCreateLot(page);
-  const { checkbox } = await firstReadyBox(page);
+  const { checkbox } = await randomReadyBox(page, info);
   await checkbox.check();
   await page.getByRole('button', { name: /Specify LOT Terms and Post on/ }).click();
   await expect(page.getByRole('dialog', { name: 'Create a LOT' })).toBeVisible();
