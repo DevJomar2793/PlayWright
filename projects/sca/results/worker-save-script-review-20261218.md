@@ -1,0 +1,37 @@
+# SCA Worker Save script review — 2026-12-18
+
+**Status:** Reviewed for the Seller-owner-authorized staging execution. The user authorized SCA-WORKER-05–09 Save submissions, synthetic `example.com` addresses without mailbox delivery, and retention of generated accounts. LIVE testing and modification of existing Workers remain excluded.
+
+## Coverage against the approved plan and exploration
+
+| Plan ID | Implementation | Data-changing risk |
+| --- | --- | --- |
+| SCA-WORKER-05 | Seven separate fresh-browser attempts for all-empty and each omitted field. Asserts exact dialog feedback, form location, and no Worker write request. | No record expected. |
+| SCA-WORKER-06 | Uses one existing synthetic `qa.worker.*@example.com` Worker row as a read-only duplicate username fixture. Asserts request keys and safe mapping, HTTP 200, JSON business error 404, UI message, and unchanged list count. | No record expected. |
+| SCA-WORKER-07 | Uses the same existing synthetic fixture for duplicate email with a new username. Asserts request keys and safe mapping, HTTP 200, JSON business error 403, UI message, and unchanged list count. | No record expected. |
+| SCA-WORKER-08 | Creates one unique synthetic Worker. Asserts the Save request, HTTP 200, JSON success body, final Worker List row and safe fields, and visible success feedback. Captures a sanitized final-state screenshot. | One account expected to remain in staging under the user's instruction. |
+| SCA-WORKER-09 | Three Save attempts for malformed email, whitespace email, and prefix-only username. Asserts exact UI feedback and no Worker write request. The existing read-only boundary case remains. | No record expected. Direct server enforcement beyond client validation remains unverified. |
+
+The generated username suffix and `example.com` email include a unique run identifier. Passwords use cryptographic random bytes and are kept in memory. The browser field is filled without logging the value; traces and videos are disabled. Failure handling clears the field before sanitized screenshots, and API evidence records only request keys, safe equality booleans, HTTP status, and the `Message`/`Result` response fields. The script does not edit or deactivate existing Workers. Duplicate checks use them only as fixtures.
+
+The request route captures the response body before page navigation, which addresses the response-body loss seen during MCP exploration. List checks use the generated username and compare first name, last name, email, and normalized mobile number. SCA-WORKER-08 retains a strict visible-feedback assertion because exploration observed successful navigation with no success message; a missing message must be reported as an application defect, not hidden.
+
+Non-executing Chromium discovery selected 21 Worker tests after the addition, including all SCA-WORKER-05–09 variants. `git diff --check` passed. Execute the Save cases only on Chromium in this authorization pass to keep successful account creation to one expected record; other desktop browser permutations remain unexecuted for Save behavior. The existing multi-browser read-only run is preserved separately.
+
+## First-run findings and targeted correction
+
+The first authorized Save run created the expected SCA-WORKER-08 account, returned the observed success JSON, and showed no visible success feedback. Two negative probes unexpectedly created accounts because they filled a generated username and then cleared the visible field; the Worker List retained the previously entered username on Save. To test the initial-prefix boundary without repeating that sequence, the revised SCA-WORKER-05 and 09 probes leave User Name untouched from page load. The duplicate tests also selected a newly generated record from the same run; fixture selection now chooses a pre-existing synthetic validation record with a nonempty suffix. The malformed-email expectation was updated to the exact current message `Email Invalid!`. These are material script changes, reviewed here before a focused rerun. The already created accounts are left in staging as the user authorized; SCA-WORKER-08 will not be rerun.
+
+The focused rerun passed the initial-prefix and malformed-email cases, but both duplicate cases showed `Username Invalid!` without a registration POST. A further read-only pre-Save assertion was added to each duplicate case to locate when the username changes. This assertion does not create a record; the tests will still submit only if the entered username remains intact.
+
+The pre-Save username assertions passed, then Save reset the visible field to its prefix and showed `Username Invalid!` before any registration POST. The request-capture helper now races the captured response with the error dialog and raises a specific no-POST error if local validation stops the request. This improves failure evidence without changing the expected duplicate API contract or creating a new record. The two duplicate cases alone are selected for a final diagnostic rerun.
+
+That diagnostic confirmed the local `Username Invalid!` outcome. A last fixture-specific check now selects the already created SCA-WORKER-08 synthetic account instead of an older validation account. This account's username and email passed the current Save form once, so it is a stronger duplicate fixture. The check remains non-creating unless the application incorrectly permits a duplicate; no other case is selected.
+
+## Updated random-data and POST API rules
+
+Reviewed the latest `prompts/random-test-data.md`. The duplicate tests now separate actual backend validation from mocked frontend response handling. Each SCA-WORKER-06/07 backend variant sends an actual POST with generated non-conflicting fields and one conflicting value from an existing generated QA Worker, checks the HTTP and JSON response, and confirms the Worker List count remains unchanged. Each UI variant submits unique generated form values through a route that fulfills the observed duplicate response locally; attachments label the source `mocked` and no backend result is claimed from that route. SCA-WORKER-08 remains the only intended actual creation case. Passwords remain in memory, request evidence contains only safe field names and equality booleans, and no direct malformed-value POST was added without a confirmed dry-run or rollback option. This revision has not yet been executed; the earlier duplicate-case failures remain the latest actual outcomes until a separately authorized run.
+
+The first run of this revision passed both mocked UI variants. The actual API variants stopped before POST because the seller ID helper parsed the first value after `/api/list_of_worker/`; the observed URL has a nonnumeric value followed by the numeric seller ID. The helper now uses only the final numeric segment. A read-only diagnostic run temporarily attached the full path; its attachment and report were sanitized to remove the nonnumeric value, and the script no longer stores that path. The actual API variants alone are selected for the next focused run.
+
+The corrected actual API variants then both passed. The backend returned HTTP 200 with JSON business errors `404 / Username already exists` and `403 / Email already exists`, and the Worker List count stayed at 34. The complete source-run accounting and the remaining SCA-WORKER-08 feedback failure are in [the Save result report](2026-12-18T07-14-25-423Z-worker-a79672d3/worker-save-test-results-20261218.md).

@@ -1,0 +1,1269 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/seller/worker/playwright.config.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])worker\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "worker.spec.ts",
+      "file": "worker.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SCA-WORKER-01 current worker list loads for the seller",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9475,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:16:56.505Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-list-summary.json",
+                      "contentType": "application/json",
+                      "body": "eyJodHRwU3RhdHVzIjoyMDAsInJlbmRlcmVkUm93cyI6MzR9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-12c65cb85edb3a78b1c2",
+          "file": "worker.spec.ts",
+          "line": 417,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-02 Add Worker starts with six usable fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:17:06.751Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-f36b84359f65b04f0f0a",
+          "file": "worker.spec.ts",
+          "line": 437,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-03 generated data follows recorded entry and edit order",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:17:12.197Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "generated-worker-data.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzc3MjI3OTQ2OCwKICAiZmlyc3ROYW1lIjogIkpvcmRhbiIsCiAgImxhc3ROYW1lIjogIlNhbnRvcyIsCiAgImVkaXRlZEZpcnN0TmFtZSI6ICJNb3JnYW4iLAogICJlZGl0ZWRMYXN0TmFtZSI6ICJSZXllcyIsCiAgInVzZXJuYW1lIjogIlFBLUpvbWFyLXFhMDMxYzEwd2hyIiwKICAiZW1haWwiOiAid29ya2VyLXFhMDMxYzEwd2hyQGV4YW1wbGUuaW52YWxpZCIsCiAgIm1vYmlsZUNhbmRpZGF0ZU5vdEVudGVyZWQiOiAiMjAyNTU1MDE1MyIsCiAgImRlbW9QYXNzd29yZCI6ICJbb21pdHRlZDsgbm8gcmVhbCBjcmVkZW50aWFsIHdhcyB1c2VkXSIKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-40b385c84b0a74b7d1f9",
+          "file": "worker.spec.ts",
+          "line": 454,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-04 Clear resets every transient entry",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-d422ad4b67affa480bbd-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 65720,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('User Name')\nExpected: \u001b[32m\"QA-Jomar-\"\u001b[39m\nReceived: \u001b[31m\"QA-Jomar-\u001b[7mqa041fmywig\u001b[27m\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByPlaceholder('User Name') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('User Name')\u001b[22m\n\u001b[2m    123 × locator resolved to <input id=\"UserW\" type=\"text\" name=\"UserW\" tabindex=\"3\" placeholder=\"User Name\" onkeypress=\"if (!window.__cfRLUnblockHandlers) return false; return event.charCode != 32\"/>\u001b[22m\n\u001b[2m        - unexpected value \"QA-Jomar-qa041fmywig\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('User Name')\nExpected: \u001b[32m\"QA-Jomar-\"\u001b[39m\nReceived: \u001b[31m\"QA-Jomar-\u001b[7mqa041fmywig\u001b[27m\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByPlaceholder('User Name') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('User Name')\u001b[22m\n\u001b[2m    123 × locator resolved to <input id=\"UserW\" type=\"text\" name=\"UserW\" tabindex=\"3\" placeholder=\"User Name\" onkeypress=\"if (!window.__cfRLUnblockHandlers) return false; return event.charCode != 32\"/>\u001b[22m\n\u001b[2m        - unexpected value \"QA-Jomar-qa041fmywig\"\u001b[22m\n\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:483:52",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                      "column": 52,
+                      "line": 483
+                    },
+                    "snippet": " \u001b[90m 481 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByPlaceholder(label))\u001b[33m.\u001b[39mtoBeEmpty()\u001b[33m;\u001b[39m\n \u001b[90m 482 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 483 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByPlaceholder(\u001b[32m'User Name'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(prefix)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 484 |\u001b[39m   expect(writes\u001b[33m,\u001b[39m \u001b[32m'Clear must not save a worker'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 485 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 486 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                        "column": 52,
+                        "line": 483
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('User Name')\nExpected: \u001b[32m\"QA-Jomar-\"\u001b[39m\nReceived: \u001b[31m\"QA-Jomar-\u001b[7mqa041fmywig\u001b[27m\"\u001b[39m\nTimeout:  60000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" getByPlaceholder('User Name') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('User Name')\u001b[22m\n\u001b[2m    123 × locator resolved to <input id=\"UserW\" type=\"text\" name=\"UserW\" tabindex=\"3\" placeholder=\"User Name\" onkeypress=\"if (!window.__cfRLUnblockHandlers) return false; return event.charCode != 32\"/>\u001b[22m\n\u001b[2m        - unexpected value \"QA-Jomar-qa041fmywig\"\u001b[22m\n\n\n \u001b[90m 481 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByPlaceholder(label))\u001b[33m.\u001b[39mtoBeEmpty()\u001b[33m;\u001b[39m\n \u001b[90m 482 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 483 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByPlaceholder(\u001b[32m'User Name'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(prefix)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 484 |\u001b[39m   expect(writes\u001b[33m,\u001b[39m \u001b[32m'Clear must not save a worker'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 485 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 486 |\u001b[39m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:483:52\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:17:18.355Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-d422ad4b67affa480bbd-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "generated-worker-data.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzc1NTUwMTg0OSwKICAiZmlyc3ROYW1lIjogIkF2ZXJ5IiwKICAibGFzdE5hbWUiOiAiTWVuZG96YSIsCiAgImVkaXRlZEZpcnN0TmFtZSI6ICJDYXNleSIsCiAgImVkaXRlZExhc3ROYW1lIjogIk5hdmFycm8iLAogICJ1c2VybmFtZSI6ICJRQS1Kb21hci1xYTA0MWZteXdpZyIsCiAgImVtYWlsIjogIndvcmtlci1xYTA0MWZteXdpZ0BleGFtcGxlLmludmFsaWQiLAogICJtb2JpbGVDYW5kaWRhdGVOb3RFbnRlcmVkIjogIjIwMjU1NTAxNDgiLAogICJkZW1vUGFzc3dvcmQiOiAiW29taXR0ZWQ7IG5vIHJlYWwgY3JlZGVudGlhbCB3YXMgdXNlZF0iCn0="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts/worker-SCA-WORKER-04-Clear-resets-every-transient-entry-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                    "column": 52,
+                    "line": 483
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-d422ad4b67affa480bbd",
+          "file": "worker.spec.ts",
+          "line": 472,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing all before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6638,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:24.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoiYWxsIiwidWlGZWVkYmFjayI6IkVSUk9SISB8IFBsZWFzZSBmaWxsIGluIGFsbCB3b3JrZXIgZGV0YWlscyEgfCBCYWNrIiwid29ya2VyV3JpdGVzIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-94bbb2e3ce86fd5aa4a2",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing last name before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:31.963Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoibGFzdCBuYW1lIiwidWlGZWVkYmFjayI6IkVSUk9SISB8IFBsZWFzZSBmaWxsIGluIGFsbCB3b3JrZXIgZGV0YWlscyEgfCBCYWNrIiwid29ya2VyV3JpdGVzIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-9f44435db401c45a8cd3",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing first name before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:37.379Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoiZmlyc3QgbmFtZSIsInVpRmVlZGJhY2siOiJFUlJPUiEgfCBQbGVhc2UgZmlsbCBpbiBhbGwgd29ya2VyIGRldGFpbHMhIHwgQmFjayIsIndvcmtlcldyaXRlcyI6W119"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-0b4c888d9fd5f879b577",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing username before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:42.988Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoidXNlcm5hbWUiLCJ1aUZlZWRiYWNrIjoiRVJST1IhIHwgVXNlcm5hbWUgSW52YWxpZCEgfCBCYWNrIiwid29ya2VyV3JpdGVzIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-1490953e726bedd4cac6",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing email before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5161,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:48.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoiZW1haWwiLCJ1aUZlZWRiYWNrIjoiRVJST1IhIHwgUGxlYXNlIGZpbGwgaW4gYWxsIHdvcmtlciBkZXRhaWxzISB8IEJhY2siLCJ3b3JrZXJXcml0ZXMiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-0addd69f2df931b85d40",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing password before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:53.215Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoicGFzc3dvcmQiLCJ1aUZlZWRiYWNrIjoiRVJST1IhIHwgUGxlYXNlIGZpbGwgaW4gYWxsIHdvcmtlciBkZXRhaWxzISB8IEJhY2siLCJ3b3JrZXJXcml0ZXMiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-c90f1450b5fa8fc78768",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-05 rejects missing mobile before a Worker API write",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5103,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:18:58.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-required-field-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJvbWl0dGVkIjoibW9iaWxlIiwidWlGZWVkYmFjayI6IkVSUk9SISB8IFBsZWFzZSBmaWxsIGluIGFsbCB3b3JrZXIgZGV0YWlscyEgfCBCYWNrIiwid29ya2VyV3JpdGVzIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-9a4fa5cb03f5cd2ab2aa",
+          "file": "worker.spec.ts",
+          "line": 488,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-06 actual API rejects duplicate username",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:03.553Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-save-result.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2UiOiAiYWN0dWFsIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvdjIvYWRkLXdvcmtlciIsCiAgInJlcXVlc3RLZXlzIjogWwogICAgImVtYWlsIiwKICAgICJmaXJzdF9uYW1lIiwKICAgICJsYXN0X25hbWUiLAogICAgIm1vYmlsZV9udW1iZXIiLAogICAgInBhc3N3b3JkIiwKICAgICJzZWxsZXJfaWQiLAogICAgInVzZXJuYW1lIgogIF0sCiAgIm1hcHBpbmciOiB7CiAgICAic2VsbGVySWRQcmVzZW50IjogdHJ1ZSwKICAgICJsYXN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgImZpcnN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgInVzZXJuYW1lTWF0Y2hlcyI6IHRydWUsCiAgICAiZW1haWxNYXRjaGVzIjogdHJ1ZSwKICAgICJtb2JpbGVNYXRjaGVzIjogdHJ1ZSwKICAgICJwYXNzd29yZE1hdGNoZXMiOiB0cnVlCiAgfSwKICAiaHR0cFN0YXR1cyI6IDIwMCwKICAiYm9keSI6IHsKICAgICJNZXNzYWdlIjogNDA0LAogICAgIlJlc3VsdCI6ICJVc2VybmFtZSBhbHJlYWR5IGV4aXN0cyIKICB9LAogICJ2YWxpZGF0aW9uTGF5ZXIiOiAiYmFja2VuZCIsCiAgImR1cGxpY2F0ZUZpZWxkIjogInVzZXJuYW1lIiwKICAibGlzdENvdW50QmVmb3JlIjogMzQsCiAgImxpc3RDb3VudEFmdGVyIjogMzQKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-5711a3044e459875f43e",
+          "file": "worker.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-06 UI shows mocked duplicate username response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5704,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:10.507Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-save-result.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2UiOiAibW9ja2VkIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvdjIvYWRkLXdvcmtlciIsCiAgInJlcXVlc3RLZXlzIjogWwogICAgImVtYWlsIiwKICAgICJmaXJzdF9uYW1lIiwKICAgICJsYXN0X25hbWUiLAogICAgIm1vYmlsZV9udW1iZXIiLAogICAgInBhc3N3b3JkIiwKICAgICJzZWxsZXJfaWQiLAogICAgInVzZXJuYW1lIgogIF0sCiAgIm1hcHBpbmciOiB7CiAgICAic2VsbGVySWRQcmVzZW50IjogdHJ1ZSwKICAgICJsYXN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgImZpcnN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgInVzZXJuYW1lTWF0Y2hlcyI6IHRydWUsCiAgICAiZW1haWxNYXRjaGVzIjogdHJ1ZSwKICAgICJtb2JpbGVNYXRjaGVzIjogdHJ1ZSwKICAgICJwYXNzd29yZE1hdGNoZXMiOiB0cnVlCiAgfSwKICAiaHR0cFN0YXR1cyI6IDIwMCwKICAiYm9keSI6IHsKICAgICJNZXNzYWdlIjogNDA0LAogICAgIlJlc3VsdCI6ICJVc2VybmFtZSBhbHJlYWR5IGV4aXN0cyIKICB9LAogICJ2YWxpZGF0aW9uTGF5ZXIiOiAiZnJvbnRlbmQiLAogICJ1aUZlZWRiYWNrIjogIkVSUk9SISB8IFVzZXJuYW1lIGFscmVhZHkgZXhpc3RzISB8IEJhY2siLAogICJtb2NrZWQiOiB0cnVlCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-28392361fc266938b87c",
+          "file": "worker.spec.ts",
+          "line": 554,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-07 actual API rejects duplicate email",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9622,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:16.213Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-save-result.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2UiOiAiYWN0dWFsIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvdjIvYWRkLXdvcmtlciIsCiAgInJlcXVlc3RLZXlzIjogWwogICAgImVtYWlsIiwKICAgICJmaXJzdF9uYW1lIiwKICAgICJsYXN0X25hbWUiLAogICAgIm1vYmlsZV9udW1iZXIiLAogICAgInBhc3N3b3JkIiwKICAgICJzZWxsZXJfaWQiLAogICAgInVzZXJuYW1lIgogIF0sCiAgIm1hcHBpbmciOiB7CiAgICAic2VsbGVySWRQcmVzZW50IjogdHJ1ZSwKICAgICJsYXN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgImZpcnN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgInVzZXJuYW1lTWF0Y2hlcyI6IHRydWUsCiAgICAiZW1haWxNYXRjaGVzIjogdHJ1ZSwKICAgICJtb2JpbGVNYXRjaGVzIjogdHJ1ZSwKICAgICJwYXNzd29yZE1hdGNoZXMiOiB0cnVlCiAgfSwKICAiaHR0cFN0YXR1cyI6IDIwMCwKICAiYm9keSI6IHsKICAgICJNZXNzYWdlIjogNDAzLAogICAgIlJlc3VsdCI6ICJFbWFpbCBhbHJlYWR5IGV4aXN0cyIKICB9LAogICJ2YWxpZGF0aW9uTGF5ZXIiOiAiYmFja2VuZCIsCiAgImR1cGxpY2F0ZUZpZWxkIjogImVtYWlsIiwKICAibGlzdENvdW50QmVmb3JlIjogMzQsCiAgImxpc3RDb3VudEFmdGVyIjogMzQKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-365a31cc08c027427684",
+          "file": "worker.spec.ts",
+          "line": 527,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-07 UI shows mocked duplicate email response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5610,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:25.839Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-save-result.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2UiOiAibW9ja2VkIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvdjIvYWRkLXdvcmtlciIsCiAgInJlcXVlc3RLZXlzIjogWwogICAgImVtYWlsIiwKICAgICJmaXJzdF9uYW1lIiwKICAgICJsYXN0X25hbWUiLAogICAgIm1vYmlsZV9udW1iZXIiLAogICAgInBhc3N3b3JkIiwKICAgICJzZWxsZXJfaWQiLAogICAgInVzZXJuYW1lIgogIF0sCiAgIm1hcHBpbmciOiB7CiAgICAic2VsbGVySWRQcmVzZW50IjogdHJ1ZSwKICAgICJsYXN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgImZpcnN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgInVzZXJuYW1lTWF0Y2hlcyI6IHRydWUsCiAgICAiZW1haWxNYXRjaGVzIjogdHJ1ZSwKICAgICJtb2JpbGVNYXRjaGVzIjogdHJ1ZSwKICAgICJwYXNzd29yZE1hdGNoZXMiOiB0cnVlCiAgfSwKICAiaHR0cFN0YXR1cyI6IDIwMCwKICAiYm9keSI6IHsKICAgICJNZXNzYWdlIjogNDAzLAogICAgIlJlc3VsdCI6ICJFbWFpbCBhbHJlYWR5IGV4aXN0cyIKICB9LAogICJ2YWxpZGF0aW9uTGF5ZXIiOiAiZnJvbnRlbmQiLAogICJ1aUZlZWRiYWNrIjogIkVSUk9SISB8IEVtYWlsIGFscmVhZHkgZXhpc3RzISB8IEJhY2siLAogICJtb2NrZWQiOiB0cnVlCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-1c3239a2ac5fac5b142e",
+          "file": "worker.spec.ts",
+          "line": 554,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-08 creates one QA Worker and checks the final list state",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-346be42bd5827b2f5aab-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8784,
+                  "error": {
+                    "message": "Error: Visible success feedback after Worker Save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: Visible success feedback after Worker Save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:631:85",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                      "column": 85,
+                      "line": 631
+                    },
+                    "snippet": " \u001b[90m 629 |\u001b[39m   expect(capture\u001b[33m.\u001b[39mhttpStatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 630 |\u001b[39m   expect(capture\u001b[33m.\u001b[39mbody)\u001b[33m.\u001b[39mtoEqual({ \u001b[33mMessage\u001b[39m\u001b[33m:\u001b[39m \u001b[35m202\u001b[39m\u001b[33m,\u001b[39m \u001b[33mResult\u001b[39m\u001b[33m:\u001b[39m \u001b[32m'Success'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 631 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(successFeedback\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'Visible success feedback after Worker Save'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 632 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 633 |\u001b[39m\n \u001b[90m 634 |\u001b[39m test(\u001b[32m'SCA-WORKER-09 email and username input boundaries do not save a worker'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m info) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                        "column": 85,
+                        "line": 631
+                      },
+                      "message": "Error: Visible success feedback after Worker Save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n \u001b[90m 629 |\u001b[39m   expect(capture\u001b[33m.\u001b[39mhttpStatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 630 |\u001b[39m   expect(capture\u001b[33m.\u001b[39mbody)\u001b[33m.\u001b[39mtoEqual({ \u001b[33mMessage\u001b[39m\u001b[33m:\u001b[39m \u001b[35m202\u001b[39m\u001b[33m,\u001b[39m \u001b[33mResult\u001b[39m\u001b[33m:\u001b[39m \u001b[32m'Success'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 631 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(successFeedback\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'Visible success feedback after Worker Save'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 632 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 633 |\u001b[39m\n \u001b[90m 634 |\u001b[39m test(\u001b[32m'SCA-WORKER-09 email and username input boundaries do not save a worker'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m info) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:631:85\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:31.452Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-346be42bd5827b2f5aab-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "worker-save-result.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzb3VyY2UiOiAiYWN0dWFsIiwKICAibWV0aG9kIjogIlBPU1QiLAogICJwYXRoIjogIi9hcGkvdjIvYWRkLXdvcmtlciIsCiAgInJlcXVlc3RLZXlzIjogWwogICAgImVtYWlsIiwKICAgICJmaXJzdF9uYW1lIiwKICAgICJsYXN0X25hbWUiLAogICAgIm1vYmlsZV9udW1iZXIiLAogICAgInBhc3N3b3JkIiwKICAgICJzZWxsZXJfaWQiLAogICAgInVzZXJuYW1lIgogIF0sCiAgIm1hcHBpbmciOiB7CiAgICAic2VsbGVySWRQcmVzZW50IjogdHJ1ZSwKICAgICJsYXN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgImZpcnN0TmFtZU1hdGNoZXMiOiB0cnVlLAogICAgInVzZXJuYW1lTWF0Y2hlcyI6IHRydWUsCiAgICAiZW1haWxNYXRjaGVzIjogdHJ1ZSwKICAgICJtb2JpbGVNYXRjaGVzIjogdHJ1ZSwKICAgICJwYXNzd29yZE1hdGNoZXMiOiB0cnVlCiAgfSwKICAiaHR0cFN0YXR1cyI6IDIwMCwKICAiYm9keSI6IHsKICAgICJNZXNzYWdlIjogMjAyLAogICAgIlJlc3VsdCI6ICJTdWNjZXNzIgogIH0sCiAgInVzZXJuYW1lIjogIlFBLUpvbWFyLXFhMDgwOGJtd2E0IiwKICAiZW1haWwiOiAicWEud29ya2VyLjIyZmFkNmZiLnFhMDgwOGJtd2E0QGV4YW1wbGUuY29tIiwKICAibW9iaWxlIjogIjIwMjU1NTAxMDgiLAogICJlZGl0UGF0aCI6ICIvd29ya2VyRWRpdF9wdy8yNTMyIiwKICAibGlzdE1hdGNoZXMiOiAxLAogICJzdWNjZXNzRmVlZGJhY2siOiBbXQp9"
+                    },
+                    {
+                      "name": "worker-created-sanitized.png",
+                      "contentType": "image/png",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts/worker-SCA-WORKER-08-creat-126d5-checks-the-final-list-state-chromium/attachments/worker-created-sanitized-png-b426a011875f797ca8726bec0351930444f95023.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts/worker-SCA-WORKER-08-creat-126d5-checks-the-final-list-state-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                    "column": 85,
+                    "line": 631
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-346be42bd5827b2f5aab",
+          "file": "worker.spec.ts",
+          "line": 578,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-09 email and username input boundaries do not save a worker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:40.726Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-input-boundaries.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzk0MDA1NTY1OCwKICAibWFsZm9ybWVkRW1haWwiOiAicWEwOTBieGt3YXQuaW52YWxpZCIsCiAgInByZWZpeExlbmd0aCI6IDksCiAgImxvbmdVc2VybmFtZUxlbmd0aCI6IDI1NSwKICAidHlwZWRTcGFjZVJlamVjdGVkIjogdHJ1ZSwKICAicGFzdGVkU3BhY2VSZXRhaW5lZCI6IHRydWUKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-ac776cddc12821b73622",
+          "file": "worker.spec.ts",
+          "line": 634,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-09 rejects email without at sign on Save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:47.841Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-invalid-input-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJpbnZhbGlkIjoiZW1haWwgd2l0aG91dCBhdCBzaWduIiwidWlGZWVkYmFjayI6IkVSUk9SISB8IEVtYWlsIEludmFsaWQhIHwgQmFjayIsIndvcmtlcldyaXRlcyI6W119"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-0537dde8108a7b86e17c",
+          "file": "worker.spec.ts",
+          "line": 676,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-09 rejects whitespace email on Save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5487,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:53.823Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-invalid-input-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJpbnZhbGlkIjoid2hpdGVzcGFjZSBlbWFpbCIsInVpRmVlZGJhY2siOiJFUlJPUiEgfCBFbWFpbCBJbnZhbGlkISB8IEJhY2siLCJ3b3JrZXJXcml0ZXMiOltdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-40f8213eb81a51a73195",
+          "file": "worker.spec.ts",
+          "line": 676,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-09 rejects username prefix only on Save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6365,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:19:59.312Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "worker-invalid-input-result.json",
+                      "contentType": "application/json",
+                      "body": "eyJpbnZhbGlkIjoidXNlcm5hbWUgcHJlZml4IG9ubHkiLCJ1aUZlZWRiYWNrIjoiRVJST1IhIHwgVXNlcm5hbWUgSW52YWxpZCEgfCBCYWNrIiwid29ya2VyV3JpdGVzIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-0ffbe0e702d1c6de6e44",
+          "file": "worker.spec.ts",
+          "line": 676,
+          "column": 3
+        },
+        {
+          "title": "SCA-WORKER-10 Mobile Number filters typed non-digits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6239,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:20:05.681Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mobile-input-observation.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzcyMTc5OTUxNiwKICAiZ2VuZXJhdGVkRGlnaXRzIjogIjIwMjU1NSIsCiAgImNvbnRyb2xsZWRJbnNlcnRlZFRleHQiOiAiMjAjMjUiLAogICJyZXRhaW5lZEFmdGVySW5zZXJ0IjogIjIwMiA1X18gX19fXyIsCiAgImh0bWxOYW1lIjogIkVtYWlsVyIKfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-5c58c9e7b4e63e15b26a",
+          "file": "worker.spec.ts",
+          "line": 707,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-11 Password field masks demonstration input",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-f8610175b95051f13f4e-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5811,
+                  "error": {
+                    "message": "Error: Password field type after demonstration input\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"password\"\u001b[39m\nReceived: \u001b[31m\"text\"\u001b[39m",
+                    "stack": "Error: Password field type after demonstration input\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"password\"\u001b[39m\nReceived: \u001b[31m\"text\"\u001b[39m\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:752:70",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                      "column": 70,
+                      "line": 752
+                    },
+                    "snippet": " \u001b[90m 750 |\u001b[39m   \u001b[36mconst\u001b[39m inputType \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m password\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'type'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 751 |\u001b[39m   \u001b[36mawait\u001b[39m password\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 752 |\u001b[39m   expect(inputType\u001b[33m,\u001b[39m \u001b[32m'Password field type after demonstration input'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'password'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 753 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 754 |\u001b[39m\n \u001b[90m 755 |\u001b[39m test(\u001b[32m'SCA-WORKER-12 mobile controls and visible images fit @mobile'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m info) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                        "column": 70,
+                        "line": 752
+                      },
+                      "message": "Error: Password field type after demonstration input\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"password\"\u001b[39m\nReceived: \u001b[31m\"text\"\u001b[39m\n\n \u001b[90m 750 |\u001b[39m   \u001b[36mconst\u001b[39m inputType \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m password\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'type'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 751 |\u001b[39m   \u001b[36mawait\u001b[39m password\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 752 |\u001b[39m   expect(inputType\u001b[33m,\u001b[39m \u001b[32m'Password field type after demonstration input'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'password'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 753 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 754 |\u001b[39m\n \u001b[90m 755 |\u001b[39m test(\u001b[32m'SCA-WORKER-12 mobile controls and visible images fit @mobile'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }\u001b[33m,\u001b[39m info) \u001b[33m=>\u001b[39m {\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts:752:70\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:20:11.923Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T07-16-56-249Z-worker-22fad6fb/chromium-fc2e6a6f1bfc187e0814-f8610175b95051f13f4e-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "generated-worker-data.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzczODU3NzEzNSwKICAiZW1haWwiOiAid29ya2VyLXFhMTExdGxyeGxpQGV4YW1wbGUuaW52YWxpZCIsCiAgImRlbW9QYXNzd29yZCI6ICJbb21pdHRlZDsgbm8gcmVhbCBjcmVkZW50aWFsIHdhcyB1c2VkXSIKfQ=="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T07-16-56-249Z-worker-22fad6fb/artifacts/worker-SCA-WORKER-11-Passw-d1530-d-masks-demonstration-input-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/worker/worker.spec.ts",
+                    "column": 70,
+                    "line": 752
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-f8610175b95051f13f4e",
+          "file": "worker.spec.ts",
+          "line": 734,
+          "column": 1
+        },
+        {
+          "title": "SCA-WORKER-13 field entry and Clear produce no worker write or page error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T07:20:18.160Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "generated-worker-data.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJydW5JZCI6ICIyMDI2LTEyLTE4VDA3LTE2LTU2LTI0OVotd29ya2VyLTIyZmFkNmZiIiwKICAicnVuU2VlZCI6IDM3MjkwMDkyNTQsCiAgImNhc2VTZWVkIjogMzc3MjEzMjM3MywKICAiZmlyc3ROYW1lIjogIkpvcmRhbiIsCiAgImxhc3ROYW1lIjogIlNhbnRvcyIsCiAgImVkaXRlZEZpcnN0TmFtZSI6ICJBdmVyeSIsCiAgImVkaXRlZExhc3ROYW1lIjogIk1lbmRvemEiLAogICJ1c2VybmFtZSI6ICJRQS1Kb21hci1xYTEzMW1kdnhrNCIsCiAgImVtYWlsIjogIndvcmtlci1xYTEzMW1kdnhrNEBleGFtcGxlLmludmFsaWQiLAogICJtb2JpbGVDYW5kaWRhdGVOb3RFbnRlcmVkIjogIjIwMjU1NTAxMDAiLAogICJkZW1vUGFzc3dvcmQiOiAiW29taXR0ZWQ7IG5vIHJlYWwgY3JlZGVudGlhbCB3YXMgdXNlZF0iCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fc2e6a6f1bfc187e0814-01719bb098ed36889f1f",
+          "file": "worker.spec.ts",
+          "line": 794,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T07:16:56.251Z",
+    "duration": 207853.843,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
