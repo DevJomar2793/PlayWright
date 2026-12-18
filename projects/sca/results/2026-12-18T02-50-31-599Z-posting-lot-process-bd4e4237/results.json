@@ -1,0 +1,541 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/sca/seller/posting-lot-process/playwright.config.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": [
+          "/(?:^|[\\\\/])posting-lot\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://www-test.scrapcatapp.com/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "posting-lot.spec.ts",
+      "file": "posting-lot.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SCA-LOT-01 seller entry and Create a LOT navigation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:50:31.840Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-2216dc3c0c9cabe06d47",
+          "file": "posting-lot.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-02 ready box rows and displayed totals",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18633,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:50:48.045Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-b06526ef14f37a302639",
+          "file": "posting-lot.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-03 selecting and removing a box updates the local list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14931,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:51:06.686Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-4c24d408ff4e613ed66d",
+          "file": "posting-lot.spec.ts",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-04 empty selection does not create a lot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "observation",
+                  "description": "Empty selection opened a dialog: Create a LOT No box(es) selected! OK S 43 © 2026 ScrapCATapp"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:51:21.635Z",
+                  "annotations": [
+                    {
+                      "type": "observation",
+                      "description": "Empty selection opened a dialog: Create a LOT No box(es) selected! OK S 43 © 2026 ScrapCATapp"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-64312b4a4754948e993d",
+          "file": "posting-lot.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-05 create confirmation can be dismissed safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13418,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:51:34.515Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-1de2b62a644269b8d9e1",
+          "file": "posting-lot.spec.ts",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-12 Cancel LOT dialog can be dismissed safely",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Blocked: this seller has no pending lot available for read-only inspection.",
+                  "location": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts",
+                    "line": 123,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 8026,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:51:47.941Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Blocked: this seller has no pending lot available for read-only inspection.",
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts",
+                        "line": 123,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-8a106db07cff1c2d64ef",
+          "file": "posting-lot.spec.ts",
+          "line": 208,
+          "column": 1
+        },
+        {
+          "title": "SCA-LOT-15 required requests and console errors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "screenshot",
+                  "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/chromium-3289abbce3c4047246d3-8713472cb7fd4b11a7b4-0.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 881024,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 60000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 60000ms exceeded while waiting for event \"response\"\n    at responseFor (/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:36:15)\n    at openCreateLot (/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:91:17)\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:259:3",
+                    "location": {
+                      "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts",
+                      "column": 15,
+                      "line": 36
+                    },
+                    "snippet": " \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m \u001b[36mfunction\u001b[39m responseFor(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m method\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m pathname\u001b[33m:\u001b[39m \u001b[33mRegExp\u001b[39m)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[33mResponse\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m   \u001b[36mreturn\u001b[39m page\u001b[33m.\u001b[39mwaitForResponse(response \u001b[33m=>\u001b[39m {\n \u001b[90m    |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m     \u001b[36mconst\u001b[39m url \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(response\u001b[33m.\u001b[39murl())\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     \u001b[36mreturn\u001b[39m response\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m method \u001b[33m&&\u001b[39m pathname\u001b[33m.\u001b[39mtest(url\u001b[33m.\u001b[39mpathname)\n \u001b[90m 39 |\u001b[39m       \u001b[33m&&\u001b[39m url\u001b[33m.\u001b[39mhostname\u001b[33m.\u001b[39mendsWith(\u001b[32m'scrapcatapp.com'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts",
+                        "column": 15,
+                        "line": 36
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 60000ms exceeded while waiting for event \"response\"\n\n \u001b[90m 34 |\u001b[39m\n \u001b[90m 35 |\u001b[39m \u001b[36mfunction\u001b[39m responseFor(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m method\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m pathname\u001b[33m:\u001b[39m \u001b[33mRegExp\u001b[39m)\u001b[33m:\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m<\u001b[39m\u001b[33mResponse\u001b[39m\u001b[33m>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m   \u001b[36mreturn\u001b[39m page\u001b[33m.\u001b[39mwaitForResponse(response \u001b[33m=>\u001b[39m {\n \u001b[90m    |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m     \u001b[36mconst\u001b[39m url \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(response\u001b[33m.\u001b[39murl())\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     \u001b[36mreturn\u001b[39m response\u001b[33m.\u001b[39mrequest()\u001b[33m.\u001b[39mmethod() \u001b[33m===\u001b[39m method \u001b[33m&&\u001b[39m pathname\u001b[33m.\u001b[39mtest(url\u001b[33m.\u001b[39mpathname)\n \u001b[90m 39 |\u001b[39m       \u001b[33m&&\u001b[39m url\u001b[33m.\u001b[39mhostname\u001b[33m.\u001b[39mendsWith(\u001b[32m'scrapcatapp.com'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[2m    at responseFor (/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:36:15)\u001b[22m\n\u001b[2m    at openCreateLot (/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:91:17)\u001b[22m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts:259:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T02:51:55.970Z",
+                  "annotations": [
+                    {
+                      "type": "screenshot",
+                      "description": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/screen_shots/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/chromium-3289abbce3c4047246d3-8713472cb7fd4b11a7b4-0.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/sca/results/2026-12-18T02-50-31-599Z-posting-lot-process-bd4e4237/artifacts/posting-lot-SCA-LOT-15-required-requests-and-console-errors-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/sca/seller/posting-lot-process/posting-lot.spec.ts",
+                    "column": 15,
+                    "line": 36
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3289abbce3c4047246d3-8713472cb7fd4b11a7b4",
+          "file": "posting-lot.spec.ts",
+          "line": 251,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T02:50:31.601Z",
+    "duration": 965879.199,
+    "expected": 5,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

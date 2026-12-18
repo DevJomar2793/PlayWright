@@ -7,6 +7,7 @@
     "test:sca-landing": "playwright test --config=tests/sca/landing/playwright.config.ts",
     "test:sca-login": "playwright test --config=tests/sca/login/playwright.config.ts",
     "test:sca-seller-dashboard": "playwright test --config=tests/sca/seller-dashboard/playwright.config.ts",
+    "test:sca-seller-posting-lot-process": "playwright test --config=tests/sca/seller/posting-lot-process/playwright.config.ts",
     "test:sca-inventory-help": "playwright test --config=tests/sca/inventory-help/playwright.config.ts inventory-help.spec.ts",
     "test:cdb-landing": "playwright test --config=tests/cdb/landing/playwright.config.ts",
     "test:cdb-login": "playwright test --config=tests/cdb/login/playwright.config.ts",
