@@ -1,0 +1,482 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/cdb/dashboard/playwright.config.ts",
+      "--list",
+      "--project=edge"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "tabToAllControls": "Alt+Tab"
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "mobile-pixel-7",
+        "name": "mobile-pixel-7",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "mobile-iphone-13",
+        "name": "mobile-iphone-13",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": [
+          "/[/\\\\]dashboard\\.spec\\.ts$/"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/dashboard",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 180000,
+        "use": {
+          "actionTimeout": 60000,
+          "navigationTimeout": 60000,
+          "trace": "off",
+          "baseURL": "https://cdb.dev.ckt.ph/",
+          "video": "off",
+          "screenshot": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-18T09-21-30-717Z-cdb-dashboard-a61c129b/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dashboard.spec.ts",
+      "file": "dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CDB-DASH-01 unauthenticated access boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-d4476cd890d35e3be8db",
+          "file": "dashboard.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "CDB-DASH-03 summary API reconciliation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-83bbba7dca3472f36c88",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-04 activity date range",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-e7160f331bcdfe0c8fea",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-05 activity summaries and chart",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-63a286ad2a79f6882f4e",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-06 recent-send search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-3404b8e43ec7d3212e1e",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-07 status filter",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-758492b0cf9c614b8bb2",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-10 menus and keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-6bce656f6188b0a93663",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-13 failure and loading states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-97a67a40ee7a818d4e3b",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        },
+        {
+          "title": "CDB-DASH-14 populated activity and permissions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-992e3635309fa52e2f8c",
+          "file": "dashboard.spec.ts",
+          "line": 31,
+          "column": 3
+        }
+      ],
+      "suites": [
+        {
+          "title": "bounded authenticated dashboard inspection",
+          "file": "dashboard.spec.ts",
+          "line": 34,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CDB-DASH-02 authenticated structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "90cda532ab82d274b30b-3b2a4fffb477a0303e16",
+              "file": "dashboard.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "CDB-DASH-08 empty activity state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "90cda532ab82d274b30b-98b4be1fad037dd4415c",
+              "file": "dashboard.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "CDB-DASH-09 navigation and quick actions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "90cda532ab82d274b30b-9aaa648d9b848b36a727",
+              "file": "dashboard.spec.ts",
+              "line": 84,
+              "column": 3
+            },
+            {
+              "title": "CDB-DASH-11 recent templates",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "90cda532ab82d274b30b-c7f00346ce07c8187370",
+              "file": "dashboard.spec.ts",
+              "line": 93,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T09:21:30.726Z",
+    "duration": 92.822,
+    "expected": 0,
+    "skipped": 13,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
