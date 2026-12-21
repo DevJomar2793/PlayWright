@@ -14,6 +14,7 @@
   "scripts": {
     "test:cdb-landing": "playwright test --config=tests/cdb/landing/playwright.config.ts",
     "test:cdb-login": "playwright test --config=tests/cdb/login/playwright.config.ts",
-    "test:cdb-dashboard": "playwright test --config=tests/cdb/dashboard/playwright.config.ts"
+    "test:cdb-dashboard": "playwright test --config=tests/cdb/dashboard/playwright.config.ts",
+    "test:cdb-attendees": "playwright test --config=tests/cdb/attendees/playwright.config.ts"
   }
 }

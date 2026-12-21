@@ -1,0 +1,32 @@
+{
+  "runId": "2026-12-21-att12-write-01",
+  "syntheticData": {
+    "first_name": "Qamxwzzxhdedfbefdbeaaa",
+    "last_name": "Attendee",
+    "email": "qa-mxwzzxhdedfbefdbeaaa@test.com",
+    "company": "",
+    "city": "Quezon City",
+    "state": "Metro Manila",
+    "country": "PH"
+  },
+  "returnedRecordId": null,
+  "creationBudget": 1,
+  "creationRequestsTransmitted": 0,
+  "unexpectedWriteAttemptsBlocked": 0,
+  "actualApi": {
+    "method": "POST",
+    "path": "/api/contacts",
+    "status": null,
+    "requestKeys": [],
+    "responseKeys": [],
+    "payloadMatched": false,
+    "responseMatched": false
+  },
+  "freshRead": {
+    "matched": false,
+    "existingChanged": 0,
+    "concurrentNew": 0
+  },
+  "retention": "retained in Staging; cleanup not required",
+  "mocked": false
+}

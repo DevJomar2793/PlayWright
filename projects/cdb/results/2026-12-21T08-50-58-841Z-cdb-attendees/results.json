@@ -1,0 +1,1840 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/cdb/attendees/playwright.config.ts",
+      "--project=firefox"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": "attendees.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://cdb.dev.ckt.ph/",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off",
+          "navigationTimeout": 30000,
+          "browserName": "firefox",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "firefox"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-21T08-50-58-841Z-cdb-attendees/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "attendees.spec.ts",
+      "file": "attendees.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CDB-ATT-01 unauthenticated access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Verify actual session response and login redirect",
+                      "duration": 1390
+                    }
+                  ],
+                  "startTime": "2026-12-21T08:50:59.134Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f2821b0763a0dccb208-545f6e4a606fd9e26ed8",
+          "file": "attendees.spec.ts",
+          "line": 668,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "approved read-only attendees checks",
+          "file": "attendees.spec.ts",
+          "line": 1013,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CDB-ATT-02 authenticated list structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 844,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify headings, columns and accessible controls",
+                          "duration": 172
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:04.206Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-2a2e60d7dbd808f24ea9",
+              "file": "attendees.spec.ts",
+              "line": 1083,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-03 actual list API and displayed-record reconciliation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3790,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare every displayed row with the actual source multiset",
+                          "duration": 2991
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:06.248Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-3aafbabf6f08c03a52ab",
+              "file": "attendees.spec.ts",
+              "line": 1120,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-04 positive search from first_name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "first_name: whole-field search",
+                          "duration": 349
+                        },
+                        {
+                          "title": "first_name: partial search",
+                          "duration": 1734
+                        },
+                        {
+                          "title": "first_name: uppercase search",
+                          "duration": 1013
+                        },
+                        {
+                          "title": "first_name: lowercase search",
+                          "duration": 933
+                        },
+                        {
+                          "title": "first_name: leading spaces search",
+                          "duration": 950
+                        },
+                        {
+                          "title": "first_name: trailing spaces search",
+                          "duration": 870
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:10.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d1d53a80565c649dd1cc",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from last_name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6805,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "last_name: whole-field search",
+                          "duration": 307
+                        },
+                        {
+                          "title": "last_name: partial search",
+                          "duration": 872
+                        },
+                        {
+                          "title": "last_name: uppercase search",
+                          "duration": 875
+                        },
+                        {
+                          "title": "last_name: lowercase search",
+                          "duration": 1119
+                        },
+                        {
+                          "title": "last_name: leading spaces search",
+                          "duration": 1379
+                        },
+                        {
+                          "title": "last_name: trailing spaces search",
+                          "duration": 1027
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:17.491Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-361a58bd18b183c00c5d",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "name: whole-field search",
+                          "duration": 317
+                        },
+                        {
+                          "title": "name: partial search",
+                          "duration": 866
+                        },
+                        {
+                          "title": "name: uppercase search",
+                          "duration": 1039
+                        },
+                        {
+                          "title": "name: lowercase search",
+                          "duration": 922
+                        },
+                        {
+                          "title": "name: leading spaces search",
+                          "duration": 858
+                        },
+                        {
+                          "title": "name: trailing spaces search",
+                          "duration": 846
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:24.302Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-8d658d90a1fec0f86a3a",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from email",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6167,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "email: whole-field search",
+                          "duration": 306
+                        },
+                        {
+                          "title": "email: partial search",
+                          "duration": 952
+                        },
+                        {
+                          "title": "email: uppercase search",
+                          "duration": 905
+                        },
+                        {
+                          "title": "email: lowercase search",
+                          "duration": 812
+                        },
+                        {
+                          "title": "email: leading spaces search",
+                          "duration": 1141
+                        },
+                        {
+                          "title": "email: trailing spaces search",
+                          "duration": 1316
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:29.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-14d188d98ad53f4eb046",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from company",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8072,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "company: whole-field search",
+                          "duration": 679
+                        },
+                        {
+                          "title": "company: partial search",
+                          "duration": 1297
+                        },
+                        {
+                          "title": "company: uppercase search",
+                          "duration": 1193
+                        },
+                        {
+                          "title": "company: lowercase search",
+                          "duration": 1136
+                        },
+                        {
+                          "title": "company: leading spaces search",
+                          "duration": 1153
+                        },
+                        {
+                          "title": "company: trailing spaces search",
+                          "duration": 1483
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:36.076Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-47625da3a61575781fb3",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from city",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9866,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "city: whole-field search",
+                          "duration": 985
+                        },
+                        {
+                          "title": "city: partial search",
+                          "duration": 1498
+                        },
+                        {
+                          "title": "city: uppercase search",
+                          "duration": 1480
+                        },
+                        {
+                          "title": "city: lowercase search",
+                          "duration": 1783
+                        },
+                        {
+                          "title": "city: leading spaces search",
+                          "duration": 1936
+                        },
+                        {
+                          "title": "city: trailing spaces search",
+                          "duration": 1517
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:44.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-7d0276553c36d6937664",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5338,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "state: whole-field search",
+                          "duration": 303
+                        },
+                        {
+                          "title": "state: partial search",
+                          "duration": 823
+                        },
+                        {
+                          "title": "state: uppercase search",
+                          "duration": 874
+                        },
+                        {
+                          "title": "state: lowercase search",
+                          "duration": 858
+                        },
+                        {
+                          "title": "state: leading spaces search",
+                          "duration": 829
+                        },
+                        {
+                          "title": "state: trailing spaces search",
+                          "duration": 866
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:54.023Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-bf254df99e519f95af69",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from country",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "country: whole-field search",
+                          "duration": 1014
+                        },
+                        {
+                          "title": "country: partial search",
+                          "duration": 4090
+                        },
+                        {
+                          "title": "country: uppercase search",
+                          "duration": 2168
+                        },
+                        {
+                          "title": "country: lowercase search",
+                          "duration": 1514
+                        },
+                        {
+                          "title": "country: leading spaces search",
+                          "duration": 1462
+                        },
+                        {
+                          "title": "country: trailing spaces search",
+                          "duration": 1435
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:51:59.372Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-500cf6d02f030c6082a7",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from tradeshows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18891,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "tradeshows: whole-field search",
+                          "duration": 2285
+                        },
+                        {
+                          "title": "tradeshows: partial search",
+                          "duration": 3605
+                        },
+                        {
+                          "title": "tradeshows: uppercase search",
+                          "duration": 3352
+                        },
+                        {
+                          "title": "tradeshows: lowercase search",
+                          "duration": 2945
+                        },
+                        {
+                          "title": "tradeshows: leading spaces search",
+                          "duration": 2946
+                        },
+                        {
+                          "title": "tradeshows: trailing spaces search",
+                          "duration": 3000
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:11.805Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-7f0957e69319fae0749a",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 shared query preserves multiple records across pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:52:30.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-89b53721d0598004ca23",
+              "file": "attendees.spec.ts",
+              "line": 1301,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-06 empty whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare empty results across every page",
+                          "duration": 3060
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:33.461Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-52402edd1d13e9514684",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 spaces-only whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3915,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare spaces-only results across every page",
+                          "duration": 2937
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:37.517Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-f84205ea8ca8fc40995a",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 leading whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1555,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare leading results across every page",
+                          "duration": 341
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:41.437Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-b9fcd4f0a785e69cbe70",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 trailing whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2584,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare trailing results across every page",
+                          "duration": 338
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:43.008Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d837d6b0c6e2792c170c",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 surrounding whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2005,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare surrounding results across every page",
+                          "duration": 414
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:45.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d377cb9582c8f05fea2b",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 256-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1752,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 256 characters and reconcile results",
+                          "duration": 430
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:47.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-5655d13260632b21937a",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 512-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 512 characters and reconcile results",
+                          "duration": 372
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:49.408Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-4f22e8d8b3b241a41e6c",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 1024-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1193,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 1024 characters and reconcile results",
+                          "duration": 396
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:52:50.599Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-0399227e85902d2c781e",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 clearing search restores full source dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:52:51.797Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-51265d618386a9d4af2c",
+              "file": "attendees.spec.ts",
+              "line": 1443,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-01 enabled options and default full dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized option metadata",
+                      "description": "enabled=4; nondefault=3"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4588,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:52:56.170Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized option metadata",
+                          "description": "enabled=4; nondefault=3"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-605c94df3e5c7100a810",
+              "file": "attendees.spec.ts",
+              "line": 1475,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-02 each tradeshow matches source records across pages",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=1; rows=56"
+                    },
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=2; rows=7"
+                    },
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=3; rows=4"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7043,
+                      "error": {
+                        "message": "Error: No failed network requests\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m10\u001b[39m",
+                        "stack": "Error: No failed network requests\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m10\u001b[39m\n    at monitorReadOnly (/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:515:59)\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1498:7\n    at inspect (/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1077:7)\n    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1497:5",
+                        "location": {
+                          "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts",
+                          "column": 59,
+                          "line": 515
+                        },
+                        "snippet": " \u001b[90m 513 |\u001b[39m     )\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 514 |\u001b[39m     expect(consoleErrors\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m\"No console errors\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 515 |\u001b[39m     expect(failures\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m\"No failed network requests\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 516 |\u001b[39m     expect(writeAttempts\u001b[33m,\u001b[39m \u001b[32m\"No blocked write attempts\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 517 |\u001b[39m   } \u001b[36mfinally\u001b[39m {\n \u001b[90m 518 |\u001b[39m     page\u001b[33m.\u001b[39moff(\u001b[32m\"request\"\u001b[39m\u001b[33m,\u001b[39m onRequest)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts",
+                            "column": 59,
+                            "line": 515
+                          },
+                          "message": "Error: No failed network requests\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m10\u001b[39m\n\n \u001b[90m 513 |\u001b[39m     )\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 514 |\u001b[39m     expect(consoleErrors\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m\"No console errors\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 515 |\u001b[39m     expect(failures\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m\"No failed network requests\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 516 |\u001b[39m     expect(writeAttempts\u001b[33m,\u001b[39m \u001b[32m\"No blocked write attempts\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 517 |\u001b[39m   } \u001b[36mfinally\u001b[39m {\n \u001b[90m 518 |\u001b[39m     page\u001b[33m.\u001b[39moff(\u001b[32m\"request\"\u001b[39m\u001b[33m,\u001b[39m onRequest)\u001b[33m;\u001b[39m\n\u001b[2m    at monitorReadOnly (/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:515:59)\u001b[22m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1498:7\u001b[22m\n\u001b[2m    at inspect (/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1077:7)\u001b[22m\n\u001b[2m    at /Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts:1497:5\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify dynamic option 1",
+                          "duration": 3172
+                        },
+                        {
+                          "title": "Verify dynamic option 2",
+                          "duration": 1098
+                        },
+                        {
+                          "title": "Verify dynamic option 3",
+                          "duration": 1012
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:53:00.763Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=1; rows=56"
+                        },
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=2; rows=7"
+                        },
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=3; rows=4"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees/attendees-approved-read-on-df4dc-source-records-across-pages-firefox/error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-50-58-841Z-cdb-attendees/attendees-approved-read-on-df4dc-source-records-across-pages-firefox/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/attendees.spec.ts",
+                        "column": 59,
+                        "line": 515
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-e5a9e24278c46af517f0",
+              "file": "attendees.spec.ts",
+              "line": 1496,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-03 name search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-788e52f0d186153a1a4f",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 email search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-8f85c460a13086bad9d3",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 company search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-1442f5f922487e45b623",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 location search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c68789cf97111ba226fa",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-04 no-match under each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-88c4b90cef72e52c1a75",
+              "file": "attendees.spec.ts",
+              "line": 1607,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-05 direct changes and filter clearing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-5669dff3cbdfe49c06e8",
+              "file": "attendees.spec.ts",
+              "line": 1649,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under unfiltered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-6227e4714a0b3ca55438",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under search-only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-cda94572fc819b2dee0e",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under tradeshow-only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-2b9e7c6a143b5f3a02ae",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under combined",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-14950913c2d9a443c7ed",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-09-01 to 03 unfiltered pagination boundaries and source reconciliation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c1c7867f7814ba19ad14",
+              "file": "attendees.spec.ts",
+              "line": 1786,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-09-04 filtered pages and search reset for every tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-76228b980ba34c56185e",
+              "file": "attendees.spec.ts",
+              "line": 1799,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-09-05 single-page and empty-result boundaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-70679a2d3b1495a550b8",
+              "file": "attendees.spec.ts",
+              "line": 1872,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-05 no-match search and reset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-ba6eb5e1f176f440306f",
+              "file": "attendees.spec.ts",
+              "line": 1923,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-10 add form labels and safe cancellation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-a4aee76771a91bf3e1dc",
+              "file": "attendees.spec.ts",
+              "line": 1954,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-11 browser field boundaries (partial; no submission)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d629245a6f3a7e118272",
+              "file": "attendees.spec.ts",
+              "line": 1975,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents empty-required Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d440f2156172307d0ae8",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents whitespace-name Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-82cd5d18c2601a858cb1",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents malformed-email Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-544a84a2e378d3aeff1e",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents invalid-country Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-079c3a01c48eb1e1d769",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-14 existing QA attendee Edit and Cancel safety",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-9e129c2b891313b8e725",
+              "file": "attendees.spec.ts",
+              "line": 2158,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-15 desktop/mobile layout and resources (partial)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-67a46ec12747b452653c",
+              "file": "attendees.spec.ts",
+              "line": 2250,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "\u001b[31mTesting stopped early after 1 maximum allowed failures.\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-21T08:50:58.843Z",
+    "duration": 129095.772,
+    "expected": 23,
+    "skipped": 22,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

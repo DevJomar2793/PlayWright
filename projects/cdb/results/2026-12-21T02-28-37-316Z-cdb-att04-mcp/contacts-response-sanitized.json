@@ -1,0 +1,1193 @@
+{
+  "method": "GET",
+  "origin": "https://cdb.dev.ckt.ph",
+  "path": "/api/contacts",
+  "queryParameters": {},
+  "requestBody": null,
+  "status": 200,
+  "responseKeys": [
+    "contacts",
+    "total",
+    "companies",
+    "tags",
+    "tradeshows",
+    "source"
+  ],
+  "total": 69,
+  "contacts": [
+    {
+      "evidenceAlias": "record-001",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-002",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-003",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-004",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-005",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-006",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-007",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]",
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-008",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-009",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-010",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-011",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-012",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-013",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-014",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-015",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-016",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-017",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-018",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-019",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-020",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-021",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-022",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-023",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-024",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-025",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-026",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-027",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-028",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-029",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-030",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-031",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-032",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-033",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-034",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-035",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-036",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-037",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-038",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-039",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-040",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-041",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-042",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-043",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-044",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-045",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-046",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-047",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-048",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-049",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-050",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-051",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-052",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-053",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-054",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-055",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-056",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [
+        "[REDACTED]"
+      ],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-057",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-058",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-059",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-060",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-061",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-062",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-063",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-064",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-065",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-066",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-067",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-068",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    },
+    {
+      "evidenceAlias": "record-069",
+      "id": "[REDACTED]",
+      "first_name": "[REDACTED]",
+      "last_name": "[REDACTED]",
+      "email": "[REDACTED]",
+      "company": "[REDACTED]",
+      "city": "[REDACTED]",
+      "state": "[REDACTED]",
+      "country": "[REDACTED]",
+      "name": "[REDACTED]",
+      "tradeshows": [],
+      "tags": [],
+      "color": "[REDACTED]"
+    }
+  ],
+  "companies": {
+    "type": "number",
+    "values": "[REDACTED]"
+  },
+  "tags": {
+    "type": "array",
+    "values": "[REDACTED]"
+  },
+  "tradeshows": {
+    "type": "array",
+    "values": "[REDACTED]"
+  },
+  "source": {
+    "type": "string",
+    "value": "[REDACTED]"
+  }
+}

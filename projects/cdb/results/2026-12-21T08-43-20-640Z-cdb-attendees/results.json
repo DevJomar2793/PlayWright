@@ -1,0 +1,2447 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.20.0/bin/node",
+      "/Users/jomarcerrado/Desktop/github/PlayWright/node_modules/.bin/playwright",
+      "test",
+      "--config=tests/cdb/attendees/playwright.config.ts",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees/playwright.config.ts",
+    "rootDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 1,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": [
+          "attendees.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "/Users/jomarcerrado/Desktop/github/PlayWright/test-results/2026-12-21T08-43-20-640Z-cdb-attendees",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "snapshotDir": "/Users/jomarcerrado/Desktop/github/PlayWright/tests/cdb/attendees",
+        "testIgnore": [],
+        "testMatch": "attendees.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "https://cdb.dev.ckt.ph/",
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off",
+          "navigationTimeout": 30000,
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/jomarcerrado/Desktop/github/PlayWright/projects/cdb/results/2026-12-21T08-43-20-640Z-cdb-attendees/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "attendees.spec.ts",
+      "file": "attendees.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CDB-ATT-01 unauthenticated access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Verify actual session response and login redirect",
+                      "duration": 1243
+                    }
+                  ],
+                  "startTime": "2026-12-21T08:43:20.933Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f2821b0763a0dccb208-8aef78436d940125a332",
+          "file": "attendees.spec.ts",
+          "line": 668,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "approved read-only attendees checks",
+          "file": "attendees.spec.ts",
+          "line": 1013,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CDB-ATT-02 authenticated list structure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify headings, columns and accessible controls",
+                          "duration": 24
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:23.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-b7529fa9980b7fd4a03a",
+              "file": "attendees.spec.ts",
+              "line": 1083,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-03 actual list API and displayed-record reconciliation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare every displayed row with the actual source multiset",
+                          "duration": 2726
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:25.289Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d7468557a4c02363f37d",
+              "file": "attendees.spec.ts",
+              "line": 1120,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-04 positive search from first_name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5564,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "first_name: whole-field search",
+                          "duration": 313
+                        },
+                        {
+                          "title": "first_name: partial search",
+                          "duration": 1413
+                        },
+                        {
+                          "title": "first_name: uppercase search",
+                          "duration": 763
+                        },
+                        {
+                          "title": "first_name: lowercase search",
+                          "duration": 775
+                        },
+                        {
+                          "title": "first_name: leading spaces search",
+                          "duration": 772
+                        },
+                        {
+                          "title": "first_name: trailing spaces search",
+                          "duration": 817
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:28.562Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c9d898afd0bacfe54733",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from last_name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5544,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "last_name: whole-field search",
+                          "duration": 284
+                        },
+                        {
+                          "title": "last_name: partial search",
+                          "duration": 995
+                        },
+                        {
+                          "title": "last_name: uppercase search",
+                          "duration": 1060
+                        },
+                        {
+                          "title": "last_name: lowercase search",
+                          "duration": 784
+                        },
+                        {
+                          "title": "last_name: leading spaces search",
+                          "duration": 737
+                        },
+                        {
+                          "title": "last_name: trailing spaces search",
+                          "duration": 751
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:34.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-5467efa8b5970be2f22a",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "name: whole-field search",
+                          "duration": 293
+                        },
+                        {
+                          "title": "name: partial search",
+                          "duration": 766
+                        },
+                        {
+                          "title": "name: uppercase search",
+                          "duration": 754
+                        },
+                        {
+                          "title": "name: lowercase search",
+                          "duration": 748
+                        },
+                        {
+                          "title": "name: leading spaces search",
+                          "duration": 750
+                        },
+                        {
+                          "title": "name: trailing spaces search",
+                          "duration": 749
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:39.676Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-d6e88243ce7483cbecb3",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from email",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5023,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "email: whole-field search",
+                          "duration": 295
+                        },
+                        {
+                          "title": "email: partial search",
+                          "duration": 787
+                        },
+                        {
+                          "title": "email: uppercase search",
+                          "duration": 765
+                        },
+                        {
+                          "title": "email: lowercase search",
+                          "duration": 726
+                        },
+                        {
+                          "title": "email: leading spaces search",
+                          "duration": 778
+                        },
+                        {
+                          "title": "email: trailing spaces search",
+                          "duration": 1089
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:44.272Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-43d3f9cedeec90a57423",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from company",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7074,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "company: whole-field search",
+                          "duration": 753
+                        },
+                        {
+                          "title": "company: partial search",
+                          "duration": 1153
+                        },
+                        {
+                          "title": "company: uppercase search",
+                          "duration": 1039
+                        },
+                        {
+                          "title": "company: lowercase search",
+                          "duration": 1079
+                        },
+                        {
+                          "title": "company: leading spaces search",
+                          "duration": 1068
+                        },
+                        {
+                          "title": "company: trailing spaces search",
+                          "duration": 1087
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:49.299Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-20938a01aa424ad5c7e5",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from city",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9903,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "city: whole-field search",
+                          "duration": 907
+                        },
+                        {
+                          "title": "city: partial search",
+                          "duration": 1359
+                        },
+                        {
+                          "title": "city: uppercase search",
+                          "duration": 1430
+                        },
+                        {
+                          "title": "city: lowercase search",
+                          "duration": 1389
+                        },
+                        {
+                          "title": "city: leading spaces search",
+                          "duration": 1808
+                        },
+                        {
+                          "title": "city: trailing spaces search",
+                          "duration": 1589
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:43:56.378Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c1661ca56b46e0e61d29",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5074,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "state: whole-field search",
+                          "duration": 296
+                        },
+                        {
+                          "title": "state: partial search",
+                          "duration": 770
+                        },
+                        {
+                          "title": "state: uppercase search",
+                          "duration": 741
+                        },
+                        {
+                          "title": "state: lowercase search",
+                          "duration": 963
+                        },
+                        {
+                          "title": "state: leading spaces search",
+                          "duration": 780
+                        },
+                        {
+                          "title": "state: trailing spaces search",
+                          "duration": 811
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:06.284Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-e1699fee84cab6fbb60a",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from country",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10799,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "country: whole-field search",
+                          "duration": 903
+                        },
+                        {
+                          "title": "country: partial search",
+                          "duration": 3178
+                        },
+                        {
+                          "title": "country: uppercase search",
+                          "duration": 1786
+                        },
+                        {
+                          "title": "country: lowercase search",
+                          "duration": 1545
+                        },
+                        {
+                          "title": "country: leading spaces search",
+                          "duration": 1419
+                        },
+                        {
+                          "title": "country: trailing spaces search",
+                          "duration": 1401
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:11.362Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-71a8dadc0417a3044888",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 positive search from tradeshows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "tradeshows: whole-field search",
+                          "duration": 2096
+                        },
+                        {
+                          "title": "tradeshows: partial search",
+                          "duration": 3309
+                        },
+                        {
+                          "title": "tradeshows: uppercase search",
+                          "duration": 2690
+                        },
+                        {
+                          "title": "tradeshows: lowercase search",
+                          "duration": 3863
+                        },
+                        {
+                          "title": "tradeshows: leading spaces search",
+                          "duration": 3197
+                        },
+                        {
+                          "title": "tradeshows: trailing spaces search",
+                          "duration": 2809
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:22.168Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-2faad72c882b85ef8674",
+              "file": "attendees.spec.ts",
+              "line": 1174,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-04 shared query preserves multiple records across pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3096,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:44:41.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-eaaecb161db17e04d62b",
+              "file": "attendees.spec.ts",
+              "line": 1301,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-06 empty whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare empty results across every page",
+                          "duration": 2934
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:44.224Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-1db51a9c574e57ac795d",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 spaces-only whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3802,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare spaces-only results across every page",
+                          "duration": 2691
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:48.325Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-e9ccfa1ab18572fcf563",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 leading whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1013,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare leading results across every page",
+                          "duration": 287
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:52.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-779fbb043d7064798176",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 trailing whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare trailing results across every page",
+                          "duration": 310
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:53.154Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-97a0701e1ecc6a52c1cc",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 surrounding whitespace search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Compare surrounding results across every page",
+                          "duration": 284
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:54.076Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-f6c6ce31869826867234",
+              "file": "attendees.spec.ts",
+              "line": 1385,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 256-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 991,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 256 characters and reconcile results",
+                          "duration": 393
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:54.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-df06c1315bfbd68b6868",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 512-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 877,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 512 characters and reconcile results",
+                          "duration": 378
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:55.914Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-20d571b7f9c3dd2c7eac",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 retains 1024-character search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Retain 1024 characters and reconcile results",
+                          "duration": 340
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:44:56.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-2b73f8aaabdce967030c",
+              "file": "attendees.spec.ts",
+              "line": 1426,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-06 clearing search restores full source dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3612,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:44:57.758Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-842259d62e010337aeed",
+              "file": "attendees.spec.ts",
+              "line": 1443,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-01 enabled options and default full dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized option metadata",
+                      "description": "enabled=4; nondefault=3"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3632,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:01.374Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized option metadata",
+                          "description": "enabled=4; nondefault=3"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-4446cbdaa5ed79331f94",
+              "file": "attendees.spec.ts",
+              "line": 1475,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-02 each tradeshow matches source records across pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=1; rows=56"
+                    },
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=2; rows=7"
+                    },
+                    {
+                      "type": "sanitized option result",
+                      "description": "index=3; rows=4"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify dynamic option 1",
+                          "duration": 2755
+                        },
+                        {
+                          "title": "Verify dynamic option 2",
+                          "duration": 1164
+                        },
+                        {
+                          "title": "Verify dynamic option 3",
+                          "duration": 1176
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:45:05.011Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=1; rows=56"
+                        },
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=2; rows=7"
+                        },
+                        {
+                          "type": "sanitized option result",
+                          "description": "index=3; rows=4"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-109a4c4c16ff924ec55e",
+              "file": "attendees.spec.ts",
+              "line": 1496,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-03 name search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=name; optionIndex=1; queryLength=4; rows=1"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=name; optionIndex=2; queryLength=4; rows=1"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=name; optionIndex=3; queryLength=4; rows=1"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4651,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify name with dynamic option 1",
+                          "duration": 1042
+                        },
+                        {
+                          "title": "Verify name with dynamic option 2",
+                          "duration": 1234
+                        },
+                        {
+                          "title": "Verify name with dynamic option 3",
+                          "duration": 1456
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:45:10.824Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=name; optionIndex=1; queryLength=4; rows=1"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=name; optionIndex=2; queryLength=4; rows=1"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=name; optionIndex=3; queryLength=4; rows=1"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-280ff1c30ede7b6284d7",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 email search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=email; optionIndex=1; queryLength=25; rows=1"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=email; optionIndex=2; queryLength=25; rows=1"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=email; optionIndex=3; queryLength=25; rows=1"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3801,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify email with dynamic option 1",
+                          "duration": 935
+                        },
+                        {
+                          "title": "Verify email with dynamic option 2",
+                          "duration": 1017
+                        },
+                        {
+                          "title": "Verify email with dynamic option 3",
+                          "duration": 970
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:45:15.481Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=email; optionIndex=1; queryLength=25; rows=1"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=email; optionIndex=2; queryLength=25; rows=1"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=email; optionIndex=3; queryLength=25; rows=1"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-e05a4a850881faf30b16",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 company search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=company; optionIndex=1; queryLength=11; rows=9"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=company; optionIndex=2; queryLength=11; rows=2"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=company; optionIndex=3; queryLength=11; rows=2"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify company with dynamic option 1",
+                          "duration": 1324
+                        },
+                        {
+                          "title": "Verify company with dynamic option 2",
+                          "duration": 960
+                        },
+                        {
+                          "title": "Verify company with dynamic option 3",
+                          "duration": 921
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:45:19.285Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=company; optionIndex=1; queryLength=11; rows=9"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=company; optionIndex=2; queryLength=11; rows=2"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=company; optionIndex=3; queryLength=11; rows=2"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-665ee5ee57b2f13e8467",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-03 location search intersects each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=location; optionIndex=1; queryLength=6; rows=20"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=location; optionIndex=2; queryLength=6; rows=4"
+                    },
+                    {
+                      "type": "sanitized combination",
+                      "description": "group=location; optionIndex=3; queryLength=6; rows=2"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4136,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify location with dynamic option 1",
+                          "duration": 1558
+                        },
+                        {
+                          "title": "Verify location with dynamic option 2",
+                          "duration": 1029
+                        },
+                        {
+                          "title": "Verify location with dynamic option 3",
+                          "duration": 977
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:45:23.121Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=location; optionIndex=1; queryLength=6; rows=20"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=location; optionIndex=2; queryLength=6; rows=4"
+                        },
+                        {
+                          "type": "sanitized combination",
+                          "description": "group=location; optionIndex=3; queryLength=6; rows=2"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-db23de4af1728dce9335",
+              "file": "attendees.spec.ts",
+              "line": 1537,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-07-04 no-match under each tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:27.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-e0cbe9b83742e50d3d3f",
+              "file": "attendees.spec.ts",
+              "line": 1607,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-07-05 direct changes and filter clearing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6451,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:31.371Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-82f81c29741fb03f126e",
+              "file": "attendees.spec.ts",
+              "line": 1649,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under unfiltered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "blocked comparison",
+                      "description": "unfiltered: full order requires unapproved locale/case/Unicode rules"
+                    },
+                    {
+                      "type": "sanitized sort result",
+                      "description": "unfiltered; rows=71; duplicateGroups=1; cycle=none-ascending-none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:37.825Z",
+                      "annotations": [
+                        {
+                          "type": "blocked comparison",
+                          "description": "unfiltered: full order requires unapproved locale/case/Unicode rules"
+                        },
+                        {
+                          "type": "sanitized sort result",
+                          "description": "unfiltered; rows=71; duplicateGroups=1; cycle=none-ascending-none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-9f7e4784ad9d24b85262",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under search-only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized sort result",
+                      "description": "search-only; rows=17; duplicateGroups=0; cycle=none-ascending-none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3642,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:47.194Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized sort result",
+                          "description": "search-only; rows=17; duplicateGroups=0; cycle=none-ascending-none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-9f83426e3e3160033936",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under tradeshow-only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized sort result",
+                      "description": "tradeshow-only; rows=56; duplicateGroups=0; cycle=none-ascending-none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:50.841Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized sort result",
+                          "description": "tradeshow-only; rows=56; duplicateGroups=0; cycle=none-ascending-none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-0ae6181b3e2053018b48",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-08 First Name sorting under combined",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized sort result",
+                      "description": "combined; rows=9; duplicateGroups=0; cycle=none-ascending-none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2726,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:45:58.524Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized sort result",
+                          "description": "combined; rows=9; duplicateGroups=0; cycle=none-ascending-none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-5ec378ca0a334f5ad0ca",
+              "file": "attendees.spec.ts",
+              "line": 1710,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-09-01 to 03 unfiltered pagination boundaries and source reconciliation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized pagination",
+                      "description": "unfiltered; rows=71; pages=9; observedPageSize=8; lastRows=7; uniquelyMapped=69; ambiguous=2"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3672,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:01.255Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized pagination",
+                          "description": "unfiltered; rows=71; pages=9; observedPageSize=8; lastRows=7; uniquelyMapped=69; ambiguous=2"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c6c6f747e0c2b6c24a59",
+              "file": "attendees.spec.ts",
+              "line": 1786,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-09-04 filtered pages and search reset for every tradeshow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized pagination",
+                      "description": "tradeshow-1; rows=56; pages=7; observedPageSize=8; lastRows=8; uniquelyMapped=56; ambiguous=0"
+                    },
+                    {
+                      "type": "sanitized pagination",
+                      "description": "tradeshow-2; rows=7; pages=1; observedPageSize=7; lastRows=7; uniquelyMapped=7; ambiguous=0"
+                    },
+                    {
+                      "type": "sanitized pagination",
+                      "description": "tradeshow-3; rows=4; pages=1; observedPageSize=4; lastRows=4; uniquelyMapped=4; ambiguous=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17327,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Pagination for dynamic tradeshow 1",
+                          "duration": 8075
+                        },
+                        {
+                          "title": "Pagination for dynamic tradeshow 2",
+                          "duration": 4098
+                        },
+                        {
+                          "title": "Pagination for dynamic tradeshow 3",
+                          "duration": 4467
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:46:04.930Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized pagination",
+                          "description": "tradeshow-1; rows=56; pages=7; observedPageSize=8; lastRows=8; uniquelyMapped=56; ambiguous=0"
+                        },
+                        {
+                          "type": "sanitized pagination",
+                          "description": "tradeshow-2; rows=7; pages=1; observedPageSize=7; lastRows=7; uniquelyMapped=7; ambiguous=0"
+                        },
+                        {
+                          "type": "sanitized pagination",
+                          "description": "tradeshow-3; rows=4; pages=1; observedPageSize=4; lastRows=4; uniquelyMapped=4; ambiguous=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-a4fe215e9d5b480b8879",
+              "file": "attendees.spec.ts",
+              "line": 1799,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-09-05 single-page and empty-result boundaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized pagination",
+                      "description": "single-page; rows=7; pages=1; observedPageSize=7; lastRows=7; uniquelyMapped=7; ambiguous=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:22.262Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized pagination",
+                          "description": "single-page; rows=7; pages=1; observedPageSize=7; lastRows=7; uniquelyMapped=7; ambiguous=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-57c123e64c0a5eed4bf6",
+              "file": "attendees.spec.ts",
+              "line": 1872,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-05 no-match search and reset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 935,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Search with reproducible marker qa-no-match-20261221-approved",
+                          "duration": 11
+                        },
+                        {
+                          "title": "Clear filters restores list state",
+                          "duration": 35
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:46:23.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-54eb2941d9cdcd15f3c5",
+              "file": "attendees.spec.ts",
+              "line": 1923,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-10 add form labels and safe cancellation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:24.448Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-215596bfb1111231ec12",
+              "file": "attendees.spec.ts",
+              "line": 1954,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-11 browser field boundaries (partial; no submission)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1733,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Verify observed required and email constraints locally",
+                          "duration": 53
+                        },
+                        {
+                          "title": "Verify DOM limits and typed over-boundary truncation",
+                          "duration": 786
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:46:25.490Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-3b3e010f1164af440d73",
+              "file": "attendees.spec.ts",
+              "line": 1975,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents empty-required Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized validation",
+                      "description": "empty-required; field=first_name; flag=valueMissing; length=0; posts=0; blockedWrites=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:27.226Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized validation",
+                          "description": "empty-required; field=first_name; flag=valueMissing; length=0; posts=0; blockedWrites=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-ed825378a05ace1a8dde",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents whitespace-name Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized validation",
+                      "description": "whitespace-name; field=first_name; flag=patternMismatch; length=4; posts=0; blockedWrites=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:28.110Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized validation",
+                          "description": "whitespace-name; field=first_name; flag=patternMismatch; length=4; posts=0; blockedWrites=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-a76fb787658bbe2272de",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents malformed-email Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized validation",
+                      "description": "malformed-email; field=email; flag=typeMismatch; length=11; posts=0; blockedWrites=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 816,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:28.976Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized validation",
+                          "description": "malformed-email; field=email; flag=typeMismatch; length=11; posts=0; blockedWrites=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-ed0a0ff21703e25522e1",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-11 browser prevents invalid-country Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "sanitized validation",
+                      "description": "invalid-country; field=country; flag=patternMismatch; length=2; posts=0; blockedWrites=0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 769,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:29.794Z",
+                      "annotations": [
+                        {
+                          "type": "sanitized validation",
+                          "description": "invalid-country; field=country; flag=patternMismatch; length=2; posts=0; blockedWrites=0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-92ce94f9ea5cf732909e",
+              "file": "attendees.spec.ts",
+              "line": 2028,
+              "column": 5
+            },
+            {
+              "title": "CDB-ATT-14 existing QA attendee Edit and Cancel safety",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1163,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T08:46:30.565Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-3db89c230391e8a2404e",
+              "file": "attendees.spec.ts",
+              "line": 2158,
+              "column": 3
+            },
+            {
+              "title": "CDB-ATT-15 desktop/mobile layout and resources (partial)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1139,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Inspect 1440x900",
+                          "duration": 568
+                        },
+                        {
+                          "title": "Inspect 390x844",
+                          "duration": 525
+                        }
+                      ],
+                      "startTime": "2026-12-21T08:46:31.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9f2821b0763a0dccb208-c1eaf4f8bfa9b872fe7c",
+              "file": "attendees.spec.ts",
+              "line": 2250,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T08:43:20.642Z",
+    "duration": 192307.17,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

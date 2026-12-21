@@ -1,0 +1,95 @@
+{
+  "run": "2026-12-21T02-12-32-570Z-attendees-search-exploration",
+  "observations": [
+    {
+      "kind": "positiveCombination",
+      "optionIndex": 1,
+      "filteredBaselineRows": 64,
+      "matchedRows": 1,
+      "everyMatchBelongsToSelectedFilter": true,
+      "fixtureIncluded": true
+    },
+    {
+      "kind": "clearFiltersSettled",
+      "optionIndex": 1,
+      "queryEmpty": true,
+      "filterIndex": 0,
+      "filterValueEmpty": true,
+      "empty": false,
+      "visibleRows": 8,
+      "totalRows": 69
+    },
+    {
+      "kind": "positiveCombination",
+      "optionIndex": 2,
+      "filteredBaselineRows": 5,
+      "matchedRows": 11,
+      "everyMatchBelongsToSelectedFilter": false,
+      "fixtureIncluded": false
+    },
+    {
+      "kind": "clearFiltersSettled",
+      "optionIndex": 2,
+      "queryEmpty": true,
+      "filterIndex": 2,
+      "filterValueEmpty": false,
+      "empty": false,
+      "visibleRows": 7,
+      "totalRows": 7
+    },
+    {
+      "kind": "positiveCombination",
+      "optionIndex": 3,
+      "filteredBaselineRows": 7,
+      "matchedRows": 1,
+      "everyMatchBelongsToSelectedFilter": true,
+      "fixtureIncluded": true
+    },
+    {
+      "kind": "clearFiltersSettled",
+      "optionIndex": 3,
+      "queryEmpty": true,
+      "filterIndex": 0,
+      "filterValueEmpty": true,
+      "empty": false,
+      "visibleRows": 8,
+      "totalRows": 69
+    },
+    {
+      "kind": "shortField",
+      "field": "country",
+      "queryLength": 2,
+      "totalRows": 17,
+      "fixtureIncluded": true
+    },
+    {
+      "kind": "shortField",
+      "field": "tags",
+      "blocked": "No nonempty string fixture"
+    }
+  ],
+  "blockedWrites": 0,
+  "clearSearch": {
+    "queryEmpty": true,
+    "filterIndex": 1,
+    "filterValueEmpty": false,
+    "empty": false,
+    "visibleRows": 8,
+    "totalRows": 56
+  },
+  "reloadBefore": {
+    "queryEmpty": false,
+    "filterIndex": 0,
+    "filterValueEmpty": true,
+    "empty": true,
+    "visibleRows": 0,
+    "queryInUrl": false
+  },
+  "reloadAfter": {
+    "queryEmpty": true,
+    "filterIndex": 0,
+    "filterValueEmpty": true,
+    "empty": false,
+    "visibleRows": 8
+  }
+}

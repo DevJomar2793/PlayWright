@@ -1,0 +1,13 @@
+{
+  "target": "https://cdb.dev.ckt.ph/",
+  "actualNotMocked": true,
+  "fixture": {"source": "retained authorized QA attendee", "selection": "stable API ID, then unique full displayed-field row mapping", "id": "[REDACTED]", "email": "[REDACTED]"},
+  "initialApi": {"method": "GET", "path": "/api/contacts", "status": 200, "topLevelKeys": ["contacts", "total", "companies", "tags", "tradeshows", "source"], "count": 71},
+  "editButton": {"visible": true, "enabled": true, "accessibleNameMatchesSelectedAttendee": true, "associatedRowUniqueByFullDisplayedFields": true},
+  "editOpen": {"formVisible": true, "newRequests": 0, "prefilledFieldsCompared": ["first_name", "last_name", "email", "company", "city", "state", "country"], "allPrefilledFieldsMatchApiRecord": true, "submitButtonLabel": "Save changes"},
+  "cancelAndReopen": {"firstCancelClosedForm": true, "reopenedSameAttendee": true, "secondCancelClosedForm": true, "nonReadRequests": 0},
+  "freshRead": {"method": "GET", "path": "/api/contacts", "status": 200, "count": 71, "matchingIdCount": 1, "recordUnchanged": true},
+  "blockedWrites": 0,
+  "mocksUsed": false,
+  "screenshot": "projects/cdb/screen_shots/2026-12-21-att14-mcp/edit-form-masked.png"
+}

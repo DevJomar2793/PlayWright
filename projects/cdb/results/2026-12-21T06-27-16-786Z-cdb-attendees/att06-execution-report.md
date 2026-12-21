@@ -1,0 +1,9 @@
+# CDB-ATT-06 execution — 2026-12-21
+
+- Environment: approved CDB dev target; Chromium, 1440×900; one worker, zero retries; read-only after one bounded authentication POST.
+- Commands: TypeScript check of `attendees.spec.ts`; `npm run test:cdb-attendees -- --list --grep CDB-ATT-06`; targeted `--project=chromium --grep CDB-ATT-06`; full `--project=chromium`.
+- Targeted ATT-06: **9 passed, 0 failed, 0 skipped, 0 retried** (19.1 s). Full read-only regression: **27 passed, 0 failed, 0 skipped, 0 retried** (1.7 min). Actual GET `/api/contacts` returned HTTP 200 in each search case; no mocked responses or attendee writes.
+- Passed: empty, spaces-only, leading, trailing and surrounding spaces; retained lengths 256, 512 and 1,024; Clear search restored the full dataset. Every applicable result page was reconciled against actual contact records by all eight displayed columns and multiplicity. Search actions remained responsive, with no observed console errors, failed requests, unexpected API writes or document overflow. Query-triggered API responses were not required because search is client-side in this explored flow.
+- Blocked / not run: internal-whitespace normalization, Unicode/locale matching, an application maximum query length, performance thresholds, and ID-level row reconciliation lack approved requirements or suitable evidence. Punctuation assertions were not approved. Permanent-write scenarios were excluded.
+- Initial sandbox attempt stopped before browser launch due to macOS process permission; no site action occurred. The approved outside-sandbox run passed. This is an environment issue, not a test failure in the completed run.
+- Evidence: [targeted JSON](../2026-12-21T06-26-50-853Z-cdb-attendees/results.json), [full regression JSON](results.json), [safe no-match screenshots](../../screen_shots/2026-12-21T06-27-16-786Z-cdb-attendees/). Screenshots show only the empty-state message; attendee values and raw API records remain in memory.

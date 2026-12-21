@@ -1,0 +1,890 @@
+{
+  "run": "2026-12-21T02-12-32-570Z-attendees-search-exploration",
+  "origin": "https://cdb.dev.ckt.ph",
+  "started": "2026-12-21T02:12:33.435Z",
+  "observations": [
+    {
+      "kind": "fieldSearch",
+      "field": "first_name",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 1,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 1
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "last_name",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 1,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 1
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "email",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 1,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 1
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "company",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false,
+      "totalRows": 9,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 9
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "city",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "3",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false,
+      "totalRows": 20,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 2
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "state",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 2,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 2,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 2
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "country",
+      "blocked": "No populated fixture >=3 characters"
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "name",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 1,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 1
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "tradeshows",
+      "query": "[existing fixture value omitted]",
+      "visibleRows": 4,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 4,
+      "fixtureIncluded": true,
+      "matchingFieldCount": 4
+    },
+    {
+      "kind": "fieldSearch",
+      "field": "tags",
+      "blocked": "No populated fixture >=3 characters"
+    },
+    {
+      "kind": "normalization",
+      "variant": "exact",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "signature": [
+        0
+      ]
+    },
+    {
+      "kind": "normalization",
+      "variant": "upper",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "signature": [
+        0
+      ]
+    },
+    {
+      "kind": "normalization",
+      "variant": "lower",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "signature": [
+        0
+      ]
+    },
+    {
+      "kind": "normalization",
+      "variant": "leadingTrailingWhitespace",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 1,
+      "fixtureIncluded": true,
+      "signature": [
+        0
+      ]
+    },
+    {
+      "kind": "normalization",
+      "variant": "substring",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 66,
+      "fixtureIncluded": true,
+      "signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        58,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "kind": "normalization",
+      "variant": "emailDomain",
+      "query": "[fixture-derived value omitted]",
+      "totalRows": 66,
+      "fixtureIncluded": true,
+      "signature": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        58,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "kind": "boundary",
+      "variant": "empty",
+      "query": "",
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "9",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false,
+      "totalRows": 69,
+      "actualLength": 0,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "spaces",
+      "query": "   ",
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "9",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false,
+      "totalRows": 69,
+      "actualLength": 3,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "noMatch",
+      "query": "qa-no-match-search-20261221",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 27,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "unicode",
+      "query": "測試🙂é",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 5,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "punctuation",
+      "query": "%_[].*?",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 7,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "htmlText",
+      "query": "<b>qa-search-marker</b>",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 23,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "long1024",
+      "query": "q repeated 1024",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 1024,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "boundary",
+      "variant": "long4096",
+      "query": "q repeated 4096",
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true,
+      "totalRows": 0,
+      "actualLength": 4096,
+      "htmlMarkerElementCount": 0
+    },
+    {
+      "kind": "filterCombination",
+      "optionIndex": 1,
+      "optionLabel": "[fixture label omitted]",
+      "filteredRows": 56,
+      "state": {
+        "visibleRows": 8,
+        "empty": false,
+        "pages": [
+          {
+            "label": "1",
+            "ariaCurrent": "page",
+            "pressed": null
+          },
+          {
+            "label": "2",
+            "ariaCurrent": null,
+            "pressed": null
+          },
+          {
+            "label": "7",
+            "ariaCurrent": null,
+            "pressed": null
+          }
+        ],
+        "previousDisabled": true,
+        "nextDisabled": false
+      },
+      "noMatchEmpty": true,
+      "clearResetsSearch": true,
+      "clearResetsTradeshow": false
+    },
+    {
+      "kind": "filterCombination",
+      "optionIndex": 2,
+      "optionLabel": "[fixture label omitted]",
+      "filteredRows": 7,
+      "state": {
+        "visibleRows": 7,
+        "empty": false,
+        "pages": [
+          {
+            "label": "1",
+            "ariaCurrent": "page",
+            "pressed": null
+          }
+        ],
+        "previousDisabled": true,
+        "nextDisabled": true
+      },
+      "noMatchEmpty": true,
+      "clearResetsSearch": true,
+      "clearResetsTradeshow": false
+    },
+    {
+      "kind": "filterCombination",
+      "optionIndex": 3,
+      "optionLabel": "[fixture label omitted]",
+      "filteredRows": 4,
+      "state": {
+        "visibleRows": 4,
+        "empty": false,
+        "pages": [
+          {
+            "label": "1",
+            "ariaCurrent": "page",
+            "pressed": null
+          }
+        ],
+        "previousDisabled": true,
+        "nextDisabled": true
+      },
+      "noMatchEmpty": true,
+      "clearResetsSearch": true,
+      "clearResetsTradeshow": false
+    },
+    {
+      "kind": "viewport",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "searchVisible": true,
+      "searchFocused": true,
+      "tabDestination": {
+        "tag": "BUTTON",
+        "ariaLabel": "Clear search"
+      },
+      "documentOverflow": false
+    },
+    {
+      "kind": "viewport",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "searchVisible": true,
+      "searchFocused": true,
+      "tabDestination": {
+        "tag": "BUTTON",
+        "ariaLabel": "Clear search"
+      },
+      "documentOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "method": "POST",
+      "path": "/api/session/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/companies",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/contacts",
+      "status": 200
+    }
+  ],
+  "console": {
+    "errors": 0,
+    "pageErrors": 0
+  },
+  "blockedWrites": 0,
+  "limitations": [
+    "Observed UI/API behavior is not a confirmed product requirement.",
+    "Private fixture comparisons retained only as counts, booleans and baseline row positions.",
+    "No server-side database verification; no form submissions or test-runner execution.",
+    "Two animation frames sampled after each interaction; exact debounce timing not measured."
+  ],
+  "api": {
+    "status": 200,
+    "keys": [
+      "contacts",
+      "total",
+      "companies",
+      "tags",
+      "tradeshows",
+      "source"
+    ],
+    "contacts": 69,
+    "total": 69
+  },
+  "control": {
+    "tag": "INPUT",
+    "type": "text",
+    "ariaLabel": "Search attendees",
+    "placeholder": "Search names, email, location, tradeshow…",
+    "maxLength": -1,
+    "required": false,
+    "autocomplete": ""
+  },
+  "initial": {
+    "visibleRows": 8,
+    "empty": false,
+    "pages": [
+      {
+        "label": "1",
+        "ariaCurrent": "page",
+        "pressed": null
+      },
+      {
+        "label": "2",
+        "ariaCurrent": null,
+        "pressed": null
+      },
+      {
+        "label": "9",
+        "ariaCurrent": null,
+        "pressed": null
+      }
+    ],
+    "previousDisabled": true,
+    "nextDisabled": false
+  },
+  "baseline": {
+    "renderedRowsAcrossPages": 69,
+    "uniqueRows": 68,
+    "apiCountMatches": true
+  },
+  "clear": {
+    "searchEmpty": true,
+    "filterEmpty": true,
+    "state": {
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "9",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false
+    }
+  },
+  "filterOptionCount": 4,
+  "paginationSearch": {
+    "before": {
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "3",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "9",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": false,
+      "nextDisabled": false
+    },
+    "noMatch": {
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true
+    },
+    "reset": {
+      "visibleRows": 8,
+      "empty": false,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        },
+        {
+          "label": "2",
+          "ariaCurrent": null,
+          "pressed": null
+        },
+        {
+          "label": "9",
+          "ariaCurrent": null,
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": false
+    }
+  },
+  "enter": {
+    "path": "/contacts",
+    "state": {
+      "visibleRows": 0,
+      "empty": true,
+      "pages": [
+        {
+          "label": "1",
+          "ariaCurrent": "page",
+          "pressed": null
+        }
+      ],
+      "previousDisabled": true,
+      "nextDisabled": true
+    }
+  },
+  "requestsDuringSearch": [
+    {
+      "method": "GET",
+      "path": "/companies"
+    },
+    {
+      "method": "GET",
+      "path": "/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/chunks/194-b9b535f0718b1ad8.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/chunks/app/tradeshows/page-32f21e8245fd5899.js"
+    },
+    {
+      "method": "GET",
+      "path": "/contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/chunks/app/companies/page-7e477739fda0b36a.js"
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/chunks/app/dashboard/page-c8d4281d313d6658.js"
+    }
+  ],
+  "finished": "2026-12-21T02:12:43.349Z"
+}
