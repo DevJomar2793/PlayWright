@@ -1,0 +1,8 @@
+{
+  "scenario": "completely identical attendee information",
+  "actualApi": true,
+  "mocked": false,
+  "requestMethod": "POST",
+  "requestPath": "/api/contacts",
+  "transmitted": false
+}

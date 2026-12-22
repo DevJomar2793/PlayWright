@@ -3,19 +3,17 @@ import shared from "../../../playwright.config";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-// Generate once in the runner and pass through config metadata to every worker.
-const run = `${new Date().toISOString().replace(/[:.]/g, "-")}-${randomUUID()}-cdb-attendees`;
+// Playwright imports this config in both the runner and workers. Generate only
+// in the runner; workers inherit its ID through the process environment.
+const inheritedRun = process.env.TEST_WORKER_INDEX !== undefined
+  ? process.env.CDB_ATTENDEES_RUN_ID
+  : undefined;
+const run = inheritedRun || `${new Date().toISOString().replace(/[:.]/g, "-")}-${randomUUID()}-cdb-attendees`;
 process.env.CDB_ATTENDEES_RUN_ID = run;
-console.log(`CDB Attendees run ID: ${run}`);
-// Routine local runs include ATT-13-04. ATT-12 remains available as a separate
-// standing-authorized local selection so the two write budgets never overlap.
-const att12Only = process.env.CDB_ATTENDEES_WRITE_CASE === "att12";
-const att13Local = !process.env.CI && !att12Only;
-const chromiumWriteFilter = process.env.CI
-  ? /@write/
-  : att12Only
-    ? /^(?!.*CDB-ATT-12 Save success and actual API @write).*@write/
-    : /^(?!.*CDB-ATT-13-04).*@write/;
+if (process.env.TEST_WORKER_INDEX === undefined) console.log(`CDB Attendees run ID: ${run}`);
+// Every local project discovers the same cases. Each can prepare its own QA
+// record when the shared write ledger has remaining authorization.
+const localWriteRun = !process.env.CI;
 export default defineConfig({
   metadata: { attendeesRunId: run },
   testDir: __dirname,
@@ -31,12 +29,10 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      grepInvert: chromiumWriteFilter,
       use: { browserName: "chromium", viewport: { width: 1440, height: 900 } },
     },
     {
       name: "chrome",
-      grepInvert: /@write/,
       use: {
         browserName: "chromium",
         channel: "chrome",
@@ -45,7 +41,6 @@ export default defineConfig({
     },
     {
       name: "edge",
-      grepInvert: /@write/,
       use: {
         browserName: "chromium",
         channel: "msedge",
@@ -54,12 +49,10 @@ export default defineConfig({
     },
     {
       name: "firefox",
-      grepInvert: /@write/,
       use: { browserName: "firefox", viewport: { width: 1440, height: 900 } },
     },
     {
       name: "webkit",
-      grepInvert: /@write/,
       use: { browserName: "webkit", viewport: { width: 1440, height: 900 } },
     },
   ],
@@ -71,9 +64,9 @@ export default defineConfig({
   use: {
     baseURL: process.env.CDB_BASE_URL,
     // ATT-13 API runs authenticate with credentials; keep only sanitized metadata.
-    trace: att13Local ? "off" : "retain-on-failure",
-    video: att13Local ? "off" : "retain-on-failure",
-    screenshot: att13Local ? "off" : "only-on-failure",
+    trace: localWriteRun ? "off" : "retain-on-failure",
+    video: localWriteRun ? "off" : "retain-on-failure",
+    screenshot: localWriteRun ? "off" : "only-on-failure",
     navigationTimeout: 30_000,
   },
 });

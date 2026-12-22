@@ -1,0 +1,8 @@
+{
+  "scenario": "empty First Name",
+  "actualApi": true,
+  "mocked": false,
+  "requestMethod": "POST",
+  "requestPath": "/api/contacts",
+  "transmitted": false
+}

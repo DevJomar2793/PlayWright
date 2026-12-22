@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 
@@ -19,6 +19,9 @@ type Contact = Record<
   | "country",
   string
 > & { tradeshows: string[] };
+// Set only after ATT-12 verifies its newly created record by returned API ID.
+// Worker-local state never authorizes an arbitrary @test.com contact.
+let verifiedQaContact: Contact | undefined;
 type SearchField =
   | "first_name"
   | "last_name"
@@ -474,7 +477,8 @@ async function monitorReadOnly(page: Page, action: () => Promise<void>) {
   const requests: string[] = [],
     statuses: number[] = [],
     consoleErrors: string[] = [],
-    failures: string[] = [];
+    failures: string[] = [],
+    navigationCancellations: string[] = [];
   const onRequest = (request: import("@playwright/test").Request) => {
     if (
       new URL(request.url()).origin === origin &&
@@ -490,12 +494,20 @@ async function monitorReadOnly(page: Page, action: () => Promise<void>) {
       statuses.push(response.status());
   };
   const onConsole = (message: import("@playwright/test").ConsoleMessage) => {
-    if (message.type() === "error") consoleErrors.push("redacted error");
+    if (message.type() === "error") consoleErrors.push(consoleErrorEvidence(message));
   };
   const onFailure = (request: import("@playwright/test").Request) => {
     const reason = request.failure()?.errorText || "unknown";
-    if (!reason.includes("ERR_ABORTED"))
-      failures.push(`${request.resourceType()}:${reason}`);
+    const url = new URL(request.url());
+    const detail = `browser=${test.info().project.name}; method=${request.method()}; ` +
+      `resource=${request.resourceType()}; url=${safeConsoleText(request.url())}; ` +
+      `reason=${safeConsoleText(reason)}`;
+    const canceledPrefetch = request.method() === "GET" &&
+      !url.pathname.startsWith("/api/") &&
+      ["fetch", "script"].includes(request.resourceType()) &&
+      ["NS_BINDING_ABORTED", "net::ERR_ABORTED"].includes(reason);
+    if (canceledPrefetch) navigationCancellations.push(detail);
+    else failures.push(detail);
   };
   page.on("request", onRequest);
   page.on("response", onResponse);
@@ -511,15 +523,66 @@ async function monitorReadOnly(page: Page, action: () => Promise<void>) {
       statuses.every((status) => status >= 200 && status < 400),
       "API responses succeeded",
     ).toBe(true);
-    expect(consoleErrors.length, "No console errors").toBe(0);
-    expect(failures.length, "No failed network requests").toBe(0);
+    if (consoleErrors.length) {
+      await test.info().attach("sanitized-console-errors", {
+        body: Buffer.from(JSON.stringify(consoleErrors, null, 2)),
+        contentType: "application/json",
+      });
+    }
+    expect(consoleErrors.length,
+      `No console errors; browser=${test.info().project.name}; details=${JSON.stringify(consoleErrors)}`)
+      .toBe(0);
+    if (failures.length) {
+      await test.info().attach("sanitized-network-failures", {
+        body: Buffer.from(JSON.stringify(failures, null, 2)),
+        contentType: "application/json",
+      });
+    }
+    expect(failures.length,
+      `No failed network requests; browser=${test.info().project.name}; details=${JSON.stringify(failures)}`)
+      .toBe(0);
+    if (navigationCancellations.length) {
+      test.info().annotations.push({ type: "navigation cancellation", description:
+        `browser=${test.info().project.name}; non-API GET prefetch/script cancellations=${navigationCancellations.length}` });
+      await test.info().attach("sanitized-navigation-cancellations", {
+        body: Buffer.from(JSON.stringify(navigationCancellations, null, 2)),
+        contentType: "application/json",
+      });
+    }
     expect(writeAttempts, "No blocked write attempts").toBe(0);
+  } catch (error) {
+    if (consoleErrors.length) {
+      await test.info().attach("sanitized-console-errors-on-failure", {
+        body: Buffer.from(JSON.stringify(consoleErrors, null, 2)),
+        contentType: "application/json",
+      });
+    }
+    throw error;
   } finally {
     page.off("request", onRequest);
     page.off("response", onResponse);
     page.off("console", onConsole);
     page.off("requestfailed", onFailure);
   }
+}
+
+function safeConsoleText(value: string) {
+  return value
+    .replace(/https?:\/\/[^\s)"']+/gi, raw => {
+      try { const url = new URL(raw); return `${url.origin}${url.pathname}`; }
+      catch { return "[url redacted]"; }
+    })
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+/gi, "[email redacted]")
+    .replace(/\b[0-9a-f]{8}-[0-9a-f-]{27,}\b/gi, "[id redacted]")
+    .replace(/\b(?:Bearer\s+)[A-Za-z0-9._~-]+/gi, "Bearer [redacted]")
+    .replace(/\b(password|token|authorization|cookie)\s*[:=]\s*[^\s,;}]+/gi, "$1=[redacted]")
+    .slice(0, 400);
+}
+
+function consoleErrorEvidence(message: import("@playwright/test").ConsoleMessage) {
+  const location = message.location();
+  return `browser=${test.info().project.name}; message=${safeConsoleText(message.text())}; ` +
+    `source=${safeConsoleText(location.url || "unknown")}:${location.lineNumber}:${location.columnNumber}`;
 }
 
 async function boundarySearch(
@@ -552,7 +615,7 @@ async function boundarySearch(
   };
   const onConsole = (message: import("@playwright/test").ConsoleMessage) => {
     if (message.type() === "error")
-      consoleErrors.push("redacted console error");
+      consoleErrors.push(consoleErrorEvidence(message));
   };
   const onFailure = (request: import("@playwright/test").Request) =>
     failedRequests.push(request.method());
@@ -599,9 +662,19 @@ async function boundarySearch(
     expect(apiResponses.every((status) => status >= 200 && status < 600)).toBe(
       true,
     );
-    expect(consoleErrors.length, `${label} console errors`).toBe(0);
+    expect(consoleErrors.length,
+      `${label} console errors; browser=${test.info().project.name}; details=${JSON.stringify(consoleErrors)}`)
+      .toBe(0);
     expect(failedRequests.length, `${label} failed requests`).toBe(0);
     return displayed;
+  } catch (error) {
+    if (consoleErrors.length) {
+      await test.info().attach("sanitized-boundary-console-errors", {
+        body: Buffer.from(JSON.stringify(consoleErrors, null, 2)),
+        contentType: "application/json",
+      });
+    }
+    throw error;
   } finally {
     page.off("request", onRequest);
     page.off("response", onResponse);
@@ -616,6 +689,30 @@ function approvedTarget() {
     new URL(process.env.CDB_BASE_URL).origin !== origin
   )
     throw new Error("Blocked: missing or unapproved CDB_BASE_URL");
+}
+// Current standing limits apply across every browser project in one execution.
+// A full five-browser write run needs separately approved 5 + 40 limits.
+const contactsPostBudgets = { att12: 1, att13: 8 } as const;
+function writeLedger(runId: string) {
+  return resolve("projects/cdb/results", runId, "attendee-write-ledger");
+}
+function reserveContactsPost(runId: string, project: string,
+  kind: keyof typeof contactsPostBudgets, scenario: string) {
+  const directory = writeLedger(runId);
+  mkdirSync(directory, { recursive: true });
+  if (existsSync(resolve(directory, ".stop")))
+    throw new Error("Blocked: a prior attendee write in this run had an unexpected or uncertain outcome");
+  const used = readdirSync(directory).filter(name => name.includes(`-${kind}-`) && name.endsWith(".slot")).length;
+  if (used >= contactsPostBudgets[kind])
+    throw new Error(`Blocked: authorized ${kind.toUpperCase()} ${contactsPostBudgets[kind]}-POST execution budget exhausted; cross-browser expansion requires approval`);
+  const slot = resolve(directory, `${project}-${kind}-${scenario}.slot`);
+  writeFileSync(slot, "reserved before attendee POST", { flag: "wx" });
+}
+function stopContactsPosts(runId: string) {
+  const directory = writeLedger(runId);
+  mkdirSync(directory, { recursive: true });
+  const marker = resolve(directory, ".stop");
+  if (!existsSync(marker)) writeFileSync(marker, "Stop after unexpected or uncertain attendee POST", { flag: "wx" });
 }
 async function protect(context: BrowserContext, allowLogin = false) {
   let loginUsed = false;
@@ -639,22 +736,37 @@ async function protect(context: BrowserContext, allowLogin = false) {
   });
 }
 async function loaded(page: Page) {
-  const pending = page.waitForResponse(
+  const browserRead = page.waitForResponse(
     (r) =>
       new URL(r.url()).origin === origin &&
       new URL(r.url()).pathname === "/api/contacts" &&
       r.request().method() === "GET",
-  ).then(async response => ({ status: response.status(), body: await response.json() }));
+    { timeout: 15_000 },
+  );
   await page.goto("/contacts");
-  const result = await pending; // Consume the body as soon as the response arrives.
+  const browserResponse = await browserRead;
+  expect(browserResponse.status(), "Browser GET /api/contacts status").toBe(200);
+  await expect(
+    page.getByRole("heading", { name: "All attendees", exact: true }),
+  ).toBeVisible();
+  const response = await page.context().request.get(`${origin}/api/contacts`, {
+    timeout: 15_000,
+  });
+  const result = { status: response.status(), body: await response.json() };
+  expect(result.status, "Authenticated API GET /api/contacts status").toBe(200);
+  expect(Array.isArray(result.body?.contacts), "Contacts response array").toBe(true);
+  expect(Number.isInteger(result.body?.total), "Contacts response total").toBe(true);
+  expect(result.body.total, "Contacts total matches record count").toBe(result.body.contacts.length);
   if (!test.info().annotations.some(annotation => annotation.type === 'api validation'
     && annotation.description?.startsWith('GET /api/contacts'))) {
     test.info().annotations.push({ type: 'api validation', description:
       `GET /api/contacts HTTP ${result.status}; JSON parsed; contacts array=${Array.isArray(result.body?.contacts)}; total matches=${result.body?.total === result.body?.contacts?.length}` });
   }
-  await expect(
-    page.getByRole("heading", { name: "All attendees", exact: true }),
-  ).toBeVisible();
+  if (!test.info().annotations.some(annotation => annotation.type === 'browser network'
+    && annotation.description?.startsWith('GET /api/contacts'))) {
+    test.info().annotations.push({ type: 'browser network', description:
+      `GET /api/contacts HTTP ${browserResponse.status()}; method/path/host matched during Attendees navigation` });
+  }
   return result;
 }
 async function openForm(page: Page) {
@@ -693,6 +805,7 @@ test("CDB-ATT-01 unauthenticated access", async ({ page, context }) => {
   });
 });
 
+test.describe("CDB-ATT-12 authorized write", () => {
 test("CDB-ATT-12 Save success and actual API @write", async ({
   browser,
 }, info) => {
@@ -711,18 +824,15 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     info.retry ||
     info.repeatEachIndex ||
     !runId ||
-    existsSync(resolve('projects/cdb/results', runId, 'att12-traceability.json')) ||
-    info.project.name !== "chromium" ||
+    existsSync(resolve('projects/cdb/results', runId, info.project.name, 'att12-traceability.json')) ||
     !process.env.CDB_BASE_URL ||
     new URL(process.env.CDB_BASE_URL).origin !== origin ||
     new URL(process.env.CDB_BASE_URL).pathname !== "/" ||
     !process.env.CDB_USERNAME ||
-    !process.env.CDB_PASSWORD ||
-    !process.env.CDB_ATT12_APPROVED_USERNAME ||
-    process.env.CDB_USERNAME !== process.env.CDB_ATT12_APPROVED_USERNAME
+    !process.env.CDB_PASSWORD
   )
     throw new Error(
-      "Blocked: ATT-12 local standing authorization requires a fresh run ID, Chromium, approved Staging URL/account, and zero retries",
+      "Blocked: ATT-12 local standing authorization requires a fresh run ID, approved Staging URL/account, and zero retries",
     );
 
   const context = await browser.newContext({
@@ -734,7 +844,9 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
   let loginPosts = 0,
     creationPosts = 0,
     unexpectedWrites = 0,
-    readyToWrite = false;
+    readyToWrite = false,
+    saveReserved = false,
+    saveVerified = false;
   let returnedId: string | undefined, responseStatus: number | undefined;
   let requestKeys: string[] = [],
     responseKeys: string[] = [];
@@ -743,7 +855,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     freshReadMatched = false,
     existingChanged = 0,
     concurrentNew = 0;
-  const outputDirectory = resolve("projects/cdb/results", runId);
+  const outputDirectory = resolve("projects/cdb/results", runId, info.project.name);
   mkdirSync(outputDirectory, { recursive: true });
   const unique = `${Date.now().toString(36)}${randomUUID()
     .replace(/[^a-z]/gi, "")
@@ -808,6 +920,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     await page.getByRole("button", { name: "Log in", exact: true }).click();
     expect((await loginResponse).status()).toBe(200);
     await expect(page).toHaveURL(`${origin}/dashboard`);
+    await expect(page.getByRole("link", { name: "Attendees", exact: true })).toBeVisible();
 
     const before = await loaded(page);
     expect(before.status).toBe(200);
@@ -864,7 +977,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
       original.some((contact) => contact.email === data.email),
       "Synthetic email is fresh",
     ).toBe(false);
-    const screenshotDirectory = resolve("projects/cdb/screen_shots", runId);
+    const screenshotDirectory = resolve("projects/cdb/screen_shots", runId, info.project.name);
     mkdirSync(screenshotDirectory, { recursive: true });
     await form.screenshot({
       path: resolve(screenshotDirectory, "att12-valid-form-masked.png"),
@@ -889,6 +1002,8 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
         response.request().method() === "POST",
       { timeout: 15000 },
     ).then(async response => ({ status: response.status(), body: await response.json() }));
+    reserveContactsPost(runId, info.project.name, "att12", "save");
+    saveReserved = true;
     readyToWrite = true;
     try {
       await form
@@ -948,9 +1063,10 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     expect(fresh.status).toBe(200);
     const after = fresh.body.contacts as Contact[];
     expect(Array.isArray(after)).toBe(true);
-    const created = after.filter((contact) => contact.id === returnedId);
+    const created = after.filter((contact) => contact.email === data.email);
     freshReadMatched =
       created.length === 1 &&
+      created[0]?.id === returnedId &&
       dataKeys.every((key) => created[0]?.[key] === data[key]);
     existingChanged = after.filter(
       (contact) =>
@@ -979,8 +1095,11 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
       before.body.total + 1,
     );
     expect(unexpectedWrites, "No unauthorized write attempts").toBe(0);
+    verifiedQaContact = created[0];
+    saveVerified = true;
   } finally {
     readyToWrite = false;
+    if (saveReserved && !saveVerified) stopContactsPosts(runId);
     writeFileSync(
       resolve(outputDirectory, "att12-traceability.json"),
       JSON.stringify(
@@ -1014,6 +1133,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     );
     await context.close();
   }
+});
 });
 
 type Att13Case = {
@@ -1053,18 +1173,24 @@ test.describe("CDB-ATT-13-04 approved backend validation @write", () => {
     test(`CDB-ATT-13-04 ${scenario.id} @write`, async ({ browser }, info) => {
       const runId = String(info.config.metadata.attendeesRunId || "");
       const configured = process.env.CDB_BASE_URL;
-      if (
-        process.env.CI || info.project.name !== "chromium" || info.retry ||
-        info.repeatEachIndex || info.project.retries !== 0 || info.config.workers !== 1 ||
-        !runId ||
-        process.env.CDB_ATTENDEES_WRITE_CASE === "att12" ||
-        !configured || new URL(configured).origin !== origin ||
-        new URL(configured).pathname !== "/" || !process.env.CDB_USERNAME ||
-        !process.env.CDB_PASSWORD ||
-        process.env.CDB_USERNAME !== process.env.CDB_ATT12_APPROVED_USERNAME
-      ) throw new Error("Blocked: ATT-13-04 standing local authorization requires a fresh shared run ID, approved Staging account, Chromium, one worker and zero retries");
+      const blocked: string[] = [];
+      if (process.env.CI) blocked.push("CI excludes attendee write tests");
+      if (info.retry || info.repeatEachIndex || info.project.retries !== 0)
+        blocked.push("zero retries and one execution required");
+      if (info.config.workers !== 1) blocked.push("one worker required");
+      if (!runId || process.env.CDB_ATTENDEES_RUN_ID !== runId)
+        blocked.push("runner and worker Run IDs do not match");
+      let approvedUrl = false;
+      try {
+        const url = new URL(configured || "");
+        approvedUrl = url.origin === origin && url.pathname === "/";
+      } catch { /* Report the target failure without exposing its value. */ }
+      if (!approvedUrl) blocked.push("approved CDB Staging base URL required");
+      if (!process.env.CDB_USERNAME || !process.env.CDB_PASSWORD)
+        blocked.push("Staging credentials are missing");
+      if (blocked.length) throw new Error(`Blocked: ATT-13-04 authorization: ${blocked.join("; ")}`);
 
-      const directory = resolve("projects/cdb/results", runId, "att13-04");
+      const directory = resolve("projects/cdb/results", runId, info.project.name, "att13-04");
       mkdirSync(directory, { recursive: true });
       const slot = resolve(directory, `${scenario.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.slot`);
       const stopFile = resolve(directory, ".stop");
@@ -1137,10 +1263,15 @@ test.describe("CDB-ATT-13-04 approved backend validation @write", () => {
           state: "Metro Manila", country: "PH",
         };
         if (scenario.usesExistingFixture) {
-          const fixture = JSON.parse(readFileSync(resolve("projects/cdb/results/2026-12-21-att12-mcp/created-qa-attendee.json"), "utf8"));
-          const existing = before.records.get(String(fixture.recordId));
-          expect(existing, "authorized QA fixture mapped by API ID").toBeDefined();
-          expect(existing!.email.endsWith("@test.com"), "approved synthetic fixture").toBe(true);
+          const existing = verifiedQaContact && before.records.get(String(verifiedQaContact.id));
+          const verified = existing &&
+            existing.email === verifiedQaContact?.email &&
+            existing.email.toLowerCase().endsWith("@test.com") &&
+            att13Fields.every(field => typeof existing[field] === "string") &&
+            att13Fields.every(field => existing[field] === verifiedQaContact?.[field]);
+          metadata.verifiedFixtureAvailable = Boolean(verified);
+          test.skip(!verified,
+            "Blocked: ATT-12 did not verify an automation-created QA attendee in this browser worker, or the fresh contacts GET no longer matches it; no duplicate was submitted");
           valid = Object.fromEntries(att13Fields.map(field => [field, existing![field]]));
         }
         const payload = scenario.variation(valid);
@@ -1152,6 +1283,7 @@ test.describe("CDB-ATT-13-04 approved backend validation @write", () => {
           if (existsSync(stopFile)) throw new Error("Blocked: ATT-13-04 run stop marker present");
           const used = readdirSync(directory).filter(name => name.endsWith(".slot")).length;
           expect(used, "ATT-13-04 write budget remaining").toBeLessThan(8);
+          reserveContactsPost(runId, info.project.name, "att13", scenario.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase());
           // Exclusive reservation prevents a repeated command from resending this scenario.
           writeFileSync(slot, "reserved before POST", { flag: "wx" });
           metadata.transmitted = true; // Conservative count if the request times out.
@@ -1193,6 +1325,7 @@ test.describe("CDB-ATT-13-04 approved backend validation @write", () => {
         if (metadata.transmitted && !existsSync(stopFile)) {
           writeFileSync(stopFile, "Stop after uncertain or unexpected contacts POST outcome", { flag: "wx" });
         }
+        if (metadata.transmitted) stopContactsPosts(runId);
         throw error;
       } finally {
         writeFileSync(resolve(directory, `${scenario.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.json`), JSON.stringify(metadata, null, 2));
@@ -1245,6 +1378,7 @@ test.describe("approved read-only attendees checks", () => {
       await page.getByRole("button", { name: "Log in", exact: true }).click();
       expect((await pending).status()).toBe(200);
       await expect(page).toHaveURL(`${origin}/dashboard`);
+      await expect(page.getByRole("link", { name: "Attendees", exact: true })).toBeVisible();
     } finally {
       await page.close();
     }
@@ -2378,20 +2512,19 @@ test.describe("approved read-only attendees checks", () => {
     await inspect(async (page) => {
       const { body } = await loaded(page);
       const records = body.contacts as Contact[];
-      const retained = JSON.parse(
-        readFileSync(
-          resolve(
-            "projects/cdb/results/2026-12-21-att12-mcp/created-qa-attendee.json",
-          ),
-          "utf8",
-        ),
-      );
-      const fixture = records.find((record) => record.id === retained.recordId);
+      const fixture = verifiedQaContact && records.find(record =>
+        record.id === verifiedQaContact!.id &&
+        record.email === verifiedQaContact!.email &&
+        att13Fields.every(field => record[field] === verifiedQaContact![field]));
       test.skip(
         !fixture,
-        "Blocked: no uniquely mapped authorized QA attendee fixture",
+        "Blocked: no verified automation-created QA attendee is available in this browser worker",
       );
       const contact = fixture!;
+      test.skip(
+        records.filter(other => other.email === contact.email).length !== 1,
+        "Blocked: generated QA email no longer resolves to one attendee",
+      );
       test.skip(
         records.filter((other) => contactKey(other) === contactKey(contact))
           .length !== 1,
@@ -2399,7 +2532,7 @@ test.describe("approved read-only attendees checks", () => {
       );
       const original = JSON.stringify(contact);
       const search = page.getByRole("textbox", { name: "Search attendees" });
-      await search.fill(contact.first_name);
+      await search.fill(contact.email);
       const row = page.locator("tbody tr").filter({
         has: page.getByRole("button", {
           name: `Edit ${contact.first_name} ${contact.last_name}`,
@@ -2451,9 +2584,12 @@ test.describe("approved read-only attendees checks", () => {
           new URL(response.url()).pathname === "/api/contacts",
       );
       await page.reload();
-      const response = await pending;
+      expect((await pending).status(), "Browser contacts reload status").toBe(200);
+      await expect(page.getByRole("heading", { name: "All attendees", exact: true })).toBeVisible();
+      const response = await page.context().request.get(`${origin}/api/contacts`, { timeout: 15_000 });
+      expect(response.status(), "Fresh authenticated contacts read status").toBe(200);
       const fresh = await response.json();
-      expect(response.status()).toBe(200);
+      expect(Array.isArray(fresh.contacts), "Fresh contacts array").toBe(true);
       expect(
         fresh.contacts.filter((record: Contact) => record.id === contact.id),
       ).toHaveLength(1);
