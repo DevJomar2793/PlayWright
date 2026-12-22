@@ -1,0 +1,6 @@
+# CDB-ATT-12 local standing-authorization configuration — 2026-12-22
+
+- Scope: the user approved one synthetic attendee creation per routine local Attendees run in CDB Staging. The `@write` test remains restricted to Chromium, so a five-browser local run can transmit at most one POST `/api/contacts` from ATT-12. Other `@write` tests and all CI writes remain excluded. Generated QA records are retained.
+- Safety retained: approved target and configured account checks, fresh run ID and prior-run traceability guard, local form validation, one-request route guard, actual request/response checks, fresh-read persistence and existing-record comparison. Zero retries; repeat attempts in the same run are blocked. No manual per-execution token is required for ATT-12.
+- Verification performed: TypeScript passed. Regular local discovery with `--grep @write` listed exactly one test, in Chromium. Edge discovery listed zero write tests. CI discovery with `--grep @write` listed zero tests. Approved Staging URL and account configuration were checked without printing values.
+- **Execution: not run.** Planned configuration checks passed; no Save was clicked, no POST was transmitted and no new attendee was created during this change. Historical execution and exploration results were preserved.

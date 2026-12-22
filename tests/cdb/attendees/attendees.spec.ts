@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 
@@ -647,6 +647,11 @@ async function loaded(page: Page) {
   ).then(async response => ({ status: response.status(), body: await response.json() }));
   await page.goto("/contacts");
   const result = await pending; // Consume the body as soon as the response arrives.
+  if (!test.info().annotations.some(annotation => annotation.type === 'api validation'
+    && annotation.description?.startsWith('GET /api/contacts'))) {
+    test.info().annotations.push({ type: 'api validation', description:
+      `GET /api/contacts HTTP ${result.status}; JSON parsed; contacts array=${Array.isArray(result.body?.contacts)}; total matches=${result.body?.total === result.body?.contacts?.length}` });
+  }
   await expect(
     page.getByRole("heading", { name: "All attendees", exact: true }),
   ).toBeVisible();
@@ -707,8 +712,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     info.repeatEachIndex ||
     !runId ||
     existsSync(resolve('projects/cdb/results', runId, 'att12-traceability.json')) ||
-    process.env.CDB_ATT12_WRITE_AUTH !== `approve:${runId}` ||
-    process.env.CDB_ATT12_WRITE_BUDGET !== "1" ||
+    info.project.name !== "chromium" ||
     !process.env.CDB_BASE_URL ||
     new URL(process.env.CDB_BASE_URL).origin !== origin ||
     new URL(process.env.CDB_BASE_URL).pathname !== "/" ||
@@ -718,7 +722,7 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
     process.env.CDB_USERNAME !== process.env.CDB_ATT12_APPROVED_USERNAME
   )
     throw new Error(
-      "Blocked: ATT-12 requires fresh run-specific write approval, budget 1, approved Staging URL/account, and zero retries",
+      "Blocked: ATT-12 local standing authorization requires a fresh run ID, Chromium, approved Staging URL/account, and zero retries",
     );
 
   const context = await browser.newContext({
@@ -884,15 +888,15 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
         new URL(response.url()).pathname === "/api/contacts" &&
         response.request().method() === "POST",
       { timeout: 15000 },
-    );
+    ).then(async response => ({ status: response.status(), body: await response.json() }));
     readyToWrite = true;
     try {
       await form
         .getByRole("button", { name: "Add attendee", exact: true })
         .click(); // Exactly one Save action.
       const response = await saveResponse;
-      responseStatus = response.status();
-      const body = await response.json();
+      responseStatus = response.status;
+      const body = response.body;
       const payload = savedRequest?.postDataJSON();
       requestKeys = payload ? Object.keys(payload).sort() : [];
       responseKeys =
@@ -925,6 +929,8 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
       expect(responseMatched, "Response fields match generated data").toBe(
         true,
       );
+      test.info().annotations.push({ type: 'api validation', description:
+        `POST /api/contacts HTTP ${responseStatus}; one request; JSON payload matched=${requestMatched}; response fields matched=${responseMatched}; returned ID present=${!!returnedId}` });
     } finally {
       readyToWrite = false;
       page.off("request", onRequest);
@@ -1007,6 +1013,192 @@ test("CDB-ATT-12 Save success and actual API @write", async ({
       ),
     );
     await context.close();
+  }
+});
+
+type Att13Case = {
+  id: string;
+  expectedMessage: string;
+  variation: (valid: Record<string, unknown>) => Record<string, unknown>;
+  usesExistingFixture?: boolean;
+  expectedStatus?: number;
+};
+
+const att13Fields = [
+  "first_name", "last_name", "email", "company", "city", "state", "country",
+] as const;
+const att13Cases: Att13Case[] = [
+  { id: "empty First Name", expectedMessage: "First name: String should have at least 1 character", variation: valid => ({ ...valid, first_name: "" }) },
+  { id: "empty Email", expectedMessage: "Email: String should have at least 3 characters", variation: valid => ({ ...valid, email: "" }) },
+  { id: "invalid email format", expectedMessage: "Email: Enter a valid email address.", variation: valid => ({ ...valid, email: `${valid.email}@` }) },
+  { id: "invalid Country format", expectedMessage: "Country: Use a two-letter country code, such as PH or US.", variation: valid => ({ ...valid, country: "P1" }) },
+  { id: "First Name above 100 characters", expectedMessage: "First name: String should have at most 100 characters", variation: valid => ({ ...valid, first_name: "Q".repeat(101) }) },
+  { id: "missing First Name JSON property", expectedMessage: "First name: Field required", variation: valid => { const copy = { ...valid }; delete copy.first_name; return copy; } },
+  { id: "numeric First Name type", expectedMessage: "First name: Input should be a valid string", variation: valid => ({ ...valid, first_name: 12345 }) },
+  { id: "completely identical attendee information", usesExistingFixture: true, expectedStatus: 409, expectedMessage: "An attendee with the same first name, last name, and email already exists.", variation: valid => valid },
+];
+
+function att13DetailMessages(detail: unknown): string[] {
+  if (typeof detail === "string") return [detail];
+  if (Array.isArray(detail)) return detail.flatMap(att13DetailMessages);
+  if (detail && typeof detail === "object") {
+    const item = detail as Record<string, unknown>;
+    return [item.msg, item.message].filter((value): value is string => typeof value === "string");
+  }
+  return [];
+}
+
+test.describe("CDB-ATT-13-04 approved backend validation @write", () => {
+  for (const scenario of att13Cases) {
+    test(`CDB-ATT-13-04 ${scenario.id} @write`, async ({ browser }, info) => {
+      const runId = String(info.config.metadata.attendeesRunId || "");
+      const configured = process.env.CDB_BASE_URL;
+      if (
+        process.env.CI || info.project.name !== "chromium" || info.retry ||
+        info.repeatEachIndex || info.project.retries !== 0 || info.config.workers !== 1 ||
+        !runId ||
+        process.env.CDB_ATTENDEES_WRITE_CASE === "att12" ||
+        !configured || new URL(configured).origin !== origin ||
+        new URL(configured).pathname !== "/" || !process.env.CDB_USERNAME ||
+        !process.env.CDB_PASSWORD ||
+        process.env.CDB_USERNAME !== process.env.CDB_ATT12_APPROVED_USERNAME
+      ) throw new Error("Blocked: ATT-13-04 standing local authorization requires a fresh shared run ID, approved Staging account, Chromium, one worker and zero retries");
+
+      const directory = resolve("projects/cdb/results", runId, "att13-04");
+      mkdirSync(directory, { recursive: true });
+      const slot = resolve(directory, `${scenario.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.slot`);
+      const stopFile = resolve(directory, ".stop");
+      if (existsSync(stopFile)) throw new Error("Blocked: ATT-13-04 run stopped after an uncertain or unexpected prior outcome");
+      if (existsSync(slot)) throw new Error("Blocked: ATT-13-04 scenario already reserved in this run");
+
+      const context = await browser.newContext({ baseURL: origin, serviceWorkers: "block" });
+      let loginPosts = 0;
+      let blockedBrowserWrites = 0;
+      await context.route("**/*", async route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (["GET", "HEAD", "OPTIONS"].includes(request.method())) return route.continue();
+        if (request.method() === "POST" && url.origin === origin &&
+            url.pathname === "/api/session/login" && loginPosts === 0) {
+          loginPosts++;
+          return route.continue();
+        }
+        blockedBrowserWrites++;
+        return route.abort("blockedbyclient");
+      });
+
+      const metadata: Record<string, unknown> = {
+        scenario: scenario.id, actualApi: true, mocked: false,
+        requestMethod: "POST", requestPath: "/api/contacts", transmitted: false,
+      };
+      try {
+        await test.step("Authenticate approved Staging account", async () => {
+          const page = await context.newPage();
+          try {
+            await page.goto("/login");
+            for (const [label, value] of [
+              ["Email address", process.env.CDB_USERNAME!],
+              ["Password", process.env.CDB_PASSWORD!],
+            ]) {
+              await page.getByRole("textbox", { name: label, exact: true })
+                .evaluate((input: HTMLInputElement, secret) => {
+                  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, secret);
+                  input.dispatchEvent(new Event("input", { bubbles: true }));
+                }, value);
+            }
+            const pending = page.waitForResponse(response => {
+              const url = new URL(response.url());
+              return url.origin === origin && url.pathname === "/api/session/login" &&
+                response.request().method() === "POST";
+            });
+            await page.getByRole("button", { name: "Log in", exact: true }).click();
+            expect((await pending).status()).toBe(200);
+            await expect(page).toHaveURL(`${origin}/dashboard`);
+          } finally { await page.close(); }
+        });
+
+        const readContacts = async () => {
+          const response = await context.request.get(`${origin}/api/contacts`, { timeout: 15_000 });
+          expect(response.status(), "GET /api/contacts status").toBe(200);
+          const body = await response.json();
+          expect(Array.isArray(body.contacts), "contacts array").toBe(true);
+          expect(body.total, "total equals contacts length").toBe(body.contacts.length);
+          const records = new Map<string, Contact>(body.contacts.map((record: Contact) => [String(record.id), record]));
+          expect(records.size, "unique contact IDs").toBe(body.contacts.length);
+          expect(records.has("undefined") || records.has("null"), "all contact IDs present").toBe(false);
+          return { records, total: body.total as number };
+        };
+
+        const before = await test.step("Capture fresh authenticated contacts baseline", readContacts);
+        const unique = randomUUID().replace(/-/g, "").slice(0, 16);
+        let valid: Record<string, unknown> = {
+          first_name: `Qa${unique}`, last_name: "Backend",
+          email: `qa-${unique}@test.com`, company: "", city: "Quezon City",
+          state: "Metro Manila", country: "PH",
+        };
+        if (scenario.usesExistingFixture) {
+          const fixture = JSON.parse(readFileSync(resolve("projects/cdb/results/2026-12-21-att12-mcp/created-qa-attendee.json"), "utf8"));
+          const existing = before.records.get(String(fixture.recordId));
+          expect(existing, "authorized QA fixture mapped by API ID").toBeDefined();
+          expect(existing!.email.endsWith("@test.com"), "approved synthetic fixture").toBe(true);
+          valid = Object.fromEntries(att13Fields.map(field => [field, existing![field]]));
+        }
+        const payload = scenario.variation(valid);
+        metadata.requestKeys = Object.keys(payload);
+        metadata.fieldTypes = Object.fromEntries(Object.entries(payload).map(([key, value]) => [key, typeof value]));
+        metadata.fieldLengths = Object.fromEntries(Object.entries(payload).filter(([, value]) => typeof value === "string").map(([key, value]) => [key, (value as string).length]));
+
+        const response = await test.step("Submit one bounded actual contacts POST", async () => {
+          if (existsSync(stopFile)) throw new Error("Blocked: ATT-13-04 run stop marker present");
+          const used = readdirSync(directory).filter(name => name.endsWith(".slot")).length;
+          expect(used, "ATT-13-04 write budget remaining").toBeLessThan(8);
+          // Exclusive reservation prevents a repeated command from resending this scenario.
+          writeFileSync(slot, "reserved before POST", { flag: "wx" });
+          metadata.transmitted = true; // Conservative count if the request times out.
+          return context.request.post(`${origin}/api/contacts`, {
+            data: payload, timeout: 15_000,
+            headers: { "content-type": "application/json" },
+          });
+        });
+        metadata.status = response.status();
+        const body = await response.json();
+        metadata.responseKeys = Object.keys(body);
+        const messages = att13DetailMessages(body.detail);
+        metadata.validationMessages = messages.map(message =>
+          message === scenario.expectedMessage ? message : "[unexpected message redacted]");
+        const after = await test.step("Fresh GET verifies creation or rejection and existing-record integrity", readContacts);
+        const added = [...after.records.keys()].filter(id => !before.records.has(id));
+        const removed = [...before.records.keys()].filter(id => !after.records.has(id));
+        const changed = [...before.records.keys()].filter(id => after.records.has(id) &&
+          JSON.stringify(before.records.get(id)) !== JSON.stringify(after.records.get(id)));
+        metadata.baselineTotal = before.total;
+        metadata.afterTotal = after.total;
+        metadata.addedCount = added.length;
+        metadata.removedCount = removed.length;
+        metadata.changedCount = changed.length;
+
+        await test.step("Assert approved business outcome and actual API contract", async () => {
+          expect(removed.length, "no existing record removed").toBe(0);
+          expect(changed.length, "no existing record modified").toBe(0);
+          expect(response.status(), "approved rejection status").toBe(scenario.expectedStatus ?? 422);
+          expect(Object.hasOwn(body, "detail"), "validation response detail").toBe(true);
+          expect(messages.includes(scenario.expectedMessage), "observed rejection message").toBe(true);
+          expect(added.length, "rejected submission creates no record").toBe(0);
+          expect(after.total, "rejected submission preserves total count").toBe(before.total);
+          expect(blockedBrowserWrites, "no unexpected browser write attempts").toBe(0);
+        });
+      } catch (error) {
+        // Once a POST is reserved, any failure or uncertain result stops every
+        // remaining ATT-13-04 scenario in this run, including a new worker.
+        if (metadata.transmitted && !existsSync(stopFile)) {
+          writeFileSync(stopFile, "Stop after uncertain or unexpected contacts POST outcome", { flag: "wx" });
+        }
+        throw error;
+      } finally {
+        writeFileSync(resolve(directory, `${scenario.id.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.json`), JSON.stringify(metadata, null, 2));
+        await context.close();
+      }
+    });
   }
 });
 
@@ -1166,6 +1358,33 @@ test.describe("approved read-only attendees checks", () => {
           "Displayed records and multiplicity match the contacts response",
         ).toBe(true);
         expect(displayed.length).toBe(body.total);
+      });
+    });
+  });
+
+  test("CDB-ATT-12 read-only contacts baseline prerequisite", async () => {
+    await inspect(async page => {
+      await monitorReadOnly(page, async () => {
+        for (let read = 1; read <= 3; read++) {
+          await test.step(`Parse authorized contacts read ${read}`, async () => {
+            const { status, body } = await loaded(page);
+            expect(status, 'Actual contacts HTTP status').toBe(200);
+            for (const key of ['contacts', 'total', 'companies', 'tags', 'tradeshows', 'source'])
+              expect(Object.hasOwn(body, key), `Contacts response includes ${key}`).toBe(true);
+            expect(Array.isArray(body.contacts), 'Contacts is an array').toBe(true);
+            expect(Number.isInteger(body.total) && body.total >= 0, 'Total is a nonnegative integer').toBe(true);
+            expect(body.total, 'Total matches the contact array').toBe(body.contacts.length);
+            const ids = (body.contacts as Contact[]).map(contact => contact.id);
+            expect(ids.every(id => typeof id === 'string' && id.length > 0), 'Each contact has a stable-shaped ID').toBe(true);
+            expect(new Set(ids).size, 'Contact IDs are unique in this baseline').toBe(ids.length);
+            test.info().annotations.push({ type: 'sanitized baseline',
+              description: `read=${read}; status=${status}; records=${body.contacts.length}; uniqueIds=${new Set(ids).size}` });
+          });
+        }
+        const directory = resolve('projects/cdb/screen_shots', process.env.CDB_ATTENDEES_RUN_ID!);
+        mkdirSync(directory, { recursive: true });
+        await page.getByRole('heading', { name: 'All attendees', exact: true }).screenshot({
+          path: resolve(directory, 'att12-read-only-baseline-heading.png') });
       });
     });
   });

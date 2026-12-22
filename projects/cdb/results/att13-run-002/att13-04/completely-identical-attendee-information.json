@@ -1,0 +1,47 @@
+{
+  "scenario": "completely identical attendee information",
+  "actualApi": true,
+  "mocked": false,
+  "requestMethod": "POST",
+  "requestPath": "/api/contacts",
+  "transmitted": true,
+  "requestKeys": [
+    "first_name",
+    "last_name",
+    "email",
+    "company",
+    "city",
+    "state",
+    "country"
+  ],
+  "fieldTypes": {
+    "first_name": "string",
+    "last_name": "string",
+    "email": "string",
+    "company": "string",
+    "city": "string",
+    "state": "string",
+    "country": "string"
+  },
+  "fieldLengths": {
+    "first_name": 16,
+    "last_name": 8,
+    "email": 33,
+    "company": 14,
+    "city": 11,
+    "state": 12,
+    "country": 2
+  },
+  "status": 409,
+  "responseKeys": [
+    "detail"
+  ],
+  "validationMessages": [
+    "An attendee with the same first name, last name, and email already exists."
+  ],
+  "baselineTotal": 77,
+  "afterTotal": 77,
+  "addedCount": 0,
+  "removedCount": 0,
+  "changedCount": 0
+}
