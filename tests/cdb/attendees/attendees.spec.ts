@@ -1,8 +1,9 @@
-import { expect, test, type Locator, type Page, type Request, type Response } from '@playwright/test';
+import { expect, test, type Dialog, type Locator, type Page, type Request, type Response } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { multisetMismatchCounts } from './private-comparison';
 
 const origin = 'https://cdb.dev.ckt.ph';
+const templatePath = '/api/tradeshows/attendee-import-template';
 const expectedBodyKeys = ['companies', 'contacts', 'source', 'tags', 'total', 'tradeshows'];
 const columns = ['First name', 'Last name', 'Email', 'Company', 'City', 'State', 'Tradeshows', 'Country', 'Actions'];
 
@@ -57,6 +58,17 @@ function apiRowKey(contact: Contact) {
     clean(contact.company), clean(contact.city), clean(contact.state),
     [...contact.tradeshows].map(clean).sort(), clean(contact.country),
   ]);
+}
+
+function canonicalRecord(value: unknown): string {
+  const sortKeys = (item: unknown): unknown => {
+    if (Array.isArray(item)) return item.map(sortKeys);
+    if (item && typeof item === 'object')
+      return Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, nested]) => [key, sortKeys(nested)]));
+    return item;
+  };
+  return JSON.stringify(sortKeys(value));
 }
 
 async function visibleRowKeys(page: Page) {
@@ -192,7 +204,7 @@ async function waitForSameRows(page: Page, expected: string[]) {
 }
 
 function safePath(pathname: string) {
-  if (['/api/contacts', '/api/session', '/api/companies', '/api/session/login',
+  if (['/api/contacts', '/api/session', '/api/companies', '/api/session/login', templatePath,
     '/contacts', '/login', '/authorization', '/media-library', '/templates'].includes(pathname))
     return pathname;
   if (pathname.startsWith('/_next/static/')) return '[static asset]';
@@ -217,7 +229,9 @@ test.beforeEach(async ({ context, page }) => {
   const networkFailures: string[] = [];
   const unclassifiedCancellations: string[] = [];
   const apiStatuses: string[] = [];
+  const apiRequests: string[] = [];
   const consoleErrors: string[] = [];
+  const unexpectedDialogs: string[] = [];
   const navigationCancellations: string[] = [];
   let navigation: { from: string; to: string } | undefined;
   await context.route('**/*', async route => {
@@ -227,8 +241,11 @@ test.beforeEach(async ({ context, page }) => {
     return route.abort('blockedbyclient');
   });
   const onRequest = (request: Request) => {
+    const requested = new URL(request.url());
+    if (requested.origin === origin && requested.pathname.startsWith('/api/'))
+      apiRequests.push(`${request.method()} ${safePath(requested.pathname)}`);
     if (!request.isNavigationRequest() || request.frame() !== page.mainFrame()) return;
-    const destination = new URL(request.url());
+    const destination = requested;
     const from = new URL(page.url());
     if (destination.origin === origin && from.origin === origin && destination.pathname !== from.pathname)
       navigation = { from: from.pathname, to: destination.pathname };
@@ -275,22 +292,28 @@ test.beforeEach(async ({ context, page }) => {
       consoleErrors.push(`browser=${test.info().project.name}; source=${source}:${location.lineNumber}:${location.columnNumber}; messageFingerprint=${fingerprint}`);
     }
   };
+  const onDialog = (dialog: Dialog) => {
+    unexpectedDialogs.push(dialog.type());
+    void dialog.dismiss().catch(() => { /* The unexpected dialog is reported in afterEach. */ });
+  };
   page.on('request', onRequest);
   page.on('response', onResponse);
   page.on('requestfailed', onFailure);
   page.on('console', onConsole);
+  page.on('dialog', onDialog);
   // The matching afterEach hook reads these test-local arrays.
-  monitoring.set(page, { writes, networkFailures, unclassifiedCancellations, apiStatuses, consoleErrors, navigationCancellations,
-    onRequest, onResponse, onFailure, onConsole });
+  monitoring.set(page, { writes, networkFailures, unclassifiedCancellations, apiStatuses, apiRequests, consoleErrors,
+    unexpectedDialogs, navigationCancellations, onRequest, onResponse, onFailure, onConsole, onDialog });
 });
 
 type Monitoring = {
   writes: string[]; networkFailures: string[]; unclassifiedCancellations: string[]; apiStatuses: string[];
-  consoleErrors: string[]; navigationCancellations: string[];
+  apiRequests: string[]; consoleErrors: string[]; unexpectedDialogs: string[]; navigationCancellations: string[];
   onRequest: (request: Request) => void;
   onResponse: (response: Response) => void;
   onFailure: (request: Request) => void;
   onConsole: (message: import('@playwright/test').ConsoleMessage) => void;
+  onDialog: (dialog: Dialog) => void;
 };
 const monitoring = new WeakMap<Page, Monitoring>();
 
@@ -302,6 +325,7 @@ test.afterEach(async ({ page }) => {
     page.off('response', monitor.onResponse);
     page.off('requestfailed', monitor.onFailure);
     page.off('console', monitor.onConsole);
+    page.off('dialog', monitor.onDialog);
     if (monitor.navigationCancellations.length)
       test.info().annotations.push({ type: 'navigation prefetch cancellation',
         description: `count=${monitor.navigationCancellations.length}` });
@@ -309,6 +333,9 @@ test.afterEach(async ({ page }) => {
       test.info().annotations.push({ type: 'unclassified cancellation',
         description: `count=${monitor.unclassifiedCancellations.length}; investigation required` });
     expect(monitor.writes, 'No attendee or other non-read requests attempted').toEqual([]);
+    expect(monitor.unexpectedDialogs, 'No unexpected browser dialogs').toEqual([]);
+    expect(monitor.apiRequests.every(item => /^(GET|HEAD|OPTIONS) /.test(item)),
+      'Only browser API reads were requested').toBe(true);
     expect(monitor.consoleErrors, 'No browser console errors').toEqual([]);
     expect(monitor.networkFailures, 'No unexpected failed requests').toEqual([]);
     expect(monitor.unclassifiedCancellations, 'Unclassified cancellations require investigation').toEqual([]);
@@ -533,4 +560,75 @@ test('CDB-ATT-11 Add form native constraints and Cancel', async ({ page }) => {
   const ordered = (contacts: Contact[]) => JSON.stringify([...contacts].sort((a, b) => a.id.localeCompare(b.id)));
   expect(after.length, 'Record count unchanged after Cancel').toBe(before.length);
   expect(ordered(after) === ordered(before), 'Existing contacts unchanged after Cancel').toBe(true);
+});
+
+async function showImport(page: Page) {
+  await page.getByRole('button', { name: 'Add attendee', exact: true }).click();
+  const dialog = page.locator('dialog[open]');
+  await expectVisible(dialog.getByRole('button', { name: 'Upload Excel or CSV' }));
+  await dialog.getByRole('button', { name: 'Upload Excel or CSV' }).click();
+  await expectVisible(dialog.getByRole('heading', { name: 'Import attendees' }));
+  await expectURL(page, '/contacts');
+  return dialog;
+}
+
+test('CDB-ATT-15-01 import view opens and returns to manual entry', async ({ page }) => {
+  await test.step('Open import without selecting a file', async () => {
+    await openContacts(page);
+    const dialog = await showImport(page);
+    const files = dialog.locator('input[type="file"]');
+    await expect.poll(() => files.count()).toBe(1);
+    expect(await files.getAttribute('accept'), 'Declared supported file extensions').toBe('.xlsx,.csv');
+    expect(await files.evaluate((input: HTMLInputElement) => input.multiple), 'Single file selection').toBe(false);
+    await expectVisible(dialog.getByRole('link', { name: 'Excel template' }));
+    await dialog.getByRole('button', { name: 'Back to manual entry' }).click();
+    await expectVisible(dialog.locator('input[name="first_name"]'));
+    await dialog.getByRole('button', { name: 'Close dialog' }).click();
+    await expect.poll(() => page.locator('dialog[open]').count()).toBe(0);
+  });
+});
+
+test('CDB-ATT-15-02 Excel template has the observed read API contract', async ({ page }) => {
+  await openContacts(page);
+  const dialog = await showImport(page);
+  const href = await dialog.getByRole('link', { name: 'Excel template' }).getAttribute('href');
+  expect(href && new URL(href, origin).pathname === templatePath, 'Observed template path').toBe(true);
+  const response = await page.context().request.get(`${origin}${templatePath}`);
+  expect(response.status(), 'Actual template GET status').toBe(200);
+  expect(response.headers()['content-type'], 'Excel workbook MIME type')
+    .toContain('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  expect(/\.xlsx(?:\b|[";])/i.test(response.headers()['content-disposition'] || ''),
+    'Workbook disposition extension').toBe(true);
+  const workbookBytes = (await response.body()).length;
+  expect(workbookBytes, 'Nonempty template body').toBeGreaterThan(0);
+  test.info().annotations.push({ type: 'sanitized actual API evidence',
+    description: `GET ${templatePath} HTTP 200; workbook bytes=${workbookBytes}` });
+});
+
+test('CDB-ATT-15-03 unsupported file extension shows read-only validation', async ({ page }) => {
+  await openContacts(page);
+  const dialog = await showImport(page);
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: 'qa-unsupported.txt', mimeType: 'text/plain', buffer: Buffer.from('synthetic invalid file'),
+  });
+  expect(monitoring.get(page)?.writes.length, 'Stop if file selection attempts a non-read request').toBe(0);
+  await expectVisible(dialog.getByText('Choose an Excel .xlsx or .csv file.'));
+  await expectVisible(dialog.getByRole('button', { name: 'Try preview again' }));
+  test.info().annotations.push({ type: 'input method',
+    description: 'Programmatic unsupported-file selection; operating-system picker behavior not asserted' });
+});
+
+test('CDB-ATT-15-09 leaving import before commit preserves the contacts dataset', async ({ page }) => {
+  const before = await openContacts(page);
+  const dialog = await showImport(page);
+  await dialog.getByRole('button', { name: 'Back to manual entry' }).click();
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
+  await expect.poll(() => page.locator('dialog[open]').count()).toBe(0);
+  const after = await readContacts(page);
+  expect(after.length, 'Contact count unchanged').toBe(before.length);
+  expect(multisetMismatchCounts(after.map(canonicalRecord), before.map(canonicalRecord)),
+    'Existing records unchanged independent of JSON property order')
+    .toEqual({ missing: 0, unexpected: 0 });
+  test.info().annotations.push({ type: 'sanitized dataset comparison',
+    description: `before=${before.length}; after=${after.length}; missing=0; unexpected=0` });
 });
