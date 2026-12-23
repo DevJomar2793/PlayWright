@@ -12,6 +12,7 @@
     "typescript": "^7.1.2"
   },
   "scripts": {
-    "test:cdb-attendees": "playwright test --config=tests/cdb/attendees/playwright.config.ts"
+    "test:cdb-attendees": "playwright test --config=tests/cdb/attendees/playwright.config.ts",
+    "test:cdb-companies": "node tests/cdb/companies/run.cjs"
   }
 }
