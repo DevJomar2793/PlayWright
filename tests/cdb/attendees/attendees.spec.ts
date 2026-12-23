@@ -45,6 +45,12 @@ function clean(value: string | null | undefined) {
   return ['—', '–', '-'].includes(text) ? '' : text;
 }
 
+function generatedCountryCode() {
+  const seed = process.env.CDB_ATTENDEES_RUN_ID || 'read-only';
+  const bytes = createHash('sha256').update(seed).digest();
+  return String.fromCharCode(65 + bytes[0] % 26, 65 + bytes[1] % 26);
+}
+
 function apiRowKey(contact: Contact) {
   return JSON.stringify([
     clean(contact.first_name), clean(contact.last_name), clean(contact.email),
@@ -75,6 +81,35 @@ async function visibleRowKeys(page: Page) {
     }));
 }
 
+async function paginationState(page: Page) {
+  return page.evaluate(() => {
+    const summary = document.querySelector('.table-footer > span')?.textContent?.trim() || '';
+    const range = summary.match(/^Showing (\d+)[–-](\d+) of (\d+) attendees$/);
+    const numbers = [...document.querySelectorAll('button[aria-label^="Page "]')]
+      .map(button => Number(button.getAttribute('aria-label')?.match(/^Page (\d+)$/)?.[1]))
+      .filter(Number.isInteger);
+    return {
+      current: Number(document.querySelector('button[aria-current="page"]')?.textContent?.trim()),
+      start: range ? Number(range[1]) : 0,
+      end: range ? Number(range[2]) : 0,
+      total: range ? Number(range[3]) : 0,
+      rows: [...document.querySelectorAll('tbody tr')]
+        .filter(row => row.querySelectorAll('td').length === 9).length,
+      uiPages: numbers.length ? Math.max(...numbers) : 0,
+    };
+  });
+}
+
+async function waitForPage(page: Page, index: number, total: number, pageSize: number) {
+  const start = (index - 1) * pageSize + 1;
+  const end = Math.min(index * pageSize, total);
+  await expect.poll(async () => {
+    const state = await paginationState(page);
+    return state.current === index && state.start === start && state.end === end &&
+      state.total === total && state.rows === end - start + 1;
+  }).toBe(true);
+}
+
 async function openContacts(page: Page) {
   const pending = page.waitForResponse(response => {
     const url = new URL(response.url());
@@ -85,8 +120,13 @@ async function openContacts(page: Page) {
   const browserResponse = await pending;
   expect(browserResponse.status(), 'Browser contacts GET status').toBe(200);
   await expectVisible(page.getByRole('heading', { name: 'All attendees' }));
+  test.info().annotations.push({ type: 'sanitized browser API validation',
+    description: 'Browser GET /api/contacts HTTP 200' });
+  return readContacts(page);
+}
 
-  // This independent authenticated read avoids navigation-dependent response-body timing.
+async function readContacts(page: Page) {
+  // A fresh authenticated read avoids navigation-dependent response-body timing.
   const response = await page.context().request.get(`${origin}/api/contacts`);
   expect(response.status(), 'Direct contacts GET status').toBe(200);
   const body: unknown = await response.json();
@@ -107,33 +147,47 @@ async function openContacts(page: Page) {
     expect(Array.isArray(contact.tradeshows), 'Contact tradeshows array').toBe(true);
   }
   test.info().annotations.push({ type: 'sanitized API validation',
-    description: `GET /api/contacts HTTP 200; records=${contacts.length}; uniqueIds=${ids.length}; browser GET HTTP 200` });
+    description: `Direct GET /api/contacts HTTP 200; records=${contacts.length}; uniqueIds=${ids.length}` });
   return contacts;
 }
 
 async function collectAllRows(page: Page, total: number) {
-  const firstPageRows = await visibleRowKeys(page);
-  const pageSize = firstPageRows.length;
+  await expect.poll(async () => {
+    const state = await paginationState(page);
+    return state.current === 1 && state.start === 1 && state.total === total &&
+      state.rows > 0 && state.end === state.rows && state.uiPages > 0;
+  }).toBe(true);
+  const firstState = await paginationState(page);
+  const pageSize = firstState.rows;
   expect(pageSize, 'Observed page size is positive when the dataset is nonempty').toBeGreaterThan(0);
   const totalPages = Math.ceil(total / pageSize);
-  const rows = [...firstPageRows];
+  expect(firstState.uiPages, 'UI page count matches API total and observed page size').toBe(totalPages);
+  const pageRows = [await visibleRowKeys(page)];
+  const rows = [...pageRows[0]];
   await expectDisabled(page.getByRole('button', { name: 'Previous page' }), true);
   for (let index = 2; index <= totalPages; index++) {
     const next = page.getByRole('button', { name: 'Next page' });
     await expectDisabled(next, false);
     await next.click();
-    await expect.poll(async () =>
-      (await page.locator('button[aria-current="page"]').textContent())?.trim() === String(index)).toBe(true);
-    rows.push(...await visibleRowKeys(page));
+    await waitForPage(page, index, total, pageSize);
+    const currentRows = await visibleRowKeys(page);
+    pageRows.push(currentRows);
+    rows.push(...currentRows);
   }
   await expectDisabled(page.getByRole('button', { name: 'Next page' }), true);
   expect(rows.length, 'Rows across all pages').toBe(total);
-  return { rows, pageSize, totalPages };
+  return { rows, pageRows, pageSize, totalPages, uiPages: firstState.uiPages };
 }
 
 function expectSameRows(actual: string[], expected: string[]) {
   // Keep complete eight-column values in memory; assertion output contains counts only.
   expect(multisetMismatchCounts(actual, expected), 'Eight-column row values and multiplicities')
+    .toEqual({ missing: 0, unexpected: 0 });
+}
+
+async function waitForSameRows(page: Page, expected: string[]) {
+  await expect.poll(async () => multisetMismatchCounts(await visibleRowKeys(page), expected),
+    'Revisited page retains its eight-column rows and multiplicities')
     .toEqual({ missing: 0, unexpected: 0 });
 }
 
@@ -313,14 +367,15 @@ test('CDB-ATT-02 list structure and complete displayed data', async ({ page }) =
 const searchSources = ['first_name', 'last_name', 'full_name', 'email', 'company',
   'city', 'state', 'country', 'tradeshow'] as const;
 for (const source of searchSources) {
-  test(`CDB-ATT-04 source-derived ${source} search input and Clear`, async ({ page }) => {
+  test(`CDB-ATT-04 ${source === 'country' ? 'generated two-letter country-format' : `source-derived ${source}`} search input and Clear`, async ({ page }) => {
     const contacts = await openContacts(page);
     const terms = contacts.flatMap(contact => {
       if (source === 'full_name') return [`${contact.first_name} ${contact.last_name}`.trim()];
       if (source === 'tradeshow') return contact.tradeshows;
       return [contact[source]];
     });
-    const query = terms.find(term => term.trim().length >= 3);
+    const query = source === 'country' ? generatedCountryCode() :
+      terms.find(term => term.trim().length >= 3);
     test.skip(!query, `Blocked: no source record with a usable ${source} value`);
     const input = page.getByRole('textbox', { name: 'Search attendees' });
     await input.fill(query!);
@@ -398,7 +453,11 @@ test('CDB-ATT-08 First name sort indicator cycles without losing rows', async ({
   await expectAttribute(header, 'aria-sort', 'ascending');
   const sorted = await collectAllRows(page, contacts.length);
   expectSameRows(sorted.rows, contacts.map(apiRowKey));
-  await page.goto('/contacts');
+  if (sorted.totalPages > 1) {
+    await page.getByRole('button', { name: 'Page 1', exact: true }).click();
+    await waitForPage(page, 1, contacts.length, sorted.pageSize);
+  }
+  await button.click();
   await expectAttribute(header, 'aria-sort', 'none');
   await button.click();
   await expectAttribute(header, 'aria-sort', 'ascending');
@@ -413,9 +472,22 @@ test('CDB-ATT-09 pagination boundaries and source multiset', async ({ page }) =>
   test.skip(!contacts.length, 'Blocked: pagination needs source records');
   const displayed = await collectAllRows(page, contacts.length);
   expectSameRows(displayed.rows, contacts.map(apiRowKey));
-  expect(displayed.totalPages, 'Pages calculated from observed size').toBe(Math.ceil(contacts.length / displayed.pageSize));
+  expect(displayed.uiPages, 'Independent UI page count').toBe(displayed.totalPages);
+  if (displayed.totalPages > 1) {
+    await expectDisabled(page.getByRole('button', { name: 'Previous page' }), false);
+    await page.getByRole('button', { name: 'Previous page' }).click();
+    await waitForPage(page, displayed.totalPages - 1, contacts.length, displayed.pageSize);
+    await waitForSameRows(page, displayed.pageRows[displayed.totalPages - 2]);
+    await page.getByRole('button', { name: `Page ${displayed.totalPages}`, exact: true }).click();
+    await waitForPage(page, displayed.totalPages, contacts.length, displayed.pageSize);
+    await waitForSameRows(page, displayed.pageRows[displayed.totalPages - 1]);
+    await page.getByRole('button', { name: 'Page 1', exact: true }).click();
+    await waitForPage(page, 1, contacts.length, displayed.pageSize);
+    await waitForSameRows(page, displayed.pageRows[0]);
+    await expectDisabled(page.getByRole('button', { name: 'Previous page' }), true);
+  }
   test.info().annotations.push({ type: 'sanitized pagination result',
-    description: `records=${contacts.length}; observedPageSize=${displayed.pageSize}; pages=${displayed.totalPages}; multiset=matched` });
+    description: `records=${contacts.length}; observedPageSize=${displayed.pageSize}; uiPages=${displayed.uiPages}; pages=${displayed.totalPages}; multiset=matched` });
 });
 
 test('CDB-ATT-11 Add form native constraints and Cancel', async ({ page }) => {
@@ -445,10 +517,19 @@ test('CDB-ATT-11 Add form native constraints and Cancel', async ({ page }) => {
   expect(await firstName.evaluate((field: HTMLInputElement) => field.validity.patternMismatch)).toBe(true);
   await email.fill('invalid-email');
   expect(await email.evaluate((field: HTMLInputElement) => field.validity.typeMismatch)).toBe(true);
+  const country = form.locator('input[name="country"]');
+  const countryCode = generatedCountryCode();
+  await country.pressSequentially(countryCode);
+  await expectValue(country, countryCode);
+  expect(await country.evaluate((field: HTMLInputElement) => field.validity.patternMismatch)).toBe(false);
+  await country.fill('');
+  await country.pressSequentially(`${countryCode}X`);
+  await expectValue(country, countryCode);
+  expect(await country.evaluate((field: HTMLInputElement) => field.validity.tooLong)).toBe(false);
   await form.getByRole('button', { name: 'Cancel' }).click();
   await expect.poll(() => form.count()).toBe(0);
   await expectURL(page, '/contacts');
-  const after = await openContacts(page);
+  const after = await readContacts(page);
   const ordered = (contacts: Contact[]) => JSON.stringify([...contacts].sort((a, b) => a.id.localeCompare(b.id)));
   expect(after.length, 'Record count unchanged after Cancel').toBe(before.length);
   expect(ordered(after) === ordered(before), 'Existing contacts unchanged after Cancel').toBe(true);
