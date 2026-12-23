@@ -1,0 +1,455 @@
+import { expect, test, type Locator, type Page, type Request, type Response } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { multisetMismatchCounts } from './private-comparison';
+
+const origin = 'https://cdb.dev.ckt.ph';
+const expectedBodyKeys = ['companies', 'contacts', 'source', 'tags', 'total', 'tradeshows'];
+const columns = ['First name', 'Last name', 'Email', 'Company', 'City', 'State', 'Tradeshows', 'Country', 'Actions'];
+
+// Polling boolean conditions preserves Playwright's bounded waiting while
+// preventing locator matcher accessibility snapshots from exposing table rows.
+async function expectVisible(locator: Locator) {
+  await expect.poll(() => locator.isVisible()).toBe(true);
+}
+
+async function expectDisabled(locator: Locator, disabled: boolean) {
+  await expect.poll(() => locator.isDisabled()).toBe(disabled);
+}
+
+async function expectAttribute(locator: Locator, name: string, value: string) {
+  await expect.poll(async () => (await locator.getAttribute(name)) === value).toBe(true);
+}
+
+async function expectValue(locator: Locator, value: string) {
+  await expect.poll(async () => (await locator.inputValue()) === value).toBe(true);
+}
+
+async function expectURL(page: Page, path: string) {
+  await expect.poll(() => page.url() === `${origin}${path}`).toBe(true);
+}
+
+type Contact = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  company: string;
+  city: string;
+  state: string;
+  country: string;
+  tradeshows: string[];
+};
+
+function clean(value: string | null | undefined) {
+  const text = (value || '').trim();
+  return ['—', '–', '-'].includes(text) ? '' : text;
+}
+
+function apiRowKey(contact: Contact) {
+  return JSON.stringify([
+    clean(contact.first_name), clean(contact.last_name), clean(contact.email),
+    clean(contact.company), clean(contact.city), clean(contact.state),
+    [...contact.tradeshows].map(clean).sort(), clean(contact.country),
+  ]);
+}
+
+async function visibleRowKeys(page: Page) {
+  return page.locator('tbody tr').evaluateAll(rows => rows
+    .filter(row => row.querySelectorAll('td').length === 9)
+    .map(row => {
+      const cells = [...row.querySelectorAll('td')];
+      const normalize = (value: string | null | undefined) => {
+        const text = (value || '').trim();
+        return ['—', '–', '-'].includes(text) ? '' : text;
+      };
+      return JSON.stringify([
+        normalize(cells[0].querySelector('strong')?.textContent),
+        normalize(cells[1].textContent),
+        normalize(cells[2].textContent),
+        normalize(cells[3].textContent),
+        normalize(cells[4].textContent),
+        normalize(cells[5].textContent),
+        [...cells[6].querySelectorAll('.tag-list > .tag')].map(tag => normalize(tag.textContent)).sort(),
+        normalize(cells[7].textContent),
+      ]);
+    }));
+}
+
+async function openContacts(page: Page) {
+  const pending = page.waitForResponse(response => {
+    const url = new URL(response.url());
+    return url.origin === origin && url.pathname === '/api/contacts' &&
+      response.request().method() === 'GET';
+  });
+  await page.goto('/contacts');
+  const browserResponse = await pending;
+  expect(browserResponse.status(), 'Browser contacts GET status').toBe(200);
+  await expectVisible(page.getByRole('heading', { name: 'All attendees' }));
+
+  // This independent authenticated read avoids navigation-dependent response-body timing.
+  const response = await page.context().request.get(`${origin}/api/contacts`);
+  expect(response.status(), 'Direct contacts GET status').toBe(200);
+  const body: unknown = await response.json();
+  expect(body && typeof body === 'object' && !Array.isArray(body)).toBeTruthy();
+  const data = body as Record<string, unknown>;
+  for (const key of expectedBodyKeys)
+    expect(Object.hasOwn(data, key), `Contacts response has ${key}`).toBe(true);
+  expect(Array.isArray(data.contacts), 'Contacts array').toBe(true);
+  expect(Number.isInteger(data.total), 'Integer total').toBe(true);
+  const contacts = data.contacts as Contact[];
+  expect(data.total, 'Total equals source record count').toBe(contacts.length);
+  const ids = contacts.map(contact => contact.id);
+  expect(ids.every(id => typeof id === 'string' && id.length > 0), 'Nonempty contact IDs').toBe(true);
+  expect(new Set(ids).size, 'Unique contact IDs').toBe(ids.length);
+  for (const contact of contacts) {
+    for (const key of ['first_name', 'last_name', 'email', 'company', 'city', 'state', 'country'])
+      expect(typeof contact[key as keyof Contact], `Contact ${key} type`).toBe('string');
+    expect(Array.isArray(contact.tradeshows), 'Contact tradeshows array').toBe(true);
+  }
+  test.info().annotations.push({ type: 'sanitized API validation',
+    description: `GET /api/contacts HTTP 200; records=${contacts.length}; uniqueIds=${ids.length}; browser GET HTTP 200` });
+  return contacts;
+}
+
+async function collectAllRows(page: Page, total: number) {
+  const firstPageRows = await visibleRowKeys(page);
+  const pageSize = firstPageRows.length;
+  expect(pageSize, 'Observed page size is positive when the dataset is nonempty').toBeGreaterThan(0);
+  const totalPages = Math.ceil(total / pageSize);
+  const rows = [...firstPageRows];
+  await expectDisabled(page.getByRole('button', { name: 'Previous page' }), true);
+  for (let index = 2; index <= totalPages; index++) {
+    const next = page.getByRole('button', { name: 'Next page' });
+    await expectDisabled(next, false);
+    await next.click();
+    await expect.poll(async () =>
+      (await page.locator('button[aria-current="page"]').textContent())?.trim() === String(index)).toBe(true);
+    rows.push(...await visibleRowKeys(page));
+  }
+  await expectDisabled(page.getByRole('button', { name: 'Next page' }), true);
+  expect(rows.length, 'Rows across all pages').toBe(total);
+  return { rows, pageSize, totalPages };
+}
+
+function expectSameRows(actual: string[], expected: string[]) {
+  // Keep complete eight-column values in memory; assertion output contains counts only.
+  expect(multisetMismatchCounts(actual, expected), 'Eight-column row values and multiplicities')
+    .toEqual({ missing: 0, unexpected: 0 });
+}
+
+function safePath(pathname: string) {
+  if (['/api/contacts', '/api/session', '/api/companies', '/api/session/login',
+    '/contacts', '/login', '/authorization', '/media-library', '/templates'].includes(pathname))
+    return pathname;
+  if (pathname.startsWith('/_next/static/')) return '[static asset]';
+  if (pathname.startsWith('/api/')) return '[other API route]';
+  return '[other route]';
+}
+
+function safeFailureReason(reason: string) {
+  const known = reason.match(/\b(?:net::ERR_[A-Z_]+|NS_BINDING_ABORTED|cancelled|blockedbyclient)\b/i);
+  return known?.[0] || `[redacted; fingerprint=${createHash('sha256').update(reason).digest('hex').slice(0, 12)}]`;
+}
+
+function safeSource(url: string) {
+  try { return safePath(new URL(url).pathname); }
+  catch { return '[unknown source]'; }
+}
+
+test.beforeEach(async ({ context, page }) => {
+  if (!process.env.CDB_BASE_URL || new URL(process.env.CDB_BASE_URL).origin !== origin)
+    throw new Error('Blocked: unapproved CDB Staging target');
+  const writes: string[] = [];
+  const networkFailures: string[] = [];
+  const unclassifiedCancellations: string[] = [];
+  const apiStatuses: string[] = [];
+  const consoleErrors: string[] = [];
+  const navigationCancellations: string[] = [];
+  let navigation: { from: string; to: string } | undefined;
+  await context.route('**/*', async route => {
+    const request = route.request();
+    if (['GET', 'HEAD', 'OPTIONS'].includes(request.method())) return route.continue();
+    writes.push(`${request.method()} ${safePath(new URL(request.url()).pathname)}`);
+    return route.abort('blockedbyclient');
+  });
+  const onRequest = (request: Request) => {
+    if (!request.isNavigationRequest() || request.frame() !== page.mainFrame()) return;
+    const destination = new URL(request.url());
+    const from = new URL(page.url());
+    if (destination.origin === origin && from.origin === origin && destination.pathname !== from.pathname)
+      navigation = { from: from.pathname, to: destination.pathname };
+  };
+  const onResponse = (response: Response) => {
+    const url = new URL(response.url());
+    if (url.origin === origin && url.pathname.startsWith('/api/'))
+      apiStatuses.push(`${response.request().method()} ${safePath(url.pathname)} ${response.status()}`);
+  };
+  const onFailure = (request: Request) => {
+    const url = new URL(request.url());
+    const reason = request.failure()?.errorText || 'unknown';
+    const headers = request.headers();
+    let referer: URL | undefined;
+    try { if (headers.referer) referer = new URL(headers.referer); } catch { /* Unclassified below. */ }
+    const current = new URL(page.url());
+    const cancelled = ['cancelled', 'NS_BINDING_ABORTED', 'net::ERR_ABORTED'].includes(reason);
+    // MCP verified these headers on Next.js route fetches started from /contacts.
+    // A main-frame navigation request establishes intent to leave, even before
+    // page.url() changes. Never discard a prefetch targeting the destination.
+    const abandonedPrefetch = cancelled && request.method() === 'GET' &&
+      url.origin === origin && !url.pathname.startsWith('/api/') &&
+      request.resourceType() === 'fetch' && !request.isNavigationRequest() &&
+      headers['next-router-prefetch'] === '1' && headers.rsc === '1' &&
+      referer?.origin === origin && referer.pathname === navigation?.from &&
+      navigation.to !== navigation.from && url.pathname !== navigation.to;
+    const detail = `browser=${test.info().project.name}; method=${request.method()}; ` +
+      `resource=${request.resourceType()}; path=${safePath(url.pathname)}; ` +
+      `reason=${safeFailureReason(reason)}; navigation=${request.isNavigationRequest()}; ` +
+      `routerPrefetch=${headers['next-router-prefetch'] === '1'}; ` +
+      `rsc=${headers.rsc === '1'}; referer=${safePath(referer?.pathname || '')}; ` +
+      `current=${safePath(current.pathname)}; navFrom=${safePath(navigation?.from || '')}; ` +
+      `navTo=${safePath(navigation?.to || '')}`;
+    if (abandonedPrefetch) navigationCancellations.push(detail);
+    else if (cancelled && !url.pathname.startsWith('/api/') && !request.isNavigationRequest())
+      unclassifiedCancellations.push(detail);
+    else networkFailures.push(detail);
+  };
+  const onConsole = (message: import('@playwright/test').ConsoleMessage) => {
+    if (message.type() === 'error') {
+      const location = message.location();
+      const source = safeSource(location.url);
+      const fingerprint = createHash('sha256').update(message.text()).digest('hex').slice(0, 12);
+      consoleErrors.push(`browser=${test.info().project.name}; source=${source}:${location.lineNumber}:${location.columnNumber}; messageFingerprint=${fingerprint}`);
+    }
+  };
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfailed', onFailure);
+  page.on('console', onConsole);
+  // The matching afterEach hook reads these test-local arrays.
+  monitoring.set(page, { writes, networkFailures, unclassifiedCancellations, apiStatuses, consoleErrors, navigationCancellations,
+    onRequest, onResponse, onFailure, onConsole });
+});
+
+type Monitoring = {
+  writes: string[]; networkFailures: string[]; unclassifiedCancellations: string[]; apiStatuses: string[];
+  consoleErrors: string[]; navigationCancellations: string[];
+  onRequest: (request: Request) => void;
+  onResponse: (response: Response) => void;
+  onFailure: (request: Request) => void;
+  onConsole: (message: import('@playwright/test').ConsoleMessage) => void;
+};
+const monitoring = new WeakMap<Page, Monitoring>();
+
+test.afterEach(async ({ page }) => {
+  const monitor = monitoring.get(page);
+  try {
+    if (!monitor) return;
+    page.off('request', monitor.onRequest);
+    page.off('response', monitor.onResponse);
+    page.off('requestfailed', monitor.onFailure);
+    page.off('console', monitor.onConsole);
+    if (monitor.navigationCancellations.length)
+      test.info().annotations.push({ type: 'navigation prefetch cancellation',
+        description: `count=${monitor.navigationCancellations.length}` });
+    if (monitor.unclassifiedCancellations.length)
+      test.info().annotations.push({ type: 'unclassified cancellation',
+        description: `count=${monitor.unclassifiedCancellations.length}; investigation required` });
+    expect(monitor.writes, 'No attendee or other non-read requests attempted').toEqual([]);
+    expect(monitor.consoleErrors, 'No browser console errors').toEqual([]);
+    expect(monitor.networkFailures, 'No unexpected failed requests').toEqual([]);
+    expect(monitor.unclassifiedCancellations, 'Unclassified cancellations require investigation').toEqual([]);
+    expect(monitor.apiStatuses.every(item => / (2\d\d|3\d\d)$/.test(item)),
+      `Successful browser API responses: ${monitor.apiStatuses.join(', ')}`).toBe(true);
+  } finally {
+    // Playwright creates a failure-only accessibility snapshot even with traces off.
+    // Closing the data-bearing page first prevents attendee rows entering that artifact.
+    if (!page.isClosed()) await page.close();
+  }
+});
+
+test('CDB-ATT-01 unauthenticated Attendees access redirects to login', async ({ browser }) => {
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  let blockedWrites = 0;
+  await context.route('**/*', route => {
+    if (['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) return route.continue();
+    blockedWrites++;
+    return route.abort('blockedbyclient');
+  });
+  try {
+    const page = await context.newPage();
+    const session = page.waitForResponse(response => {
+      const url = new URL(response.url());
+      return url.origin === origin && url.pathname === '/api/session' &&
+        response.request().method() === 'GET';
+    });
+    await page.goto(`${origin}/contacts`);
+    expect((await session).status(), 'Anonymous session GET status').toBe(200);
+    await expectURL(page, '/login');
+    await expectVisible(page.getByRole('button', { name: 'Log in', exact: true }));
+    expect(blockedWrites, 'No unauthenticated write attempted').toBe(0);
+  } finally {
+    await context.close();
+  }
+});
+
+test('CDB-ATT-02 list structure and complete displayed data', async ({ page }) => {
+  await test.step('Read and validate the authorized contacts baseline', async () => {
+    const contacts = await openContacts(page);
+    await test.step('Check accessible columns and source multiset', async () => {
+      for (const column of columns)
+        await expectVisible(page.getByRole('columnheader', { name: column, exact: true }));
+      await expectVisible(page.getByRole('textbox', { name: 'Search attendees' }));
+      await expectVisible(page.getByRole('combobox', { name: 'Filter by tradeshow' }));
+      if (contacts.length) {
+        const displayed = await collectAllRows(page, contacts.length);
+        expectSameRows(displayed.rows, contacts.map(apiRowKey));
+        test.info().annotations.push({ type: 'sanitized table comparison',
+          description: `records=${contacts.length}; pages=${displayed.totalPages}; observedPageSize=${displayed.pageSize}; multiset=matched` });
+      }
+    });
+  });
+});
+
+const searchSources = ['first_name', 'last_name', 'full_name', 'email', 'company',
+  'city', 'state', 'country', 'tradeshow'] as const;
+for (const source of searchSources) {
+  test(`CDB-ATT-04 source-derived ${source} search input and Clear`, async ({ page }) => {
+    const contacts = await openContacts(page);
+    const terms = contacts.flatMap(contact => {
+      if (source === 'full_name') return [`${contact.first_name} ${contact.last_name}`.trim()];
+      if (source === 'tradeshow') return contact.tradeshows;
+      return [contact[source]];
+    });
+    const query = terms.find(term => term.trim().length >= 3);
+    test.skip(!query, `Blocked: no source record with a usable ${source} value`);
+    const input = page.getByRole('textbox', { name: 'Search attendees' });
+    await input.fill(query!);
+    expect((await input.inputValue()) === query, 'Input retains the source-derived value').toBe(true);
+    await expectVisible(page.getByRole('button', { name: 'Clear search' }));
+    await page.getByRole('button', { name: 'Clear search' }).click();
+    await expectValue(input, '');
+    test.info().annotations.push({ type: 'blocked matching rules',
+      description: `${source}: matching and all-page expected results require confirmation` });
+  });
+}
+
+for (const [label, query] of [
+  ['empty', ''],
+  ['whitespace-only', '   '],
+  ['surrounding spaces', '  Qa  '],
+  ['repeated internal spaces', 'Qa   Search'],
+  ['punctuation', 'Qa.-1'],
+  ['Unicode', 'Ña🚀'],
+] as const) {
+  test(`CDB-ATT-06 ${label} search input remains responsive`, async ({ page }) => {
+    await openContacts(page);
+    const input = page.getByRole('textbox', { name: 'Search attendees' });
+    await input.fill(query);
+    expect((await input.inputValue()) === query, 'Input retains generated value').toBe(true);
+    await input.fill('');
+    await expectValue(input, '');
+    test.info().annotations.push({ type: 'blocked normalization rules',
+      description: `${label}: full-result expectation requires approved whitespace rules` });
+  });
+}
+
+for (const length of [256, 512, 1024]) {
+  test(`CDB-ATT-06 search retains a generated ${length}-character input`, async ({ page }) => {
+    await openContacts(page);
+    const input = page.getByRole('textbox', { name: 'Search attendees' });
+    const query = 'q'.repeat(length);
+    await input.fill(query);
+    await expectValue(input, query);
+    test.info().annotations.push({ type: 'sanitized boundary input',
+      description: `generatedLength=${length}; retainedLength=${(await input.inputValue()).length}; no maximum inferred` });
+    await input.fill('');
+    await expectValue(input, '');
+  });
+}
+
+test('CDB-ATT-07 enabled Tradeshow options and selected URL value', async ({ page }) => {
+  await openContacts(page);
+  const select = page.getByRole('combobox', { name: 'Filter by tradeshow' });
+  const options = await select.locator('option').evaluateAll(elements => elements
+    .filter(option => !(option as HTMLOptionElement).disabled)
+    .map(option => ({ value: (option as HTMLOptionElement).value,
+      selected: (option as HTMLOptionElement).selected })));
+  expect(options.length, 'At least the default option is enabled').toBeGreaterThan(0);
+  expect(options.filter(option => option.selected).length, 'One selected option').toBe(1);
+  const defaultValue = options.find(option => option.selected)!.value;
+  for (const option of options.filter(item => item.value !== defaultValue)) {
+    await select.selectOption(option.value);
+    await expect.poll(() => select.inputValue().then(value => value === option.value)).toBe(true);
+    await expect.poll(() => new URL(page.url()).searchParams.get('tradeshow') === option.value).toBe(true);
+  }
+  await select.selectOption(defaultValue);
+  await expect.poll(() => select.inputValue().then(value => value === defaultValue)).toBe(true);
+  test.info().annotations.push({ type: 'sanitized filter metadata',
+    description: `enabledOptions=${options.length}; nondefaultChecked=${options.length - 1}; canonical backend mapping unconfirmed` });
+});
+
+test('CDB-ATT-08 First name sort indicator cycles without losing rows', async ({ page }) => {
+  const contacts = await openContacts(page);
+  test.skip(!contacts.length, 'Blocked: sorting requires at least one source record');
+  const header = page.getByRole('columnheader', { name: 'First name' });
+  const button = header.getByRole('button', { name: 'First name' });
+  await expectAttribute(header, 'aria-sort', 'none');
+  await button.click();
+  await expectAttribute(header, 'aria-sort', 'ascending');
+  const sorted = await collectAllRows(page, contacts.length);
+  expectSameRows(sorted.rows, contacts.map(apiRowKey));
+  await page.goto('/contacts');
+  await expectAttribute(header, 'aria-sort', 'none');
+  await button.click();
+  await expectAttribute(header, 'aria-sort', 'ascending');
+  await button.click();
+  await expectAttribute(header, 'aria-sort', 'none');
+  test.info().annotations.push({ type: 'blocked comparison rules',
+    description: 'Exact ascending comparison, tie handling, and restored sequence require confirmation' });
+});
+
+test('CDB-ATT-09 pagination boundaries and source multiset', async ({ page }) => {
+  const contacts = await openContacts(page);
+  test.skip(!contacts.length, 'Blocked: pagination needs source records');
+  const displayed = await collectAllRows(page, contacts.length);
+  expectSameRows(displayed.rows, contacts.map(apiRowKey));
+  expect(displayed.totalPages, 'Pages calculated from observed size').toBe(Math.ceil(contacts.length / displayed.pageSize));
+  test.info().annotations.push({ type: 'sanitized pagination result',
+    description: `records=${contacts.length}; observedPageSize=${displayed.pageSize}; pages=${displayed.totalPages}; multiset=matched` });
+});
+
+test('CDB-ATT-11 Add form native constraints and Cancel', async ({ page }) => {
+  const before = await openContacts(page);
+  await page.getByRole('button', { name: 'Add attendee', exact: true }).click();
+  const form = page.locator('form').filter({ has: page.locator('input[name="first_name"]') });
+  await expectVisible(form);
+  for (const [name, type, required, maxLength, pattern] of [
+    ['first_name', 'text', true, 100, '.*\\S.*'],
+    ['last_name', 'text', false, 100, ''],
+    ['email', 'email', true, 150, ''],
+    ['city', 'text', false, 100, ''],
+    ['state', 'text', false, 100, ''],
+    ['country', 'text', false, 2, '[A-Za-z]{2}'],
+  ] as const) {
+    const field = form.locator(`input[name="${name}"]`);
+    await expectAttribute(field, 'type', type);
+    expect(await field.evaluate((element: HTMLInputElement) => element.required)).toBe(required);
+    expect(await field.evaluate((element: HTMLInputElement) => element.maxLength)).toBe(maxLength);
+    expect(await field.evaluate((element: HTMLInputElement) => element.pattern)).toBe(pattern);
+  }
+  const firstName = form.locator('input[name="first_name"]');
+  const email = form.locator('input[name="email"]');
+  expect(await firstName.evaluate((field: HTMLInputElement) => field.validity.valueMissing)).toBe(true);
+  expect(await email.evaluate((field: HTMLInputElement) => field.validity.valueMissing)).toBe(true);
+  await firstName.fill('   ');
+  expect(await firstName.evaluate((field: HTMLInputElement) => field.validity.patternMismatch)).toBe(true);
+  await email.fill('invalid-email');
+  expect(await email.evaluate((field: HTMLInputElement) => field.validity.typeMismatch)).toBe(true);
+  await form.getByRole('button', { name: 'Cancel' }).click();
+  await expect.poll(() => form.count()).toBe(0);
+  await expectURL(page, '/contacts');
+  const after = await openContacts(page);
+  const ordered = (contacts: Contact[]) => JSON.stringify([...contacts].sort((a, b) => a.id.localeCompare(b.id)));
+  expect(after.length, 'Record count unchanged after Cancel').toBe(before.length);
+  expect(ordered(after) === ordered(before), 'Existing contacts unchanged after Cancel').toBe(true);
+});
