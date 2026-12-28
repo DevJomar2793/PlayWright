@@ -1,5 +1,7 @@
 # CDB-COM-05 — read-only MCP investigation
 
+Historical investigation under the former Page 2 retention requirement. The later approved search reset-and-restoration rule supersedes that expectation; CDB-COM-05-D01 is closed as a requirement change. See the [updated investigation](companies-com05-automation-investigation-2026-12-28.md).
+
 Environment: approved CDB Staging account and Chromium MCP browser, 1440×900. One bounded authentication POST established a temporary session; it was separate from the Companies write budget. Its temporary state file was removed after exploration. Actual company data came from authenticated `GET /api/companies` HTTP 200. A non-read route guard was active; no company write was attempted. No automation test was run.
 
 The API returned 12 companies during this snapshot, so Page 2 was available with the approved nine-card page size. Dynamic queries derived from the actual company names yielded 10 and 11 matching API records, respectively. Both leave Page 2 valid. Names, IDs, query text, logos, and raw responses were kept in memory only.

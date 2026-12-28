@@ -59,6 +59,9 @@ async function paginationState(page: Page) {
       total: range ? Number(range[3]) : 0,
       cards: document.querySelectorAll('article[class*="companies_card"]').length,
       numbered: document.querySelectorAll('button[aria-label^="Page "]').length,
+      empty: summary === '0 companies',
+      previousDisabled: document.querySelector<HTMLButtonElement>('button[aria-label="Previous page"]')?.disabled ?? null,
+      nextDisabled: document.querySelector<HTMLButtonElement>('button[aria-label="Next page"]')?.disabled ?? null,
     };
   });
 }
@@ -177,7 +180,7 @@ async function fullDirectoryPageSize(page: Page, total: number) {
   return (await paginationState(page)).end;
 }
 
-function laterPageSearchFixtures(companies: Company[], pageSize: number) {
+function restorationSearchFixtures(companies: Company[], pageSize: number) {
   const terms = new Set<string>();
   for (const company of companies) {
     const name = company.name.toLowerCase();
@@ -190,17 +193,19 @@ function laterPageSearchFixtures(companies: Company[], pageSize: number) {
   const candidates = [...terms].map(query => ({ query, records: matchingCompanies(companies, query) }))
     .filter(fixture => fixture.records.length > pageSize)
     .sort((a, b) => a.records.length - b.records.length || b.query.length - a.query.length || a.query.localeCompare(b.query));
-  const first = candidates[0];
-  const second = candidates.find(candidate =>
-    candidate.query !== first?.query &&
-    candidate.records.map(company => company.id).join('\0') !== first?.records.map(company => company.id).join('\0'));
-  return first && second ? [first, second] as const : null;
+  const single = companies.filter(company => /^[\x20-\x7E]+$/.test(company.name) && !company.name.includes('  '))
+    .map(company => ({ query: company.name, records: matchingCompanies(companies, company.name) }))
+    .find(fixture => fixture.records.length > 0 && fixture.records.length <= pageSize);
+  const noMatch = `qa_no_match_${randomUUID()}`;
+  expect(matchingCompanies(companies, noMatch).length, 'Generated company no-match query is unique').toBe(0);
+  return { multiple: candidates[0] ?? null, single: single ?? null, noMatch };
 }
 
 async function waitForSettledSearchTotal(page: Page, records: Company[], pageSize: number, label: string) {
   const total = records.length;
   await expect.poll(async () => {
     const state = await paginationState(page);
+    if (total === 0) return state.empty && state.cards === 0 && state.numbered === 0;
     const pages = Math.ceil(total / pageSize);
     if (state.total !== total || state.current < 1 || state.current > pages) return false;
     const start = (state.current - 1) * pageSize + 1;
@@ -314,6 +319,7 @@ test('CDB-COM-02 pagination cards reconcile with the actual Companies API', asyn
   }, { message: 'First company page range and cards are ready' }).toBe(true);
   const firstState = await paginationState(page);
   const pageSize = firstState.end;
+  if (companies.length >= 9) expect(pageSize, 'Approved full company page size').toBe(9);
   const pageOne = await visibleCardKeys(page);
   expect(pageOne.length, 'First page card count matches footer range').toBe(pageSize);
   const expectedPages = Math.ceil(companies.length / pageSize);
@@ -335,6 +341,7 @@ test('CDB-COM-02 pagination cards reconcile with the actual Companies API', asyn
   const mismatch = multisetMismatchCounts(all, expected);
   expect(mismatch.missing, 'Missing displayed company cards').toBe(0);
   expect(mismatch.unexpected, 'Unexpected displayed company cards').toBe(0);
+  expect(all.every((key, index) => key === expected[index]), 'Company cards follow API order').toBe(true);
   if (expectedPages > 1) {
     await safeClick(page.getByRole('button', { name: 'Previous' }), 'Previous company page');
     await waitForCompanyPage(page, expectedPages - 1, companies.length, pageSize);
@@ -426,15 +433,23 @@ test('CDB-COM-03 no-match company search shows an empty result and clears', asyn
   }
 });
 
-test('CDB-COM-05 later page remains selected when company search changes and clears', async ({ page }) => {
+test('CDB-COM-05 search resets to Page 1 and clear restores the directory page', async ({ page }) => {
   const companies = await readCompanies(page);
+  test.skip(companies.length === 0, 'Blocked: authorized Companies dataset has no directory page or search fixture');
   await openCompanies(page);
-  const pageSize = await fullDirectoryPageSize(page, companies.length);
-  test.skip(companies.length <= pageSize, 'Blocked: authorized Companies dataset has no later page');
-  expect(pageSize, 'Approved Companies page size').toBe(9);
-  const fixtures = laterPageSearchFixtures(companies, pageSize);
-  test.skip(!fixtures, 'Blocked: no two distinct API-derived queries keep Page 2 valid');
-  const [first, second] = fixtures!;
+  const pageSize = 9;
+  const observedFirstPageSize = await fullDirectoryPageSize(page, companies.length);
+  expect(observedFirstPageSize, 'Approved Companies first-page size').toBe(Math.min(pageSize, companies.length));
+  const fixtures = restorationSearchFixtures(companies, pageSize);
+  const directoryPages = Math.ceil(companies.length / pageSize);
+  if (directoryPages < 2)
+    test.info().annotations.push({ type: 'blocked fixture', description: 'CDB-COM-05 Page 2+ restoration: current authorized directory has only one page' });
+  else if (directoryPages < 3)
+    test.info().annotations.push({ type: 'blocked fixture', description: 'CDB-COM-05 Page 3+ restoration: current authorized directory has fewer than three pages' });
+  if (!fixtures.multiple)
+    test.info().annotations.push({ type: 'blocked fixture', description: 'CDB-COM-05 multi-page search: no authorized API-derived query has more than nine matches' });
+  if (!fixtures.single)
+    test.info().annotations.push({ type: 'blocked fixture', description: 'CDB-COM-05 single-page search: no authorized API-derived query has one to nine matches' });
   const input = page.getByRole('textbox', { name: 'Search companies' });
   const apiMethods: string[] = [], apiStatuses: number[] = [], apiFailures: string[] = [], consoleErrors: string[] = [];
   const onRequest = (request: import('@playwright/test').Request) => {
@@ -463,51 +478,110 @@ test('CDB-COM-05 later page remains selected when company search changes and cle
   page.on('requestfailed', onFailure);
   page.on('console', onConsole);
   try {
-    await safeClick(page.getByRole('button', { name: 'Page 2' }), 'Select company page 2');
-    await waitForCompanyPage(page, 2, companies.length, pageSize);
-
-    const comparePageTwo = async (label: string, query: string, records: Company[]) => {
+    const compareSearchState = async (label: string, query: string, records: Company[], expectedPage: number) => {
       await waitForSettledSearchTotal(page, records, pageSize, label);
       const state = await paginationState(page);
       const actual = await visibleCardKeys(page);
-      const expected = records.slice((state.current - 1) * pageSize, state.current * pageSize)
+      const displayedPage = Number.isFinite(state.current) ? state.current : 0;
+      const expected = records.slice(Math.max(0, displayedPage - 1) * pageSize, displayedPage * pageSize)
         .map(company => cardKey(company.name, company.attendees));
       const mismatch = multisetMismatchCounts(actual, expected);
-      expect.soft(state.current, `${label}: keep Page 2 selected`).toBe(2);
-      expect.soft(state.start, `${label}: Page 2 range starts after one full page`).toBe(pageSize + 1);
-      expect.soft(state.end, `${label}: Page 2 range ends at the filtered remainder`).toBe(Math.min(pageSize * 2, records.length));
+      const expectedStart = expectedPage === 0 ? 0 : (expectedPage - 1) * pageSize + 1;
+      const expectedEnd = expectedPage === 0 ? 0 : Math.min(expectedPage * pageSize, records.length);
+      const expectedPages = Math.ceil(records.length / pageSize);
+      expect.soft(displayedPage, `${label}: expected active page`).toBe(expectedPage);
+      expect.soft(state.total, `${label}: filtered total`).toBe(records.length);
+      expect.soft(state.start, `${label}: displayed range start`).toBe(expectedStart);
+      expect.soft(state.end, `${label}: displayed range end`).toBe(expectedEnd);
+      expect.soft(state.cards, `${label}: displayed card count`).toBe(expectedPage === 0 ? 0 : expectedEnd - expectedStart + 1);
+      expect.soft(state.numbered >= Math.min(expectedPages, 2),
+        `${label}: numbered pagination controls for available result pages`).toBe(true);
+      if (expectedPage === 0) {
+        expect.soft(state.empty, `${label}: zero-result footer`).toBe(true);
+        expect.soft(state.numbered, `${label}: no numbered controls for empty results`).toBe(0);
+        expect.soft(state.previousDisabled, `${label}: Previous unavailable`).toBeNull();
+        expect.soft(state.nextDisabled, `${label}: Next unavailable`).toBeNull();
+      } else {
+        expect.soft(state.previousDisabled, `${label}: Previous boundary`).toBe(expectedPage === 1);
+        expect.soft(state.nextDisabled, `${label}: Next boundary`).toBe(expectedPage === expectedPages);
+      }
       expect.soft(mismatch.missing, `${label}: no missing companies on the displayed page`).toBe(0);
       expect.soft(mismatch.unexpected, `${label}: no unexpected or duplicate companies on the displayed page`).toBe(0);
       expect.soft(actual.every((key, index) => key === expected[index]), `${label}: displayed page follows API order`).toBe(true);
       test.info().annotations.push({ type: 'sanitized CDB-COM-05 comparison',
-        description: `${label}; expectedTotal=${records.length}; actualPage=${state.current}; range=${state.start}-${state.end}; missing=${mismatch.missing}; unexpected=${mismatch.unexpected}` });
+        description: `${label}; expectedTotal=${records.length}; expectedPage=${expectedPage}; actualPage=${displayedPage}; range=${state.start}-${state.end}; missing=${mismatch.missing}; unexpected=${mismatch.unexpected}` });
       expect((await safeRead('Read company search input', () => input.inputValue())) === query,
         `${label}: generated query retained`).toBe(true);
     };
-    const returnToPageTwo = async (query: string, records: Company[]) => {
-      if ((await paginationState(page)).current !== 2)
-        await safeClick(page.getByRole('button', { name: 'Page 2' }), 'Restore valid company page 2 for next independent action');
-      await waitForSearchPage(page, query, 2, records.length, pageSize);
+    const selectResultPage = async (target: number, total: number, label: string) => {
+      const maxPages = Math.ceil(total / pageSize);
+      for (let attempt = 0; attempt < maxPages; attempt++) {
+        const current = (await paginationState(page)).current;
+        if (current === target) return;
+        expect(Number.isInteger(current) && current > 0 && current <= maxPages,
+          `${label}: valid current page before navigation`).toBe(true);
+        const numbered = page.getByRole('button', { name: `Page ${target}` });
+        const direct = (await numbered.count()) > 0;
+        if (direct)
+          await safeClick(numbered, `${label}: select numbered page ${target}`);
+        else
+          await safeClick(page.getByRole('button', { name: current < target ? 'Next page' : 'Previous page' }),
+            `${label}: navigate toward page ${target}`);
+        await waitForCompanyPage(page, direct ? target : current + Math.sign(target - current), total, pageSize);
+      }
+      expect((await paginationState(page)).current, `${label}: requested page reached`).toBe(target);
     };
-
-    await test.step('Enter an API-derived query while Page 2 is selected', async () => {
-      await safeFill(input, first.query, 'Enter later-page company query');
-      await comparePageTwo('Enter search', first.query, first.records);
-    });
-    await returnToPageTwo(first.query, first.records);
-    await test.step('Change the query while Page 2 is selected', async () => {
-      await safeFill(input, second.query, 'Change later-page company query');
-      await comparePageTwo('Change search', second.query, second.records);
-    });
-    await returnToPageTwo(second.query, second.records);
-    await test.step('Clear the query while Page 2 is selected', async () => {
-      await safeFill(input, '', 'Clear later-page company query');
-      await comparePageTwo('Clear search', '', companies);
-    });
-    expect(apiMethods.every(method => method === 'GET'), 'Only API reads during later-page search').toBe(true);
-    expect(apiStatuses.every(status => status >= 200 && status < 400), 'API responses during later-page search succeeded').toBe(true);
-    expect(apiFailures.length, 'No required API request failed during later-page search').toBe(0);
-    expect(consoleErrors.length, `No later-page search console errors; sources=${consoleErrors.join(',')}`).toBe(0);
+    const verifyAllPages = async (label: string, query: string, records: Company[]) => {
+      const actual: string[] = [];
+      for (let index = 1; index <= Math.ceil(records.length / pageSize); index++) {
+        await selectResultPage(index, records.length, label);
+        await compareSearchState(`${label} page ${index}`, query, records, index);
+        actual.push(...await visibleCardKeys(page));
+      }
+      const expected = records.map(company => cardKey(company.name, company.attendees));
+      const mismatch = multisetMismatchCounts(actual, expected);
+      expect.soft(mismatch.missing, `${label}: no missing records across pages`).toBe(0);
+      expect.soft(mismatch.unexpected, `${label}: no unexpected or duplicate records across pages`).toBe(0);
+      expect.soft(actual.every((key, index) => key === expected[index]), `${label}: all pages follow API order`).toBe(true);
+    };
+    for (let startPage = 1; startPage <= directoryPages; startPage++) {
+      await test.step(`Restore directory Page ${startPage} after search`, async () => {
+        await selectResultPage(startPage, companies.length, 'Directory before search');
+        await waitForCompanyPage(page, startPage, companies.length, pageSize);
+        await compareSearchState('Directory before search', '', companies, startPage);
+        if (fixtures.multiple) {
+          await safeFill(input, fixtures.multiple.query, 'Enter multi-page company query');
+          await compareSearchState('Enter multi-page search', fixtures.multiple.query, fixtures.multiple.records, 1);
+          await verifyAllPages('Multi-page search', fixtures.multiple.query, fixtures.multiple.records);
+          if (fixtures.single) {
+            await safeFill(input, fixtures.single.query, 'Change to single-page company query');
+            await compareSearchState('Change to single-page search', fixtures.single.query, fixtures.single.records, 1);
+            await verifyAllPages('Single-page search', fixtures.single.query, fixtures.single.records);
+          }
+          await safeFill(input, '', 'Clear company search');
+          await compareSearchState('Restore directory page', '', companies, startPage);
+          await verifyAllPages('Restored directory', '', companies);
+        } else if (fixtures.single) {
+          await safeFill(input, fixtures.single.query, 'Enter single-page company query');
+          await compareSearchState('Enter single-page search', fixtures.single.query, fixtures.single.records, 1);
+          await verifyAllPages('Single-page search', fixtures.single.query, fixtures.single.records);
+          await safeFill(input, '', 'Clear company search');
+          await compareSearchState('Restore directory page', '', companies, startPage);
+        }
+        await selectResultPage(startPage, companies.length, 'Directory before no-match search');
+        await waitForCompanyPage(page, startPage, companies.length, pageSize);
+        await compareSearchState('Directory before no-match search', '', companies, startPage);
+        await safeFill(input, fixtures.noMatch, 'Enter generated no-match query');
+        await compareSearchState('No-match search', fixtures.noMatch, [], 0);
+        await safeFill(input, '', 'Clear no-match company search');
+        await compareSearchState('Restore directory after no-match', '', companies, startPage);
+        await verifyAllPages('Restored directory after no-match', '', companies);
+      });
+    }
+    expect(apiMethods.every(method => method === 'GET'), 'Only API reads during CDB-COM-05 search').toBe(true);
+    expect(apiStatuses.every(status => status >= 200 && status < 400), 'API responses during CDB-COM-05 search succeeded').toBe(true);
+    expect(apiFailures.length, 'No required API request failed during CDB-COM-05 search').toBe(0);
+    expect(consoleErrors.length, `No CDB-COM-05 search console errors; sources=${consoleErrors.join(',')}`).toBe(0);
   } finally {
     page.off('request', onRequest);
     page.off('response', onResponse);
@@ -561,6 +635,12 @@ test('CDB-COM-06 Add and Media Library dialogs close without submitting', async 
   await expect.poll(() => add.isVisible()).toBe(true);
   const input = add.locator('input[name="company"]');
   await expect.poll(() => input.isVisible()).toBe(true);
+  expect(await input.getAttribute('required'), 'Company name is required').not.toBeNull();
+  expect(await input.getAttribute('maxlength'), 'Approved company name limit').toBe('150');
+  await safeFill(input, '   ', 'Check whitespace-only company name');
+  expect(await input.evaluate((element: HTMLInputElement) => element.validity.patternMismatch),
+    'Whitespace-only company name is invalid').toBe(true);
+  await safeFill(input, '', 'Clear company name before Cancel');
   test.info().annotations.push({ type: 'observed frontend attributes', description: `required=${await input.getAttribute('required') !== null}; maxlength=${await input.getAttribute('maxlength')}; patternPresent=${await input.getAttribute('pattern') !== null}` });
   await safeClick(add.getByRole('button', { name: 'Media Library' }), 'Open company Media Library');
   const media = page.getByRole('dialog', { name: 'Choose company logo' });
@@ -600,4 +680,12 @@ test('CDB-COM-07 Edit opens the selected company and Cancel preserves API data',
   const mismatch = multisetMismatchCounts(after.map(canonical), before.map(canonical));
   expect(mismatch.missing, 'No existing company removed or changed').toBe(0);
   expect(mismatch.unexpected, 'No company added or changed').toBe(0);
+});
+
+test('CDB-COM-08 attendee membership requires verified company mapping', async () => {
+  test.skip(true, 'Blocked: company URL value and contacts-to-company identity mapping are not verified');
+});
+
+test('CDB-COM-10 @write one synthetic company creation', async () => {
+  test.skip(true, 'Blocked: exact creation endpoint and one-request guard require read-only contract discovery');
 });

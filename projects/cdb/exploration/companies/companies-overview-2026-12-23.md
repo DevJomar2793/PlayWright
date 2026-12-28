@@ -19,7 +19,7 @@ Status: read-only Playwright MCP exploration. Environment: `https://cdb.dev.ckt.
 
 ## Limitations and unresolved requirements
 
-- Confirm intended company search fields, normalization, case and whitespace rules, pagination interaction, and empty-result behavior before asserting them as requirements.
+- Company-name matching, approved query normalization, and search pagination restoration were confirmed later in this report. Other searchable fields and locale behavior remain unresolved; the former invalid-retained-page question is superseded by the approved reset-to-Page-1 search rule.
 - Confirm the required company page size, sorting/order, summary count definitions, and whether card counts must reconcile to the attendee API.
 - Confirm Add/Edit validation, duplicate-company rules, logo requirements, authorized write environment/account/budget, and cleanup or retention policy before any submission.
 - Confirm `View attendees` company-filter semantics and expected navigation behavior.
@@ -34,7 +34,7 @@ The actual browser `GET /api/companies` returned HTTP 200 with 12 companies duri
 
 ## Search follow-up — read-only MCP
 
-An actual Companies API read supplied a company-name fixture in memory. Exact and partial queries each showed one card in the sampled case. A generated no-match term showed zero cards, a `0 companies` footer, and an empty-state message; clearing search restored the first page. These are observed UI facts. The user subsequently approved company-name contains matching, case-insensitivity, and trimming leading/trailing query spaces for CDB-COM-03. Other search fields, internal whitespace, Unicode/locale behavior, and pagination reset on filter changes remain unconfirmed.
+An actual Companies API read supplied a company-name fixture in memory. Exact and partial queries each showed one card in the sampled case. A generated no-match term showed zero cards, a `0 companies` footer, and an empty-state message; clearing search restored the first page. These are observed UI facts. The user subsequently approved company-name contains matching, case-insensitivity, and trimming leading/trailing query spaces for CDB-COM-03. Later approvals resolved ordinary internal spaces, exactly two consecutive query spaces, and search pagination restoration; other search fields and locale behavior remain unconfirmed.
 
 ## CDB-COM-04 boundary follow-up — read-only MCP
 
@@ -46,10 +46,22 @@ The user approved treating exactly two consecutive internal ASCII spaces in a se
 
 ## 2026-12-28 clarification follow-up
 
-The user approved the observed default of nine cards per full page in Companies API order, and specified that changing or clearing search must **keep the current page**, not reset to page 1. If a search leaves fewer pages than the current page number, the required fallback remains unconfirmed. The user defined each company attendee count as attendees assigned to that company and `View attendees` as showing exactly those records. The `company` URL value and authoritative attendee-to-company mapping still require read-only verification before assertions. Different companies may reuse the same logo; this does not establish support for multiple logos on one company.
+The user approved the observed default of nine cards per full page in Companies API order. The earlier instruction to retain the active page on search entry/change was superseded by the later CDB-COM-05 requirement: search entry/change resets to Page 1 and clearing restores the directory page selected before search. The user defined each company attendee count as attendees assigned to that company and `View attendees` as showing exactly those records. The `company` URL value and authoritative attendee-to-company mapping still require read-only verification before assertions. Different companies may reuse the same logo; this does not establish support for multiple logos on one company.
 
 The one-request Companies write scope is now **creation of one uniquely named synthetic QA company** using the account in `.env`. No cleanup policy is available; do not delete or modify existing records, and record any created ID for traceability. This approval does not cover duplicate/invalid submission or Edit Save requests. No write or automation test was executed during this follow-up. The MCP session remained redirected to `/login`, so no fresh protected API evidence was collected.
 
-## CDB-COM-05 later-page search follow-up — read-only MCP
+## CDB-COM-05 search pagination and restoration — read-only MCP
 
-A new bounded login restored an approved Staging session for this separate exploration. Actual `GET /api/companies` returned 12 companies in this snapshot. Two dynamically selected, distinct queries matched 10 and 11 companies, respectively, so Page 2 remained valid under the approved nine-card page size. Starting from Page 2, entering the first query moved the UI to Page 1 (range 1–9); restoring Page 2 and changing to the second query again moved it to Page 1. Restoring Page 2 and clearing search kept Page 2 (range 10–12). An independent read-only probe reproduced the Page 1 reset on search entry. In each observed state, the displayed cards matched the actual API-derived slice for the page shown. No console error, failed request, or company write was observed. This conflicts with the approved retention rule and is documented as [potential defect CDB-COM-05-D01](../../results/companies-com05-mcp-investigation-2026-12-28.md). Query text and company data were not retained. The temporary authenticated state was deleted after exploration. No automation test was executed.
+The earlier MCP investigations used actual authenticated `GET /api/companies` data and found that entering or changing search reset Page 2 to Page 1, while clearing restored Page 2. The five-browser automation then failed the **former** retain-Page-2-on-search requirement. Those results remain historical. The newly confirmed requirement approves the reset on entry/change, requires pagination for more than nine matches, and restores the remembered directory page when search clears. See the [CDB-COM-05 investigation](../../results/companies-com05-automation-investigation-2026-12-28.md) for the historical failures and revised classification.
+
+A fresh authenticated MCP check read actual `GET /api/companies` HTTP 200 with 12 records. Dynamically derived queries produced 10 matches (multiple pages), one match (single page), and zero matches. The directory had two pages at the approved nine-card size. For both starting Page 1 and starting Page 2, the observed states were:
+
+| Action | Observed page, range and controls | API-derived card comparison |
+| --- | --- | --- |
+| Enter the 10-match query | Page 1, 1–9 of 10; two numbered pages, Previous disabled, Next enabled | Ordered displayed Page 1 slice matched |
+| Navigate within search | Page 2, 10–10 of 10; Previous enabled, Next disabled | Ordered displayed Page 2 slice matched |
+| Change to the one-match query | Page 1, 1–1 of 1; one numbered page, Previous and Next disabled | Ordered displayed slice matched |
+| Clear search | Original directory Page 1 or Page 2 restored, with its corresponding 1–9 or 10–12 range | Ordered unfiltered API slice matched |
+| Enter a no-match query, then clear | Zero cards, `0 companies`, no pagination buttons; clear restored the original directory page | Empty and restored slices matched |
+
+The MCP check used the approved Staging account, one authentication POST and a guard against company writes. Raw names, IDs, queries, logos, and response bodies were not retained in this report. Page 3+ restoration could not be observed because the current authorized directory had only two pages; automation should cover any further pages if they become available. No automation test was executed for this requirement change.
