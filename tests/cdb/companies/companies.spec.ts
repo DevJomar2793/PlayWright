@@ -177,6 +177,41 @@ async function fullDirectoryPageSize(page: Page, total: number) {
   return (await paginationState(page)).end;
 }
 
+function laterPageSearchFixtures(companies: Company[], pageSize: number) {
+  const terms = new Set<string>();
+  for (const company of companies) {
+    const name = company.name.toLowerCase();
+    for (let length = 1; length <= 3; length++)
+      for (let index = 0; index + length <= name.length; index++) {
+        const term = name.slice(index, index + length);
+        if (/^[a-z0-9]+$/.test(term)) terms.add(term);
+      }
+  }
+  const candidates = [...terms].map(query => ({ query, records: matchingCompanies(companies, query) }))
+    .filter(fixture => fixture.records.length > pageSize)
+    .sort((a, b) => a.records.length - b.records.length || b.query.length - a.query.length || a.query.localeCompare(b.query));
+  const first = candidates[0];
+  const second = candidates.find(candidate =>
+    candidate.query !== first?.query &&
+    candidate.records.map(company => company.id).join('\0') !== first?.records.map(company => company.id).join('\0'));
+  return first && second ? [first, second] as const : null;
+}
+
+async function waitForSettledSearchTotal(page: Page, records: Company[], pageSize: number, label: string) {
+  const total = records.length;
+  await expect.poll(async () => {
+    const state = await paginationState(page);
+    const pages = Math.ceil(total / pageSize);
+    if (state.total !== total || state.current < 1 || state.current > pages) return false;
+    const start = (state.current - 1) * pageSize + 1;
+    const end = Math.min(state.current * pageSize, total);
+    if (state.start !== start || state.end !== end || state.cards !== end - start + 1) return false;
+    const expected = records.slice(start - 1, end).map(company => cardKey(company.name, company.attendees));
+    const mismatch = multisetMismatchCounts(await visibleCardKeys(page), expected);
+    return mismatch.missing === 0 && mismatch.unexpected === 0;
+  }, { message: `${label} filtered total and cards settle` }).toBe(true);
+}
+
 async function verifyBoundarySearch(page: Page, label: string, queryFrom: (companies: Company[]) => string | null) {
   const companies = await readCompanies(page);
   await openCompanies(page);
@@ -388,6 +423,96 @@ test('CDB-COM-03 no-match company search shows an empty result and clears', asyn
   } finally {
     page.off('request', onRequest);
     page.off('response', onResponse);
+  }
+});
+
+test('CDB-COM-05 later page remains selected when company search changes and clears', async ({ page }) => {
+  const companies = await readCompanies(page);
+  await openCompanies(page);
+  const pageSize = await fullDirectoryPageSize(page, companies.length);
+  test.skip(companies.length <= pageSize, 'Blocked: authorized Companies dataset has no later page');
+  expect(pageSize, 'Approved Companies page size').toBe(9);
+  const fixtures = laterPageSearchFixtures(companies, pageSize);
+  test.skip(!fixtures, 'Blocked: no two distinct API-derived queries keep Page 2 valid');
+  const [first, second] = fixtures!;
+  const input = page.getByRole('textbox', { name: 'Search companies' });
+  const apiMethods: string[] = [], apiStatuses: number[] = [], apiFailures: string[] = [], consoleErrors: string[] = [];
+  const onRequest = (request: import('@playwright/test').Request) => {
+    const url = new URL(request.url());
+    if (url.origin === origin && url.pathname.startsWith('/api/')) apiMethods.push(request.method());
+  };
+  const onResponse = (response: import('@playwright/test').Response) => {
+    const url = new URL(response.url());
+    if (url.origin === origin && url.pathname.startsWith('/api/')) apiStatuses.push(response.status());
+  };
+  const onFailure = (request: import('@playwright/test').Request) => {
+    const url = new URL(request.url());
+    if (url.origin === origin && url.pathname.startsWith('/api/'))
+      apiFailures.push(`${request.method()} ${url.pathname === '/api/companies' ? '/api/companies' : '/api/[other]'}`);
+  };
+  const onConsole = (message: import('@playwright/test').ConsoleMessage) => {
+    if (message.type() !== 'error') return;
+    const location = message.location();
+    let source = 'unknown';
+    try { source = new URL(location.url).origin === origin ? 'CDB application' : 'external'; }
+    catch { /* no source URL */ }
+    consoleErrors.push(`${source}:${location.lineNumber}:${location.columnNumber}`);
+  };
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfailed', onFailure);
+  page.on('console', onConsole);
+  try {
+    await safeClick(page.getByRole('button', { name: 'Page 2' }), 'Select company page 2');
+    await waitForCompanyPage(page, 2, companies.length, pageSize);
+
+    const comparePageTwo = async (label: string, query: string, records: Company[]) => {
+      await waitForSettledSearchTotal(page, records, pageSize, label);
+      const state = await paginationState(page);
+      const actual = await visibleCardKeys(page);
+      const expected = records.slice((state.current - 1) * pageSize, state.current * pageSize)
+        .map(company => cardKey(company.name, company.attendees));
+      const mismatch = multisetMismatchCounts(actual, expected);
+      expect.soft(state.current, `${label}: keep Page 2 selected`).toBe(2);
+      expect.soft(state.start, `${label}: Page 2 range starts after one full page`).toBe(pageSize + 1);
+      expect.soft(state.end, `${label}: Page 2 range ends at the filtered remainder`).toBe(Math.min(pageSize * 2, records.length));
+      expect.soft(mismatch.missing, `${label}: no missing companies on the displayed page`).toBe(0);
+      expect.soft(mismatch.unexpected, `${label}: no unexpected or duplicate companies on the displayed page`).toBe(0);
+      expect.soft(actual.every((key, index) => key === expected[index]), `${label}: displayed page follows API order`).toBe(true);
+      test.info().annotations.push({ type: 'sanitized CDB-COM-05 comparison',
+        description: `${label}; expectedTotal=${records.length}; actualPage=${state.current}; range=${state.start}-${state.end}; missing=${mismatch.missing}; unexpected=${mismatch.unexpected}` });
+      expect((await safeRead('Read company search input', () => input.inputValue())) === query,
+        `${label}: generated query retained`).toBe(true);
+    };
+    const returnToPageTwo = async (query: string, records: Company[]) => {
+      if ((await paginationState(page)).current !== 2)
+        await safeClick(page.getByRole('button', { name: 'Page 2' }), 'Restore valid company page 2 for next independent action');
+      await waitForSearchPage(page, query, 2, records.length, pageSize);
+    };
+
+    await test.step('Enter an API-derived query while Page 2 is selected', async () => {
+      await safeFill(input, first.query, 'Enter later-page company query');
+      await comparePageTwo('Enter search', first.query, first.records);
+    });
+    await returnToPageTwo(first.query, first.records);
+    await test.step('Change the query while Page 2 is selected', async () => {
+      await safeFill(input, second.query, 'Change later-page company query');
+      await comparePageTwo('Change search', second.query, second.records);
+    });
+    await returnToPageTwo(second.query, second.records);
+    await test.step('Clear the query while Page 2 is selected', async () => {
+      await safeFill(input, '', 'Clear later-page company query');
+      await comparePageTwo('Clear search', '', companies);
+    });
+    expect(apiMethods.every(method => method === 'GET'), 'Only API reads during later-page search').toBe(true);
+    expect(apiStatuses.every(status => status >= 200 && status < 400), 'API responses during later-page search succeeded').toBe(true);
+    expect(apiFailures.length, 'No required API request failed during later-page search').toBe(0);
+    expect(consoleErrors.length, `No later-page search console errors; sources=${consoleErrors.join(',')}`).toBe(0);
+  } finally {
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('requestfailed', onFailure);
+    page.off('console', onConsole);
   }
 });
 
