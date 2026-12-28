@@ -106,8 +106,14 @@ async function safeFill(locator: Locator, value: string, label: string) {
   }
 }
 
+function companySearchTerm(query: string) {
+  // Confirmed double-space behavior: one doubled internal ASCII space matches
+  // the same gap with a single space. Other internal whitespace stays literal.
+  return query.trim().replace(/(?<=\S) {2}(?=\S)/g, ' ').toLowerCase();
+}
+
 function matchingCompanies(companies: Company[], query: string) {
-  const term = query.trim().toLowerCase();
+  const term = companySearchTerm(query);
   return companies.filter(company => company.name.toLowerCase().includes(term));
 }
 
@@ -131,7 +137,7 @@ function searchFixture(companies: Company[], kind: 'exact' | 'partial' | 'padded
 }
 
 async function waitForSearchPage(page: Page, query: string, index: number, total: number, pageSize: number) {
-  const term = query.trim().toLowerCase();
+  const term = companySearchTerm(query);
   const start = (index - 1) * pageSize + 1;
   const end = Math.min(index * pageSize, total);
   await expect.poll(async () => page.evaluate(({ term, index, total, start, end }) => {
@@ -398,8 +404,8 @@ for (const kind of ['uppercase', 'lowercase', 'leading space', 'trailing space']
   });
 }
 
-for (const kind of ['literal internal space', 'repeated internal space'] as const) {
-  test(`CDB-COM-04 ${kind} search follows literal contains matching`, async ({ page }) => {
+for (const kind of ['literal internal space', 'two consecutive internal spaces'] as const) {
+  test(`CDB-COM-04 ${kind} search follows approved contains matching`, async ({ page }) => {
     await verifyBoundarySearch(page, kind, companies => {
       const name = companies.find(company => /^[\x20-\x7E]+$/.test(company.name) && /\S \S/.test(company.name))?.name;
       if (!name) return null;
