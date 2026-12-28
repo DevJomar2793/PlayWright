@@ -1,0 +1,45 @@
+{
+  "environment": "https://cdb.dev.ckt.ph/tradeshows",
+  "method": "read-only Playwright MCP plus authenticated APIRequestContext reads",
+  "actualNotMocked": true,
+  "authentication": { "endpoint": "POST /api/session/login", "status": 200, "requests": 1 },
+  "directory": {
+    "endpoint": "GET /api/tradeshows",
+    "browserQueryKeys": ["q"],
+    "status": 200,
+    "responseKeys": ["tradeshows", "total", "attendees", "unassigned", "source"],
+    "records": 5,
+    "recordKeys": ["id", "name", "attendees", "editions"],
+    "idsUniqueAndNonempty": true,
+    "displayedCardMismatch": { "missing": 0, "unexpected": 0 },
+    "editionStubCount": 4,
+    "summary": { "linked": 56, "unassigned": 30, "contactsTotal": 86, "attendanceLinks": 67, "distinctAttendeeIds": 56 }
+  },
+  "editionDetails": {
+    "endpointPattern": "GET /api/tradeshows/{tradeshowId}/editions",
+    "status": 200,
+    "responseType": "array",
+    "recordKeys": ["id", "tradeshow_id", "year", "start_date", "end_date", "location", "notes", "attendees"],
+    "cardCountMatchesEditionTotals": true
+  },
+  "editionAttendees": {
+    "endpointPattern": "GET /api/tradeshows/{tradeshowId}/editions/{editionId}/attendees",
+    "status": 200,
+    "responseType": "array",
+    "recordKeys": ["attendee_id", "first_name", "last_name", "email", "company", "attended_at", "linked_at"],
+    "sampleAttendeeIdsUniqueAndNonempty": true
+  },
+  "ui": {
+    "sortValues": ["name-asc", "name-desc", "attendees-desc", "attendees-asc"],
+    "defaultSortValue": "name-asc",
+    "searchSampleCounts": { "exact": 1, "partial": 2, "uppercase": 1, "noMatch": 0, "cleared": 5 },
+    "pagination": { "visibleCards": 5, "totalPagesObserved": 1, "previousDisabled": true, "nextDisabled": true },
+    "mobileSample": { "width": 390, "height": 844, "documentHorizontalOverflow": false },
+    "newEditNameInput": { "required": true, "maxlength": 120, "pattern": ".*\\S.*" },
+    "editionInputs": { "yearRequired": true, "yearMin": 1000, "yearMax": 9999, "locationMaxlength": 150, "notesMaxlength": 500 },
+    "importAccept": ".xlsx,.csv"
+  },
+  "network": { "apiGetsObserved": 15, "featureNonReadRequestsObserved": 0 },
+  "screenshots": "not retained; attendee details and card names were visible",
+  "unconfirmed": ["search rules", "sort ties and locale", "pagination page size and reset", "summary count definitions", "write contracts", "attendee navigation semantics"]
+}

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-28",
+  "source": "Playwright MCP read-only exploration and actual authenticated API GET responses",
+  "environment": "CDB Staging",
+  "page": "/media-library",
+  "browserApiReads": [
+    { "method": "GET", "path": "/api/session", "status": 200 },
+    { "method": "GET", "path": "/api/media", "status": 200 }
+  ],
+  "mediaGet": {
+    "status": 200,
+    "contentType": "application/json",
+    "bodyType": "array",
+    "observedCount": 12,
+    "sampleFieldTypes": {
+      "id": "string",
+      "name": "string",
+      "filename": "string",
+      "url": "string",
+      "mime_type": "string",
+      "size": "number",
+      "width": "number",
+      "height": "number",
+      "created_at": "string"
+    },
+    "uniqueIds": true,
+    "uniqueUrls": true
+  },
+  "gallery": {
+    "displayedCount": 12,
+    "nameMultisetMismatchCount": 0,
+    "urlMultisetMismatchCount": 0,
+    "brokenLoadedImageCount": 0,
+    "duplicateNameGroupSizeObserved": 10
+  },
+  "search": {
+    "sampleExactCount": 1,
+    "samplePartialCount": 1,
+    "sampleUppercaseCount": 1,
+    "duplicateNameCount": 10,
+    "noMatchCount": 0,
+    "emptyStateText": "No matching images",
+    "countAfterClear": 12,
+    "apiRequestsDuringSearch": 0
+  },
+  "uploadControl": {
+    "accept": "image/png,image/jpeg,image/gif,image/webp",
+    "multiple": true,
+    "displayedPerImageLimit": "2 MB",
+    "fileSelected": false
+  },
+  "integrity": {
+    "uploadSubmitted": false,
+    "removeClicked": false,
+    "countAfterViewClose": 12
+  },
+  "privacy": "No raw media names, URLs, image content, credentials, response bodies, or screenshots retained"
+}

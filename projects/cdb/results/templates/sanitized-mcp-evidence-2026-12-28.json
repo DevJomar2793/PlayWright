@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-28",
+  "source": "Playwright MCP authenticated read-only exploration; actual API GET responses",
+  "environment": "CDB Staging",
+  "list": {
+    "endpoint": "GET /api/templates",
+    "status": 200,
+    "structure": "JSON array of objects with id, name, created_at, updated_at",
+    "observedRecordCount": 11,
+    "uniqueNonemptyIds": true,
+    "displayedCardCount": 11,
+    "displayedNameMultisetMismatchCount": 0
+  },
+  "detail": {
+    "endpoint": "GET /api/templates/{id}",
+    "status": 200,
+    "fields": ["id", "name", "design", "mjml", "html", "created_at", "updated_at"],
+    "prefilledNameMatched": true,
+    "unchangedAfterBack": true
+  },
+  "search": {
+    "exactResultCount": 1,
+    "partialResultCount": 1,
+    "uppercaseResultCount": 1,
+    "generatedNoMatchResultCount": 0,
+    "countAfterClear": 11,
+    "searchTriggeredApiRequestObserved": false
+  },
+  "newTemplateReadOnly": {
+    "blankOptionNavigatedTo": "/templates/new",
+    "recordCountUnchangedAfterBack": true,
+    "idsUnchangedAfterBack": true,
+    "saveClicked": false
+  },
+  "network": {
+    "guardBlockedTelemetryPost": "POST /api/gjs/telemetry/collect",
+    "guardError": "net::ERR_BLOCKED_BY_CLIENT.Inspector",
+    "templateWriteSubmitted": false
+  },
+  "privacy": "No raw names, IDs, template content, attendee data, credentials, screenshots, or response bodies retained"
+}

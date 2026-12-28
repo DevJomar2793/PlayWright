@@ -1,0 +1,36 @@
+{
+  "environment": "https://cdb.dev.ckt.ph/users",
+  "method": "read-only Playwright MCP plus authenticated APIRequestContext reads",
+  "actualNotMocked": true,
+  "api": {
+    "endpoint": "GET /api/users",
+    "status": 200,
+    "responseKeys": ["users", "total", "admins", "roles", "source"],
+    "userRecordKeys": ["id", "email", "role", "created_at"],
+    "total": 5,
+    "admins": 2,
+    "rolesCount": 3,
+    "idsUniqueAndNonempty": true,
+    "currentEmailsDistinct": true
+  },
+  "ui": {
+    "columns": ["Email", "Role", "Created", "Actions"],
+    "dataRows": 5,
+    "emailRoleMatches": 5,
+    "createdDateMatchesBrowserTimezone": 5,
+    "browserTimezone": "Asia/Manila",
+    "pagination": { "visibleDataRows": 5, "totalPagesObserved": 1, "previousDisabled": true, "nextDisabled": true },
+    "searchSampleDataRowCounts": { "exact": 1, "partial": 1, "uppercase": 1, "noMatch": 0, "cleared": 5 },
+    "emptyState": { "placeholderRows": 1, "dataRows": 0, "footer": "0 users" },
+    "roleOptions": ["all", "admin", "staff", "viewer"],
+    "roleCounts": { "admin": 2, "staff": 1, "viewer": 2 },
+    "combinedSample": { "sameRoleDataRows": 1, "differentRoleDataRows": 0 },
+    "addUserFields": { "email": { "type": "email", "required": true, "maxlength": 150 }, "password": { "type": "password", "required": true, "minlength": 8, "maxlength": 1024 }, "role": { "required": true, "default": "viewer" } },
+    "editUser": { "emailReadOnly": true, "roleEnabled": true, "cancelClosed": true },
+    "changePassword": { "newAndConfirmRequired": true, "minlength": 8, "maxlength": 1024, "showPasswordsDefault": false, "otherSessionsSignedOutWarning": true, "cancelClosed": true },
+    "mobileSample": { "width": 390, "height": 844, "documentHorizontalOverflow": false, "tableParentScrollable": true }
+  },
+  "network": { "retainedApiGets": 18, "retainedAuthPosts": 1, "usersNonReadRequests": 0 },
+  "screenshots": "not retained because user emails and account controls are visible",
+  "unconfirmed": ["email search rule", "combined filter rule", "summary definitions", "Created date locale/timezone", "pagination page size/reset", "user write contracts and side effects"]
+}

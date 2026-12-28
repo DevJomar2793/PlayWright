@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "source": "Playwright MCP authenticated read-only exploration; actual API GET responses",
+  "environment": "CDB Staging",
+  "page": "/authorization",
+  "browserApiReads": [
+    { "method": "GET", "path": "/api/session", "status": 200 },
+    { "method": "GET", "path": "/api/sender", "status": 200 }
+  ],
+  "senderGet": {
+    "status": 200,
+    "contentType": "application/json",
+    "bodyType": "object",
+    "fields": {
+      "storage": "string",
+      "sender_name": "string",
+      "sender_email": "string",
+      "reply_to": "string",
+      "smtp_host": "string",
+      "smtp_port": "number",
+      "smtp_security": "string",
+      "smtp_username": "string",
+      "has_password": "boolean",
+      "configured": "boolean",
+      "connection_status": "string",
+      "checked_at": "string",
+      "updated_at": "string"
+    },
+    "configured": true,
+    "hasPassword": true,
+    "connectionStatus": "verified"
+  },
+  "nativeValidation": {
+    "emptySenderEmailValueMissing": true,
+    "malformedSenderEmailTypeMismatch": true,
+    "emptySmtpHostnameValueMissing": true,
+    "portZeroRetainedAsEmpty": true,
+    "portAbove65535RangeOverflow": true,
+    "portOneValid": true,
+    "port65535Valid": true
+  },
+  "readOnlyIntegrity": {
+    "nonReadRequestsObservedDuringUnsavedChecks": 0,
+    "senderResponseUnchangedAfterReload": true,
+    "saveClicked": false,
+    "testConnectionClicked": false,
+    "passwordRemovalClicked": false
+  },
+  "privacy": "No email, hostname, username, password, tokens, cookies, response values, or screenshots retained"
+}

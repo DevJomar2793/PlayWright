@@ -1,0 +1,33 @@
+# CDB Users exploration — 2026-12-28
+
+Status: read-only Playwright MCP exploration of `https://cdb.dev.ckt.ph/users` in the approved Staging account. The authenticated MCP session was reused. A browser route guard blocked non-read methods. The retained API network list contained one earlier authentication POST, 18 GETs, and no Users POST, PUT, PATCH, or DELETE. No user account, role, or password was changed. No automation script or Playwright test was generated or executed.
+
+## Actual API and UI evidence
+
+| Area | Observation |
+| --- | --- |
+| Directory API | Browser `GET /api/users` and an independent authenticated GET both returned HTTP 200. JSON object keys: `users`, `total`, `admins`, `roles`, `source`. At observation time, the `users` array and `total` were 5; `admins` was 2 and `roles` contained 3 entries. Each user record had string `id`, `email`, `role`, and ISO `created_at`. All five IDs were nonempty and unique. Current emails were also distinct, but email uniqueness is **not** assumed as a business rule or universal identifier. No API response was mocked. |
+| Table | Headers: Email, Role, Created, Actions. Five four-cell data rows were displayed. In-memory comparison matched all five displayed email/role pairs to the actual API records. All five Created dates matched API timestamps when formatted in the browser's `Asia/Manila` timezone as abbreviated month/day/year. The intended locale and timezone are not confirmed requirements. Each row exposed Edit and Change password actions with the email in their accessible names. No stable record ID appeared in the inspected row attributes. |
+| Summary and pagination | UI labels included Total users, Admins, and Roles. Numeric summary-to-API reconciliation was not completed. The footer read `Showing 1–5 of 5 users`; Previous and Next were disabled; Page 1 was available. Multi-page behavior remains untested. |
+| Search | `Search users` was an email-focused textbox with no declared `maxlength`. A dynamically selected existing email produced one data row for exact, partial, and uppercase queries. A generated no-match query produced **zero data rows**, one placeholder row spanning all four columns, a `0 users` footer, and a `No users found` message. Search actions did not change the URL or produce a new API request in the sampled session. Case-insensitive email-contains matching is an observed hypothesis, not an approved business rule. |
+| Role filter | `Filter users by role` defaulted to All roles (`value=""`). Enabled options were Admin, Staff, and Viewer. Each selected option's displayed data-row count matched the current API role count (2, 1, and 2 respectively). Filter actions did not produce a new API request in the sampled session. |
+| Combined search/filter | With an exact existing email and its own role, one data row appeared. Switching to a different enabled role produced zero data rows and the placeholder row. This is consistent with AND filtering for that fixture, but the business rule remains unconfirmed. |
+| Clear filters | Clicking Clear filters in the empty state cleared search, selected All roles, removed the placeholder row, and restored five data rows without leaving `/users`. Reset behavior on later pagination pages was not available to observe. |
+| Add user | `Add user` opened a dialog with required Email (`type=email`, `maxlength=150`, autocomplete email), required Password (`type=password`, `minlength=8`, `maxlength=1024`, autocomplete new-password), and required Role. Role defaulted to Viewer and offered Admin, Staff, Viewer. Cancel closed the form. These are frontend attributes, not confirmed backend or business validation rules. No credentials were entered or submitted. |
+| Edit user | For a row conditionally mapped to a unique API email in the current dataset, Edit prefilled matching Email and Role. Email was `readOnly=true`; Role was enabled. Cancel closed the dialog. A fresh API read still returned five unique IDs; a full before/after record comparison was not captured. |
+| Change password | The dialog had required New password and Confirm password fields (`minlength=8`, `maxlength=1024`), an unchecked Show passwords checkbox, and Update password. UI text stated that other sessions for the user will be signed out after a password change. Cancel closed the dialog. This is a potentially disruptive write and was not submitted. |
+| Responsive/errors | At 390×844, the page had no document-level horizontal overflow. The wider table had a horizontally scrollable parent; Search, Role filter, and Add user remained visible. This is one browser/viewport observation. No console errors or network failures were captured during the monitored initial navigation; warnings seen later were not classified. |
+
+The first no-match probe counted all `<tbody>` rows and returned one because the empty-state placeholder is itself a row. A follow-up counted only four-cell data rows and confirmed zero. This was an exploration counting error, not a product defect. An initial UTC-day comparison of Created values used the wrong timezone; browser-local formatting matched all five API timestamps. These corrections must be reflected in any later automation.
+
+## Unresolved requirements and safety limits
+
+- Confirm email search matching, normalization, case/Unicode behavior, empty-input behavior, and whether search/filter are intended to remain client-side.
+- Confirm role-filter semantics, combined AND/OR behavior, Clear filters behavior, and pagination reset rules.
+- Confirm default and maximum page size, record ordering, and first/last-page behavior; only one page exists now.
+- Confirm summary definitions, displayed Created date locale/timezone, and whether user emails must be unique. A stable UI-to-API ID mapping is needed for ID-level reconciliation.
+- Confirm permissions and effects for Add user, Edit role, Change password, self-edit, last-admin protection, and unauthorized access. Changing a password may sign out other sessions according to the UI.
+- Confirm actual write API contracts, uniqueness/validation errors, approved synthetic account domain, credential rules, account invitation or email side effects, bounded budgets, and retention/cleanup before any submission. Negative Save attempts are also potential writes.
+- Confirm responsive behavior across other viewports/engines and whether all table columns/actions remain reachable by keyboard at mobile width.
+
+No screenshot, trace, raw API body, email, password, token, or user ID is retained in project artifacts. The [sanitized evidence](../../results/users/sanitized-mcp-evidence-2026-12-28.json) contains only statuses, schemas, counts, and control metadata. No confirmed application defect was established in this exploration.

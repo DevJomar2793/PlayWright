@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-28",
+  "source": "Playwright MCP read-only navigation in fresh and existing browser contexts",
+  "environment": "CDB Staging",
+  "unauthenticatedNavigation": {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "title": "SCA Contact Database",
+    "apiRequestsObserved": 0,
+    "consoleErrorsObserved": 0,
+    "failedRequestsObserved": 0
+  },
+  "structure": {
+    "mainCount": 1,
+    "mainId": "main",
+    "h1Count": 1,
+    "navigationLandmarkCount": 1,
+    "sectionCount": 5,
+    "footerCount": 1,
+    "formCount": 0,
+    "imageCount": 5,
+    "brokenImageCount": 0
+  },
+  "navigation": {
+    "sectionAnchorTargetsPresent": true,
+    "sampledAnchorClicksUpdatedHash": true,
+    "loginLinkEndedAt": "/login",
+    "skipFirstTabFocused": true,
+    "skipEnterHash": "#main",
+    "nextTabReachedMainContentLink": true
+  },
+  "authenticatedRootVisit": {
+    "status": 200,
+    "path": "/",
+    "landingContentDisplayed": true
+  },
+  "narrowViewport": {
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": false,
+    "loginAndPrimaryCallToActionVisible": true
+  },
+  "privacy": "No credentials, session values, screenshots, page images, or raw response bodies retained"
+}

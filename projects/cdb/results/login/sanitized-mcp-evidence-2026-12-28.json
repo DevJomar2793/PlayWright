@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-28",
+  "source": "Playwright MCP exploration in a fresh unauthenticated context",
+  "environment": "CDB Staging",
+  "page": "/login",
+  "form": {
+    "formCount": 1,
+    "email": {
+      "type": "email",
+      "required": true,
+      "maxlength": 254,
+      "autocomplete": "username"
+    },
+    "password": {
+      "type": "password",
+      "required": true,
+      "maxlengthDeclared": false,
+      "autocomplete": "current-password"
+    },
+    "submit": "Log in",
+    "passwordVisibilityToggleObserved": true
+  },
+  "nativeValidation": {
+    "emptyEmailValueMissing": true,
+    "emptyPasswordValueMissing": true,
+    "malformedEmailTypeMismatch": true,
+    "emptySubmissionRequests": 0,
+    "malformedSubmissionRequests": 0,
+    "remainedOnLogin": true
+  },
+  "navigation": {
+    "unauthenticatedBackToHomeEndedAt": "/login",
+    "authenticatedVisitToLoginDisplayedForm": true
+  },
+  "narrowViewport": {
+    "width": 390,
+    "height": 844,
+    "horizontalOverflow": false,
+    "keyControlsVisible": true
+  },
+  "actualAuthenticationRequests": 0,
+  "privacy": "No submitted credentials, password values, cookies, tokens, screenshots, or raw request bodies retained"
+}
